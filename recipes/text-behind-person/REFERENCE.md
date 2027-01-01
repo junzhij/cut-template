@@ -23,15 +23,24 @@
    ffmpeg -ss 12.0 -t 3 -i assets/source.mp4 -an -c:v libx264 -crf 16 -g 15 -pix_fmt yuv420p assets/speaker.mp4
    ```
 
+   手机拍的视频常是 HDR，直接抠像颜色会不对。先查一下，结果是 `arib-std-b67`（HLG）就在截取时转成普通颜色，代替上面那条命令：
+
+   ```bash
+   ffprobe -v error -select_streams v:0 -show_entries stream=color_transfer -of csv=p=0 assets/source.mp4
+   ffmpeg -ss 12.0 -t 3 -i assets/source.mp4 -an -vf "zscale=t=linear:npl=203,format=gbrpf32le,tonemap=mobius:param=0.8:desat=0,zscale=p=bt709:t=bt709:m=bt709:r=tv,scale=1080:-2,fps=30,format=yuv420p" -c:v libx264 -crf 16 -g 15 assets/speaker.mp4
+   ```
+
+   转完和原片对比一帧肤色。提示没有 `zscale`，说明这台电脑的 ffmpeg 少了一个组件，请用户从手机或相册导出普通（SDR）版本。画面里用的原片也必须是转换后的这一份。
+
 3. 对这个片段抠像：
 
    ```bash
    npx --yes hyperframes@0.10.85 remove-background assets/speaker.mp4 -o assets/speaker-cutout.webm --quality best
    ```
 
-   照片把输出写成 `assets/speaker-cutout.png`。这条命令不随 Cut 自带，需要电脑上有 Node 和网络，第一次会下载约 170 MB 的模型。普通 CPU 每秒大约处理 2 帧，3 秒视频约 45 秒。超过 5 秒的片段，先告诉用户要等多久。
+   照片把输出写成 `assets/speaker-cutout.png`。这条命令不随 Cut 自带，需要电脑上有 Node 和网络，第一次会下载约 170 MB 的模型。普通 CPU 每秒大约处理 2 帧，3 秒视频约 50 秒。超过 5 秒的片段，先告诉用户要等多久。
 
-4. 看抠像结果再往下做。取头发最乱、动作最大的两三帧，检查有没有缺手、缺头发、把身后物体也抠进来。
+4. 看抠像结果再往下做。取头发最乱、动作最大的两三帧，检查有没有缺手、缺头发、把身后物体也抠进来。弯腰、手臂交叉的时刻最容易抠出破洞，截取时避开。
 
 原片的声音不要丢：两份视频都静音，声音另放一条 `<audio>`。
 
@@ -48,7 +57,7 @@
 
 ## 步骤
 
-1. 先摆静帧。让字停在人物正后方，高度在下巴到肩膀之间，遮住整个词的三到五成。遮得太少看不出前后，太多就读不出来。不要让字从眼睛的高度经过。
+1. 先摆静帧。让字停在人物正后方，高度在下巴到肩膀之间（字的上沿贴近下巴），这里脖子窄、肩膀宽，字既被挡住又认得出来，遮住整个词的三到五成。遮得太少看不出前后，太多就读不出来。不要让字从眼睛的高度经过。竖屏 1080×1920 的站姿半身镜头里，4 个字用 250 像素、上沿在 630 像素实测合适。
 2. 定方向。人物看向哪一侧，字就往哪一侧走，视线会带着观众看过去。
 3. 定时间。全程 2 到 3 秒。口播视频里，让词走到人物身后的那一刻对上说出这个词的时间，时间点用 `studio_audio_markers` 取。
 4. 加上平移和速度曲线（见下一节），起点和终点都在画面外。
