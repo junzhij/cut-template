@@ -1,0 +1,298 @@
+<!doctype html>
+<!--
+  焦点切换对比
+  Based on "focus-rack" from HyperFrames 0.10.85. Copyright 2026 HeyGen, Inc. Licensed under the Apache License 2.0.
+  Changed for cut-template: vertical format, sample pictures, Chinese text, parameters, scoped ids. See REFERENCE.md.
+-->
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>heygen-focus-rack</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  </head>
+  <body>
+      <div id="hgfr-root" data-composition-id="heygen-focus-rack"
+        data-start="0"
+        data-width="1080"
+        data-height="1920"
+        data-poster-time="3" data-duration="4" >
+        <style>
+          #hgfr-root *,
+          #hgfr-root *::before,
+          #hgfr-root *::after {
+            box-sizing: border-box;
+          }
+
+          #hgfr-root {
+            position: relative;
+            width: 1080px;
+            height: 1920px;
+            overflow: hidden;
+            container-type: size;
+            isolation: isolate;
+            background: var(--bg, #0b0c0e);
+            color: var(--fg, #f8fafc);
+            font-family: var(--font-body, Inter, system-ui, sans-serif);
+            pointer-events: none;
+          }
+
+          .fr-clip {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            background: radial-gradient(
+              ellipse at 52% 48%,
+              color-mix(in srgb, var(--fr-accent) 12%, var(--surface, #18202d)) 0%,
+              var(--bg, #0b0c0e) 72%
+            );
+          }
+
+          .fr-stage {
+            position: absolute;
+            inset: 0;
+            perspective: 120cqw;
+            opacity: 0;
+          }
+
+          .fr-card {
+            --fr-blur: 0;
+            position: absolute;
+            top: 21cqh;
+            width: 39cqw;
+            height: 58cqh;
+            padding: 4.2cqh 3.4cqw;
+            overflow: hidden;
+            border: 0.1cqw solid color-mix(in srgb, var(--fr-accent) 28%, #cbd5e1);
+            border-radius: 2.4cqmin;
+            background: linear-gradient(145deg, #ffffff, #e9edf4);
+            box-shadow:
+              0 4.4cqh 10cqh rgba(0, 0, 0, 0.42),
+              inset 0 0.12cqh 0 rgba(255, 255, 255, 0.86);
+            color: #101827;
+            filter: blur(calc(var(--fr-blur) * 1cqw));
+            transform-origin: 50% 50%;
+            will-change: transform, opacity, filter;
+          }
+
+          .fr-card-a {
+            left: 8cqw;
+          }
+
+          .fr-card-b {
+            right: 8cqw;
+          }
+
+          .fr-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+          }
+
+          .fr-kicker {
+            display: flex;
+            align-items: center;
+            gap: 0.8cqw;
+            color: #667085;
+            font-size: 1.15cqw;
+            font-weight: 760;
+            letter-spacing: 0.13em;
+            line-height: 1;
+            text-transform: uppercase;
+          }
+
+          .fr-dot {
+            width: 0.75cqw;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: var(--fr-accent);
+            box-shadow: 0 0 1.4cqw color-mix(in srgb, var(--fr-accent) 52%, transparent);
+          }
+
+          .fr-index {
+            color: #98a2b3;
+            font-family: var(--font-mono, ui-monospace, monospace);
+            font-size: 1.05cqw;
+            font-weight: 700;
+          }
+
+          .fr-label {
+            margin-top: 7.4cqh;
+            max-width: 100%;
+            overflow: hidden;
+            color: #101827;
+            font-family: var(--font-display, Inter, system-ui, sans-serif);
+            font-size: 4.8cqw;
+            font-weight: 790;
+            letter-spacing: -0.055em;
+            line-height: 0.94;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          }
+
+          .fr-rule {
+            width: 100%;
+            height: 0.35cqh;
+            margin-top: 5cqh;
+            border-radius: 99cqh;
+            background: color-mix(in srgb, var(--fr-accent) 76%, #d0d5dd);
+          }
+
+          .fr-copy {
+            display: grid;
+            gap: 1.4cqh;
+            margin-top: 3.2cqh;
+          }
+
+          .fr-line {
+            display: block;
+            height: 1.15cqh;
+            border-radius: 99cqh;
+            background: #c9d0dc;
+          }
+
+          .fr-line:last-child {
+            width: 68%;
+          }
+
+          #hgfr-root { --accent: #ff7a45; --bg: #1b1d22; --surface: #f4efe6; --fg: #1b1d22; }
+          .fr-label { font-size: 76px !important; color: #1b1d22 !important; }
+          .fr-rule { display: none; }
+          .hgfr-photo { position: absolute; left: 0; right: 0; bottom: 0; top: 17%; overflow: hidden; }
+          .hgfr-photo img { width: 100%; height: 100%; object-fit: cover; }
+        </style>
+
+        <div
+          id="focus-rack-clip"
+          class="fr-clip clip"
+          data-start="0"
+          data-duration="4"
+          data-track-index="0"
+        >
+          <div class="fr-stage">
+            <article class="fr-card fr-card-a">
+
+              <div class="fr-label fr-label-a"></div>
+              <div class="fr-rule"></div>
+              <div class="hgfr-photo"><img src="assets/before.webp" alt="" /></div>
+            </article>
+
+            <article class="fr-card fr-card-b">
+
+              <div class="fr-label fr-label-b"></div>
+              <div class="fr-rule"></div>
+              <div class="hgfr-photo"><img src="assets/after.webp" alt="" /></div>
+            </article>
+          </div>
+        </div>
+        <script>
+          (function () {
+            "use strict";
+
+            var root = document.getElementById("hgfr-root");
+            var stage = root.querySelector(".fr-stage");
+            var cardA = root.querySelector(".fr-card-a");
+            var cardB = root.querySelector(".fr-card-b");
+            var labelA = root.querySelector(".fr-label-a");
+            var labelB = root.querySelector(".fr-label-b");
+            var vars =
+              { label_a: "剪之前", label_b: "剪之后", accent: "blue" };
+
+            var accent = vars.accent === "green" || vars.accent === "violet" ? vars.accent : "blue";
+            var accents = { green: "#34d399", blue: "#60a5fa", violet: "#a78bfa" };
+
+            labelA.textContent = vars.label_a == null ? "Draft" : String(vars.label_a);
+            labelB.textContent = vars.label_b == null ? "Published" : String(vars.label_b);
+            root.style.setProperty("--fr-accent", accents[accent]);
+
+            var IN_BASE = 1.32;
+            var OUT_BASE = 0.42;
+            var STAGE_IN_BASE = 0.38;
+            var RACK_AT_BASE = 0.62;
+            var RACK_DURATION_BASE = 0.7;
+            var duration = Math.max(0.001, parseFloat(root.dataset.duration || "3.5"));
+            var fixedDuration = IN_BASE + OUT_BASE;
+            var phaseScale = duration < fixedDuration ? duration / fixedDuration : 1;
+            var IN = IN_BASE * phaseScale;
+            var OUT = OUT_BASE * phaseScale;
+            var STAGE_IN = STAGE_IN_BASE * phaseScale;
+            var RACK_AT = RACK_AT_BASE * phaseScale;
+            var RACK_DURATION = RACK_DURATION_BASE * phaseScale;
+            var HOLD = Math.max(0, duration - IN - OUT);
+            var HOLD_START = IN;
+            var OUT_START = IN + HOLD;
+
+            var tl = gsap.timeline({ paused: true });
+
+            tl.set(stage, { opacity: 0 }, 0);
+            tl.set(
+              cardA,
+              {
+                "--fr-blur": 0,
+                opacity: 1,
+                x: "0cqw",
+                y: "-0.5cqh",
+                scale: 1.045,
+                rotation: -3,
+              },
+              0,
+            );
+            tl.set(
+              cardB,
+              {
+                "--fr-blur": 0.48,
+                opacity: 0.52,
+                x: "1.6cqw",
+                y: "0.8cqh",
+                scale: 0.93,
+                rotation: 2.4,
+              },
+              0,
+            );
+
+            tl.to(stage, { opacity: 1, duration: STAGE_IN, ease: "power2.out" }, 0);
+
+            tl.to(
+              cardA,
+              {
+                "--fr-blur": 0.48,
+                opacity: 0.5,
+                x: "-1.4cqw",
+                y: "0.8cqh",
+                scale: 0.94,
+                rotation: -1.6,
+                duration: RACK_DURATION,
+                ease: "sine.inOut",
+              },
+              RACK_AT,
+            );
+            tl.to(
+              cardB,
+              {
+                "--fr-blur": 0,
+                opacity: 1,
+                x: "-1.6cqw",
+                y: "-0.4cqh",
+                scale: 1.04,
+                rotation: 1.3,
+                duration: RACK_DURATION,
+                ease: "sine.inOut",
+              },
+              RACK_AT,
+            );
+
+            if (HOLD > 0) {
+              tl.to(cardA, { y: "1.15cqh", duration: HOLD, ease: "sine.inOut" }, HOLD_START);
+              tl.to(cardB, { y: "-0.75cqh", duration: HOLD, ease: "sine.inOut" }, HOLD_START);
+            }
+
+            tl.to(stage, { opacity: 0, duration: OUT, ease: "power2.in" }, OUT_START);
+
+            tl.seek(0);
+            window.__timelines = window.__timelines || {};
+            window.__timelines["heygen-focus-rack"] = tl;
+          })();
+        </script>
+      </div>
+    </body>
+</html>

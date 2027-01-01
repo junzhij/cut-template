@@ -1,0 +1,78 @@
+{
+  "name": "heygen-iris-reveal",
+  "type": "hyperframes:block",
+  "title": "圆形镜头揭晓（HeyGen）",
+  "description": "前一张变暗褪色，一个圆从脸部扩大，露出彩色的后一张。适合改造揭晓和回忆转场。改编自 HeyGen HyperFrames 的 iris-reveal。",
+  "tags": [
+    "仅供参考",
+    "HeyGen",
+    "HyperFrames",
+    "理发",
+    "通用",
+    "竖屏",
+    "转场",
+    "圆形",
+    "揭晓",
+    "前后对比"
+  ],
+  "author": "HeyGen",
+  "license": "Apache-2.0",
+  "source": {
+    "name": "HeyGen HyperFrames",
+    "item": "iris-reveal",
+    "version": "0.10.85",
+    "url": "https://github.com/heygen-com/hyperframes/tree/v0.10.85/registry/components/iris-reveal",
+    "adaptedBy": "junzhij"
+  },
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 3,
+  "params": [
+    {
+      "key": "before",
+      "label": "前一张",
+      "type": "text",
+      "default": "assets/before.webp"
+    },
+    {
+      "key": "after",
+      "label": "后一张",
+      "type": "text",
+      "default": "assets/after.webp"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#ffd166"
+    }
+  ],
+  "files": [
+    {
+      "path": "heygen-iris-reveal.html",
+      "target": "compositions/heygen-iris-reveal.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "assets/before.webp",
+      "target": "compositions/heygen-iris-reveal/assets/before.webp",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "assets/after.webp",
+      "target": "compositions/heygen-iris-reveal/assets/after.webp",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/heygen-iris-reveal/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

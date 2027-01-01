@@ -181,6 +181,50 @@
     {
       "name": "vote-split-ending",
       "type": "hyperframes:block"
+    },
+    {
+      "name": "heygen-curtain-reveal",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "heygen-torn-paper-rip",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "heygen-ink-bleed-reveal",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "heygen-halftone-dissolve",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "heygen-paper-collage-reveal",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "heygen-light-sweep-pass",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "heygen-focus-rack",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "heygen-iris-reveal",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "heygen-spring-stack-shuffle",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "heygen-whip-pan-cut",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "heygen-kinetic-type-swap",
+      "type": "hyperframes:block"
     }
   ]
 }

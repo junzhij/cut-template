@@ -1,0 +1,78 @@
+{
+  "name": "heygen-halftone-dissolve",
+  "type": "hyperframes:block",
+  "title": "网点换画面（HeyGen）",
+  "description": "彩色网点从左往右长大盖住前一张，退去后换成后一张。适合换发型、换造型和复古风转场。改编自 HeyGen HyperFrames 的 halftone-dissolve。",
+  "tags": [
+    "仅供参考",
+    "HeyGen",
+    "HyperFrames",
+    "理发",
+    "通用",
+    "竖屏",
+    "转场",
+    "网点",
+    "复古",
+    "前后对比"
+  ],
+  "author": "HeyGen",
+  "license": "Apache-2.0",
+  "source": {
+    "name": "HeyGen HyperFrames",
+    "item": "halftone-dissolve",
+    "version": "0.10.85",
+    "url": "https://github.com/heygen-com/hyperframes/tree/v0.10.85/registry/components/halftone-dissolve",
+    "adaptedBy": "junzhij"
+  },
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 3.2,
+  "params": [
+    {
+      "key": "before",
+      "label": "前一张",
+      "type": "text",
+      "default": "assets/before.webp"
+    },
+    {
+      "key": "after",
+      "label": "后一张",
+      "type": "text",
+      "default": "assets/after.webp"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#ff5a36"
+    }
+  ],
+  "files": [
+    {
+      "path": "heygen-halftone-dissolve.html",
+      "target": "compositions/heygen-halftone-dissolve.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "assets/before.webp",
+      "target": "compositions/heygen-halftone-dissolve/assets/before.webp",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "assets/after.webp",
+      "target": "compositions/heygen-halftone-dissolve/assets/after.webp",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/heygen-halftone-dissolve/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}
