@@ -13,12 +13,18 @@
     {
       "name": "data-argument",
       "type": "hyperframes:block"
+    },
+    {
+      "name": "person-freeze-intro",
+      "type": "hyperframes:block"
     }
   ],
   "recipes": [
     {
       "name": "text-behind-person"
     },
-    { "name": "freeze-cutout-intro" }
+    {
+      "name": "freeze-cutout-intro"
+    }
   ]
 }
