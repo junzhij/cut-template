@@ -41,7 +41,7 @@ async function open(path, width, height, scale) {
     return route.fulfill({ path: file, contentType: MIME[extname(file)] });
   });
   await page.goto(`${ORIGIN}/${path}`);
-  for (const weight of [400, 700]) await page.addStyleTag({ url: `${ORIGIN}/~fonts/${weight}.css` });
+  for (const weight of [400, 700, 900]) await page.addStyleTag({ url: `${ORIGIN}/~fonts/${weight}.css` });
   await page.addStyleTag({ content: "body{margin:0}" });
   await page.evaluate(() => document.fonts.ready);
   return page;

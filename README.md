@@ -7,6 +7,9 @@
 | [产品发布开场](blocks/product-launch-hero) | 16:9，8 秒 | 光效、产品截图入场、逐字标题、三个卖点 |
 | [口播包装](blocks/talking-head-pack) | 9:16，15 秒 | 开头问题、人名条、两个关键词，留出字幕位置 |
 | [数据论证](blocks/data-argument) | 16:9，10 秒 | 大数字、柱状图、重点标注、结论 |
+| [人物定格登场](blocks/person-freeze-intro) | 9:16，2.6 秒 | 人物停在一帧，墙变品牌色，人带白边站出来报身份；自带通用人物占位 |
+
+「人物定格登场」用实拍试过，换上自己的两张图就能直接用，不属于「仅供参考」。
 
 ### 理发工作室
 
@@ -107,7 +110,7 @@
 - 每个参数的默认值在页面里只能出现一次，Cut 的参数面板靠它找到要改的位置。
 - 横屏和竖屏做成两个模板，模板之间不互相依赖。
 
-`product-launch-hero` 的截图和 `talking-head-pack` 的人物都是为本仓库画的示例，源文件在 `scripts/art/`，用 `npm run previews -- --art` 重新生成。理发模板里的人物也是画出来的示例，不是真人，用 `npm run previews -- --salon` 重新生成；换成自己店里的照片再发布。
+`product-launch-hero` 的截图和 `talking-head-pack` 的人物都是为本仓库画的示例，源文件在 `scripts/art/`，用 `npm run previews -- --art` 重新生成。理发模板里的人物也是画出来的示例，不是真人，用 `npm run previews -- --salon` 重新生成；换成自己店里的照片再发布。`person-freeze-intro` 的通用人物也是画出来的，源文件是 `scripts/art/mannequin.html`。
 
 ### 「仅供参考」标签
 

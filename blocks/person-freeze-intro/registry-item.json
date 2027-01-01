@@ -1,0 +1,106 @@
+{
+  "name": "person-freeze-intro",
+  "type": "hyperframes:block",
+  "title": "人物定格登场",
+  "description": "视频停在人物姿势最好的一帧，身后的墙变成品牌色，人物带白边站出来报身份，再回到原画面。自带通用人物占位，换上自己的截图和抠像就能用。",
+  "tags": [
+    "人物介绍",
+    "出场",
+    "定格",
+    "抠像",
+    "描边",
+    "竖屏",
+    "理发",
+    "店主",
+    "讲师",
+    "嘉宾",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 2.6,
+  "params": [
+    {
+      "key": "still",
+      "label": "停住的那一帧",
+      "type": "text",
+      "default": "assets/still.webp"
+    },
+    {
+      "key": "cutout",
+      "label": "同一帧的人物抠像（透明底）",
+      "type": "text",
+      "default": "assets/cutout.webp"
+    },
+    {
+      "key": "title",
+      "label": "身份或名字",
+      "type": "text",
+      "default": "今日主理人"
+    },
+    {
+      "key": "tag",
+      "label": "一句介绍",
+      "type": "text",
+      "default": "这里写一句介绍"
+    },
+    {
+      "key": "accent",
+      "label": "墙的颜色",
+      "type": "color",
+      "default": "#2a55d6"
+    },
+    {
+      "key": "paper",
+      "label": "白边和文字底色",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "person-freeze-intro.html",
+      "target": "compositions/person-freeze-intro.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "assets/still.webp",
+      "target": "compositions/person-freeze-intro/assets/still.webp",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "assets/cutout.webp",
+      "target": "compositions/person-freeze-intro/assets/cutout.webp",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/person-freeze-intro/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

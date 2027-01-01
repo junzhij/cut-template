@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>person-freeze-intro</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #pfi-root {
+        --pfi-own-accent: #2a55d6;
+        --pfi-own-paper: #ffffff;
+        --pfi-accent: var(--pfi-own-accent);
+        --pfi-paper: var(--pfi-own-paper);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+        font-weight: 900;
+      }
+      #pfi-root[data-palette$="-project"] {
+        --pfi-accent: var(--accent, var(--pfi-own-accent));
+        --pfi-paper: var(--ground, var(--pfi-own-paper));
+      }
+      :where(#pfi-root) * { box-sizing: border-box; margin: 0; }
+      .pfi-all { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      /* The wall and the person grow from one point, low in the chest, so the person always covers
+         the same person still standing in the wall picture. */
+      .pfi-wall, #pfi-person { transform-origin: 600px 1500px; }
+      .pfi-wall { filter: grayscale(1) contrast(1.7) brightness(1.15); }
+      #pfi-tint { background: var(--pfi-accent); mix-blend-mode: multiply; }
+      #pfi-lift { background: var(--pfi-accent); opacity: 0.22; }
+      #pfi-title { position: absolute; left: 0; right: 0; top: 76px; display: flex; justify-content: center; overflow: hidden; font-size: 188px; line-height: 1.1; white-space: nowrap; color: var(--pfi-paper); }
+      #pfi-title span { display: block; white-space: pre; }
+      #pfi-edge { color: var(--pfi-paper); }
+      #pfi-shadow { color: #000000; }
+      #pfi-tag { position: absolute; left: 64px; top: 1490px; padding: 20px 36px 24px; background: var(--pfi-paper); color: var(--pfi-accent); font-size: 72px; line-height: 1.1; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="pfi-root"
+      data-composition-id="person-freeze-intro"
+      data-palette="palette-own"
+      data-start="0"
+      data-duration="2.6"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="1.5"
+    >
+      <section id="pfi-scene" class="clip pfi-all" data-start="0" data-duration="2.6" data-track-index="0">
+        <img id="pfi-still" class="pfi-all" src="assets/still.webp" alt="" />
+        <div id="pfi-world" class="pfi-all">
+          <div id="pfi-tint" class="pfi-all"></div>
+          <div id="pfi-lift" class="pfi-all"></div>
+        </div>
+        <p id="pfi-title">今日主理人</p>
+        <div id="pfi-person" class="pfi-all">
+          <canvas id="pfi-shadow" class="pfi-all" width="1080" height="1920"></canvas>
+          <canvas id="pfi-edge" class="pfi-all" width="1080" height="1920"></canvas>
+          <img id="pfi-cutout" class="pfi-all" src="assets/cutout.webp" alt="" />
+        </div>
+        <p id="pfi-tag">这里写一句介绍</p>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const OUT = 2.6; // the clip goes on here, from the same frame
+        const $ = (id) => document.getElementById(id);
+
+        // The coloured wall is the frozen picture once more, under the tint
+        const wall = $("pfi-still").cloneNode();
+        wall.removeAttribute("id");
+        wall.classList.add("pfi-wall");
+        $("pfi-world").prepend(wall);
+
+        // The white edge is the cut-out itself, stamped around a circle and filled with one colour, so a
+        // new picture needs no second file. Arms cut off by the frame get no line there.
+        const cutout = $("pfi-cutout");
+        function silhouette(canvas) {
+          const g = canvas.getContext("2d");
+          const ratio = Math.max(1080 / cutout.naturalWidth, 1920 / cutout.naturalHeight);
+          const w = cutout.naturalWidth * ratio, h = cutout.naturalHeight * ratio;
+          g.globalCompositeOperation = "source-over";
+          g.clearRect(0, 0, 1080, 1920);
+          for (const r of [7, 14]) {
+            for (let i = 0; i < 32; i++) {
+              const a = (i / 32) * 2 * Math.PI;
+              g.drawImage(cutout, (1080 - w) / 2 + r * Math.cos(a), (1920 - h) / 2 + r * Math.sin(a), w, h);
+            }
+          }
+          g.globalCompositeOperation = "source-in";
+          g.fillStyle = getComputedStyle(canvas).color;
+          g.fillRect(0, 0, 1080, 1920);
+        }
+        const outline = () => ["pfi-shadow", "pfi-edge"].forEach((id) => silhouette($(id)));
+        if (cutout.complete && cutout.naturalWidth) outline();
+        else cutout.addEventListener("load", outline);
+
+        // Long words shrink to the space they have; widths are estimated, so no font has to be loaded
+        function fit(el, width) {
+          const ems = Array.from(el.textContent.trim()).reduce(
+            (sum, c) => sum + (c > "\u2e7f" ? 1 : /[A-Z@%&]/.test(c) ? 0.76 : c === " " ? 0.28 : 0.62), 0);
+          el.style.fontSize = Math.min(parseFloat(getComputedStyle(el).fontSize), width / Math.max(ems, 1)) + "px";
+        }
+        const title = $("pfi-title");
+        fit(title, 980);
+        fit($("pfi-tag"), 880);
+        const letters = Array.from(title.textContent.trim());
+        title.textContent = "";
+        for (const c of letters) title.appendChild(Object.assign(document.createElement("span"), { textContent: c }));
+        const spread = Math.min(0.045, 0.22 / letters.length);
+
+        const circle = (r) => `circle(${r}px at 540px 900px)`;
+        // In: the wall changes colour behind the person, then the person steps out of it
+        tl.fromTo("#pfi-world", { clipPath: circle(0) }, { clipPath: circle(1300), duration: 0.4, ease: "power2.out" }, 0)
+          .fromTo("#pfi-edge", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "none" }, 0.03)
+          .fromTo("#pfi-person", { scale: 1 }, { scale: 1.08, duration: 0.42, ease: "back.out(2.2)" }, 0.03)
+          .fromTo("#pfi-shadow", { x: 0, y: 0, opacity: 0 }, { x: -26, y: 16, opacity: 0.36, duration: 0.42, ease: "power3.out" }, 0.06)
+          .fromTo("#pfi-title span", { yPercent: 112 }, { yPercent: 0, duration: 0.5, ease: "expo.out", stagger: spread }, 0.16)
+          .fromTo("#pfi-tag", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.38, ease: "power3.inOut" }, 0.5)
+          // Hold: a slow push, so the freeze does not look like a stalled video
+          .to("#pfi-person", { scale: 1.1, duration: OUT - 0.9, ease: "none" }, 0.55)
+          .fromTo(wall, { scale: 1 }, { scale: 1.035, duration: OUT - 0.35, ease: "none" }, 0)
+          // Out: everything is back on the frozen picture before the clip goes on
+          .to("#pfi-tag", { clipPath: "inset(0 0% 0 100%)", duration: 0.24, ease: "power3.in" }, OUT - 0.46)
+          .to("#pfi-title span", { yPercent: -112, duration: 0.24, ease: "power3.in", stagger: spread / 2 }, OUT - 0.46)
+          .to("#pfi-person", { scale: 1, duration: 0.3, ease: "power3.inOut" }, OUT - 0.34)
+          .to("#pfi-shadow", { x: 0, y: 0, opacity: 0, duration: 0.3, ease: "power3.inOut" }, OUT - 0.34)
+          .to(wall, { scale: 1, duration: 0.3, ease: "power3.inOut" }, OUT - 0.34)
+          .to("#pfi-world", { clipPath: circle(0), duration: 0.3, ease: "power2.in" }, OUT - 0.34)
+          .to("#pfi-edge", { opacity: 0, duration: 0.1, ease: "none" }, OUT - 0.14);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["person-freeze-intro"] = tl;
+      })();
+    </script>
+  </body>
+</html>

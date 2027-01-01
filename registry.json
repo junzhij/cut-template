@@ -15,6 +15,10 @@
       "type": "hyperframes:block"
     },
     {
+      "name": "person-freeze-intro",
+      "type": "hyperframes:block"
+    },
+    {
       "name": "hair-flow-lines",
       "type": "hyperframes:block"
     },
@@ -231,6 +235,8 @@
     {
       "name": "text-behind-person"
     },
-    { "name": "freeze-cutout-intro" }
+    {
+      "name": "freeze-cutout-intro"
+    }
   ]
 }
