@@ -66,7 +66,7 @@
 
 ### 来自 HeyGen
 
-改编自 [HeyGen HyperFrames](https://github.com/heygen-com/hyperframes) 0.10.85（Apache-2.0），改成了 9:16 竖屏、中文和可改参数。动作本身来自 HeyGen，版权说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+仅供参考。改编自 [HeyGen HyperFrames](https://github.com/heygen-com/hyperframes) 0.10.85（Apache-2.0），改成了 9:16 竖屏、中文和可改参数。动作本身来自 HeyGen，版权说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 | 模板 | 时长 | 原组件 |
 | --- | --- | --- |
