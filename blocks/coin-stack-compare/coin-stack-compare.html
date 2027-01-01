@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>coin-stack-compare</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #csc-root {
+        --csc-own-ground: #1f4d3a;
+        --csc-own-ink: #fdf6df;
+        --csc-own-accent: #f5c542;
+        --csc-ground: var(--csc-own-ground);
+        --csc-ink: var(--csc-own-ink);
+        --csc-accent: var(--csc-own-accent);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        color: var(--csc-ink);
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+        font-weight: 700;
+      }
+      #csc-root[data-palette$="-project"] {
+        --csc-ground: var(--ground, var(--csc-own-ground));
+        --csc-ink: var(--ink, var(--csc-own-ink));
+        --csc-accent: var(--accent, var(--csc-own-accent));
+      }
+      :where(#csc-root) * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      .csc-all {
+        position: absolute;
+        inset: 0;
+      }
+      #csc-root svg {
+        position: absolute;
+        overflow: visible;
+      }
+      #csc-root { background: var(--csc-ground); }
+      #csc-title { position: absolute; left: 80px; top: 180px; font-size: 104px; line-height: 1.3; white-space: nowrap; }
+      .csc-name { position: absolute; top: 1230px; width: 400px; text-align: center; font-size: 68px; line-height: 1.3; white-space: nowrap; }
+      .csc-price { position: absolute; top: 1320px; width: 400px; text-align: center; font-size: 104px; line-height: 1.2; white-space: nowrap; }
+      .csc-left { left: 80px; }
+      .csc-right { left: 600px; }
+      #csc-floor { fill: var(--csc-ink); }
+      .csc-rim { fill: #b27c16; }
+      .csc-face { fill: var(--csc-accent); }
+      .csc-mark { fill: none; stroke: #b27c16; stroke-width: 6px; }
+      #csc-rule { stroke: var(--csc-ink); stroke-width: 7px; stroke-dasharray: 20 14; }
+      #csc-gap { position: absolute; left: 540px; width: 480px; text-align: center; font-size: 96px; line-height: 1.2; white-space: nowrap; color: var(--csc-accent); }
+    </style>
+  </head>
+  <body>
+    <div
+      id="csc-root"
+      data-composition-id="coin-stack-compare"
+      data-palette="palette-own"
+      data-left="left-15"
+      data-right="right-5"
+      data-start="0"
+      data-duration="6.5"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="5.6"
+    >
+      <section id="csc-scene" class="clip csc-all" data-start="0" data-duration="6.5" data-track-index="0">
+        <p id="csc-title">一个月花多少</p>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true">
+          <rect id="csc-floor" x="80" y="1200" width="920" height="10" />
+          <g id="csc-coins"></g>
+          <path id="csc-rule" d="M420 0H1000" />
+        </svg>
+        <p class="csc-name csc-left">每天买</p>
+        <p id="csc-price-1" class="csc-price csc-left">¥540</p>
+        <p class="csc-name csc-right">自己做</p>
+        <p id="csc-price-2" class="csc-price csc-right">¥180</p>
+        <p id="csc-gap">差出 ¥360</p>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const root = document.getElementById("csc-root");
+
+        // Shrinks one-line texts whose replacement is longer than its space; lines given together
+        // keep one size. Widths are estimated from the characters, so no font has to be loaded.
+        function fit(selector, width) {
+          const lines = Array.from(document.querySelectorAll(selector));
+          const sizes = lines.map(function (el) {
+            const ems = Array.from(el.textContent.trim()).reduce(function (sum, c) {
+              return sum + (c > "\u2e7f" ? 1 : /[A-Z@%&]/.test(c) ? 0.72 : c === " " ? 0.28 : 0.6);
+            }, 0);
+            const css = getComputedStyle(el);
+            const size = parseFloat(css.fontSize);
+            return Math.min(size, width / Math.max(ems * (1 + (parseFloat(css.letterSpacing) || 0) / size), 1));
+          });
+          lines.forEach(function (el) {
+            el.style.fontSize = Math.min.apply(null, sizes) + "px";
+          });
+        }
+        function show(selector, at, extra) {
+          tl.fromTo(
+            selector,
+            { opacity: 0, y: 36 },
+            Object.assign({ opacity: 1, y: 0, duration: 0.5, ease: "power4.out" }, extra),
+            at,
+          );
+        }
+        function pop(selector, at, extra) {
+          tl.fromTo(
+            selector,
+            { opacity: 0, scale: 0.5 },
+            Object.assign({ opacity: 1, scale: 1, duration: 0.42, ease: "back.out(1.9)" }, extra),
+            at,
+          );
+        }
+
+        fit("#csc-title", 920);
+        fit(".csc-name", 400);
+        fit(".csc-price", 400);
+        fit("#csc-gap", 480);
+        const pile = document.getElementById("csc-coins");
+        const counts = [root.dataset.left, root.dataset.right].map(function (v) { return Number(v.split("-")[1]); });
+        const top = [0, 1].map(function (side) { return 1180 - counts[side] * 46; });
+        show("#csc-title", 0.1);
+        tl.fromTo("#csc-floor", { scaleX: 0, transformOrigin: "50% 50%" }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 0.2);
+        tl.fromTo(".csc-name", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.4);
+        const pace = 2.5 / Math.max(counts[0], counts[1]);
+        for (let i = 0; i < 16; i++) {
+          [0, 1].forEach(function (side) {
+            if (i >= counts[side]) return;
+            const spot = document.createElementNS(pile.namespaceURI, "g");
+            // A fixed wobble keeps the pile from looking printed
+            spot.setAttribute("transform", "translate(" + (side * 520 + 280 + ((i * 5 + side * 3) % 7) * 4 - 12) + " " + (1172 - i * 46) + ")");
+            const coin = document.createElementNS(pile.namespaceURI, "g");
+            [["csc-rim", "M-130 -18V16A130 34 0 0 0 130 16V-18Z"], ["csc-face", "M-130 -18A130 34 0 1 1 130 -18A130 34 0 1 1 -130 -18Z"], ["csc-mark", "M-96 -18A96 22 0 1 1 96 -18A96 22 0 1 1 -96 -18Z"]].forEach(function (part) {
+              const path = document.createElementNS(pile.namespaceURI, "path");
+              path.setAttribute("class", part[0]);
+              path.setAttribute("d", part[1]);
+              coin.appendChild(path);
+            });
+            spot.appendChild(coin);
+            pile.appendChild(spot);
+            const at = 0.8 + i * pace + side * 0.06;
+            tl.fromTo(coin, { y: -1300 }, { y: 0, duration: 0.34, ease: "power2.in" }, at);
+            tl.to(coin, { scaleY: 0.8, svgOrigin: "0 16", duration: 0.06, yoyo: true, repeat: 1 }, at + 0.34);
+          });
+        }
+        const done = [0, 1].map(function (side) { return 0.8 + counts[side] * pace + 0.3; });
+        pop("#csc-price-1", done[0]);
+        pop("#csc-price-2", done[1]);
+        // The gap is measured from the top of the taller pile down to the lower one
+        const high = Math.min(top[0], top[1]);
+        const low = Math.max(top[0], top[1]);
+        const taller = counts[0] >= counts[1] ? 0 : 1;
+        const rule = document.getElementById("csc-rule");
+        rule.setAttribute("d", taller === 0 ? "M430 " + high + "H1000M800 " + (high + 20) + "V" + (low - 20) : "M80 " + high + "H650M280 " + (high + 20) + "V" + (low - 20));
+        const gap = document.getElementById("csc-gap");
+        gap.style.left = taller === 0 ? "560px" : "40px";
+        gap.style.top = high - 140 + "px";
+        tl.fromTo(rule, { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4);
+        pop("#csc-gap", 4.15);
+
+        tl.to({}, { duration: 0.01 }, 6.49);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["coin-stack-compare"] = tl;
+      })();
+    </script>
+  </body>
+</html>

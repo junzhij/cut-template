@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>salon-logo-outro</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #slo-root {
+        --slo-own-ground: #121317;
+        --slo-own-ink: #f5efe3;
+        --slo-own-accent: #e1352c;
+        --slo-ground: var(--slo-own-ground);
+        --slo-ink: var(--slo-own-ink);
+        --slo-accent: var(--slo-own-accent);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        color: var(--slo-ink);
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+        font-weight: 700;
+      }
+      #slo-root[data-palette$="-project"] {
+        --slo-ground: var(--ground, var(--slo-own-ground));
+        --slo-ink: var(--ink, var(--slo-own-ink));
+        --slo-accent: var(--accent, var(--slo-own-accent));
+      }
+      :where(#slo-root) * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      .slo-all {
+        position: absolute;
+        inset: 0;
+      }
+      #slo-root svg {
+        position: absolute;
+        overflow: visible;
+      }
+      #slo-root { background: var(--slo-ground); }
+      .slo-name { position: absolute; left: 0; top: 720px; width: 1080px; text-align: center; font-size: 220px; line-height: 300px; white-space: nowrap; }
+      #slo-name-1 { clip-path: polygon(0 0, 100% 0, 100% 40%, 0 62%); }
+      #slo-name-2 { clip-path: polygon(0 62%, 100% 40%, 100% 100%, 0 100%); }
+      #slo-pole { position: absolute; left: 190px; top: 1050px; width: 700px; height: 26px; background: repeating-linear-gradient(-45deg, var(--slo-accent) 0 20px, var(--slo-ink) 20px 40px, #2f5fa8 40px 60px, var(--slo-ink) 60px 80px) 0 0 / 226.3px 100%; }
+      #slo-line { position: absolute; left: 0; top: 1115px; width: 1080px; text-align: center; font-size: 60px; line-height: 1.4; white-space: nowrap; }
+      #slo-handle { position: absolute; left: 0; top: 1220px; width: 1080px; text-align: center; font-size: 46px; font-weight: 400; line-height: 1.4; white-space: nowrap; opacity: 0.85; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="slo-root"
+      data-composition-id="salon-logo-outro"
+      data-palette="palette-own"
+      data-start="0"
+      data-duration="4.5"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="3.4"
+    >
+      <section id="slo-scene" class="clip slo-all" data-start="0" data-duration="4.5" data-track-index="0">
+        <p id="slo-name-1" class="slo-name">你的店名</p>
+        <p id="slo-name-2" class="slo-name" aria-hidden="true"></p>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true"><g id="slo-run"><g transform="translate(540 873) rotate(-3.5) scale(1.5)"><g id="slo-sc"><g class="slo-blade-a"><path d="M-26 -9L168 -5Q176 0 166 5L-8 13Z" fill="#dfe3e6"/><path d="M-26 -9L168 -5L-14 2Z" fill="#fff"/><path d="M-20 2Q-60 10 -84 26" fill="none" stroke="#2b2d33" stroke-width="15"/><ellipse cx="-116" cy="42" rx="38" ry="27" fill="none" stroke="#2b2d33" stroke-width="14"/></g><g class="slo-blade-b"><path d="M-26 9L168 5Q176 0 166 -5L-8 -13Z" fill="#c3c9cf"/><path d="M-20 -2Q-60 -10 -84 -26" fill="none" stroke="#2b2d33" stroke-width="15"/><ellipse cx="-116" cy="-42" rx="38" ry="27" fill="none" stroke="#2b2d33" stroke-width="14"/></g><circle r="8" fill="#8b9097"/></g></g></g></svg>
+        <div id="slo-pole"></div>
+        <p id="slo-line">认真剪好每一个头</p>
+        <p id="slo-handle">@你的账号</p>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const root = document.getElementById("slo-root");
+
+        // Shrinks one-line texts whose replacement is longer than its space; lines given together
+        // keep one size. Widths are estimated from the characters, so no font has to be loaded.
+        function fit(selector, width) {
+          const lines = Array.from(document.querySelectorAll(selector));
+          const sizes = lines.map(function (el) {
+            const ems = Array.from(el.textContent.trim()).reduce(function (sum, c) {
+              return sum + (c > "\u2e7f" ? 1 : /[A-Z@%&]/.test(c) ? 0.72 : c === " " ? 0.28 : 0.6);
+            }, 0);
+            const css = getComputedStyle(el);
+            const size = parseFloat(css.fontSize);
+            return Math.min(size, width / Math.max(ems * (1 + (parseFloat(css.letterSpacing) || 0) / size), 1));
+          });
+          lines.forEach(function (el) {
+            el.style.fontSize = Math.min.apply(null, sizes) + "px";
+          });
+        }
+        function show(selector, at, extra) {
+          tl.fromTo(
+            selector,
+            { opacity: 0, y: 36 },
+            Object.assign({ opacity: 1, y: 0, duration: 0.5, ease: "power4.out" }, extra),
+            at,
+          );
+        }
+        // Opens and closes the scissors a whole number of times
+        function snip(id, at, duration, times) {
+          ["a", "b"].forEach(function (side, i) {
+            const open = i === 0 ? 17 : -17;
+            tl.fromTo("#slo-" + id + " .slo-blade-" + side, { rotation: open, svgOrigin: "0 0" }, { rotation: 0, svgOrigin: "0 0", duration: duration / (times * 2), ease: "sine.inOut", repeat: times * 2 - 1, yoyo: true }, at);
+          });
+        }
+
+        // The lower half repeats the name, so one parameter changes both
+        document.getElementById("slo-name-2").textContent = document.getElementById("slo-name-1").textContent;
+        fit(".slo-name", 940);
+        fit("#slo-line", 940);
+        fit("#slo-handle", 940);
+        tl.fromTo(".slo-name", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0.1);
+        tl.fromTo("#slo-run", { x: -900, y: 55 }, { x: 900, y: -55, duration: 0.75, ease: "power2.in" }, 0.4);
+        snip("sc", 0.4, 0.75, 3);
+        tl.to("#slo-name-1", { x: -46, y: -22, duration: 0.3, ease: "power3.out" }, 0.95);
+        tl.to("#slo-name-2", { x: 46, y: 22, duration: 0.3, ease: "power3.out" }, 0.95);
+        tl.to(".slo-name", { x: 0, y: 0, duration: 0.28, ease: "power4.in" }, 1.5);
+        tl.fromTo("#slo-pole", { clipPath: "inset(0 50% 0 50%)" }, { clipPath: "inset(0 0% 0 0%)", duration: 0.5, ease: "expo.out" }, 1.78);
+        tl.fromTo("#slo-pole", { backgroundPosition: "0px 0px" }, { backgroundPosition: "226.3px 0px", duration: 2.6, ease: "none" }, 1.78);
+        show("#slo-line", 2.0);
+        show("#slo-handle", 2.25);
+
+        tl.to({}, { duration: 0.01 }, 4.49);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["salon-logo-outro"] = tl;
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>reference-card</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #rfc-root {
+        --rfc-own-ground: #fff6e0;
+        --rfc-own-ink: #17130f;
+        --rfc-own-accent: #e8262b;
+        --rfc-ground: var(--rfc-own-ground);
+        --rfc-ink: var(--rfc-own-ink);
+        --rfc-accent: var(--rfc-own-accent);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        color: #fff;
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+        font-weight: 700;
+      }
+      #rfc-root[data-palette$="-project"] {
+        --rfc-accent: var(--accent, var(--rfc-own-accent));
+      }
+      :where(#rfc-root) * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      .rfc-all {
+        position: absolute;
+        inset: 0;
+      }
+      #rfc-root svg {
+        position: absolute;
+        overflow: visible;
+      }
+      .rfc-pen {
+        fill: var(--rfc-accent);
+        stroke: rgba(20, 12, 12, 0.72);
+        stroke-width: 3px;
+        paint-order: stroke;
+      }
+      .rfc-pen.rfc-light {
+        fill: var(--rfc-ground);
+      }
+      .rfc-label {
+        position: absolute;
+        white-space: nowrap;
+        font-size: 72px;
+        font-style: italic;
+        line-height: 1.2;
+        -webkit-text-stroke: 12px rgba(20, 14, 14, 0.82);
+        paint-order: stroke fill;
+      }
+      #rfc-dim { background: rgba(8, 10, 14, 0.66); }
+      #rfc-card {
+        position: absolute;
+        left: 190px;
+        top: 220px;
+        width: 760px;
+        height: 1013px;
+        overflow: hidden;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+      }
+      #rfc-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+      #rfc-caption {
+        left: 0;
+        top: 1270px;
+        width: 1080px;
+        font-size: 84px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="rfc-root"
+      data-composition-id="reference-card"
+      data-palette="palette-own"
+      data-start="0"
+      data-duration="4.5"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="2.8"
+    >
+      <section id="rfc-scene" class="clip rfc-all" data-start="0" data-duration="4.5" data-track-index="0">
+        <div id="rfc-dim" class="rfc-all"></div>
+        <div id="rfc-card"><img id="rfc-photo" src="assets/reference.webp" alt="" /></div>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true">
+          <path id="rfc-ring" class="rfc-ink" data-w="20" d="M330 452C352 330 620 268 776 330C900 388 836 520 640 548C456 572 300 548 326 436C340 384 420 342 520 322" />
+          <path id="rfc-arrow" class="rfc-ink rfc-light" data-w="20" data-arrow="1" d="M40 640C90 560 170 520 276 500" />
+        </svg>
+        <p id="rfc-caption" class="rfc-label">（像这样）</p>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const root = document.getElementById("rfc-root");
+
+        // Shrinks one-line texts whose replacement is longer than its space; lines given together
+        // keep one size. Widths are estimated from the characters, so no font has to be loaded.
+        function fit(selector, width) {
+          const lines = Array.from(document.querySelectorAll(selector));
+          const sizes = lines.map(function (el) {
+            const ems = Array.from(el.textContent.trim()).reduce(function (sum, c) {
+              return sum + (c > "\u2e7f" ? 1 : /[A-Z@%&]/.test(c) ? 0.72 : c === " " ? 0.28 : 0.6);
+            }, 0);
+            const css = getComputedStyle(el);
+            const size = parseFloat(css.fontSize);
+            return Math.min(size, width / Math.max(ems * (1 + (parseFloat(css.letterSpacing) || 0) / size), 1));
+          });
+          lines.forEach(function (el) {
+            el.style.fontSize = Math.min.apply(null, sizes) + "px";
+          });
+        }
+        // Turns each centre line (path.rfc-ink) into a tapered pen stroke that a mask can draw on.
+        // data-w is the thickness, data-arrow adds a head; to move a stroke, edit only its d.
+        function ink() {
+          const ns = root.querySelector("svg").namespaceURI;
+          const make = function (tag, attrs, parent) {
+            const el = document.createElementNS(ns, tag);
+            Object.keys(attrs).forEach(function (key) {
+              el.setAttribute(key, attrs[key]);
+            });
+            return parent.appendChild(el);
+          };
+          root.querySelectorAll("path.rfc-ink").forEach(function (line) {
+            const length = line.getTotalLength();
+            const w = Number(line.dataset.w);
+            const steps = 48;
+            const left = [];
+            const right = [];
+            for (let i = 0; i <= steps; i++) {
+              const u = i / steps;
+              const p = line.getPointAtLength(u * length);
+              const a = line.getPointAtLength(Math.max(0, u * length - 1));
+              const b = line.getPointAtLength(Math.min(length, u * length + 1));
+              const turn = Math.atan2(b.y - a.y, b.x - a.x) + Math.PI / 2;
+              const half = (w / 2) * (0.22 + 0.78 * Math.pow(Math.sin(Math.PI * Math.min(1, 0.06 + u * 0.9)), 0.55));
+              left.push((p.x + Math.cos(turn) * half).toFixed(1) + " " + (p.y + Math.sin(turn) * half).toFixed(1));
+              right.unshift((p.x - Math.cos(turn) * half).toFixed(1) + " " + (p.y - Math.sin(turn) * half).toFixed(1));
+            }
+            const group = make("g", { id: line.id + "-on", class: line.getAttribute("class").replace("rfc-ink", "rfc-pen") }, line.parentNode);
+            const mask = make("mask", { id: line.id + "-mask", maskUnits: "userSpaceOnUse", x: -1200, y: -1200, width: 3600, height: 3600 }, group);
+            make("path", { id: line.id + "-draw", d: line.getAttribute("d"), fill: "none", stroke: "#fff", "stroke-width": w * 2 + 14, "stroke-dasharray": length + " " + (length + 9), "stroke-dashoffset": length + 2 }, mask);
+            const body = make("g", { mask: "url(#" + line.id + "-mask)" }, group);
+            make("path", { d: "M" + left.concat(right).join("L") + "Z" }, body);
+            if (line.dataset.arrow) {
+              const tip = line.getPointAtLength(length);
+              const back = line.getPointAtLength(length - w * 1.5);
+              const angle = (Math.atan2(tip.y - back.y, tip.x - back.x) * 180) / Math.PI;
+              const spot = make("g", { transform: "translate(" + tip.x + " " + tip.y + ") rotate(" + angle + ")" }, group);
+              const s = w * 1.7;
+              make("path", { id: line.id + "-head", d: "M" + s * 0.55 + " 0L" + -s + " " + -s * 0.85 + "L" + -s * 0.45 + " 0L" + -s + " " + s * 0.85 + "Z" }, spot);
+            }
+            line.remove();
+          });
+        }
+        function draw(id, at, duration) {
+          tl.to("#rfc-" + id + "-draw", { strokeDashoffset: 0, duration: duration, ease: "power2.inOut" }, at);
+          if (document.getElementById("rfc-" + id + "-head")) {
+            tl.fromTo("#rfc-" + id + "-head", { scale: 0, svgOrigin: "0 0" }, { scale: 1, svgOrigin: "0 0", duration: 0.18, ease: "back.out(2)" }, at + duration * 0.82);
+          }
+        }
+        function pop(selector, at, extra) {
+          tl.fromTo(
+            selector,
+            { opacity: 0, scale: 0.5 },
+            Object.assign({ opacity: 1, scale: 1, duration: 0.42, ease: "back.out(1.9)" }, extra),
+            at,
+          );
+        }
+
+        ink();
+        fit("#rfc-caption", 940);
+        tl.fromTo("#rfc-dim", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0);
+        tl.fromTo("#rfc-card", { opacity: 0, y: 50, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power4.out" }, 0.1);
+        // Develops like a photograph: blown out and soft first, then true
+        tl.fromTo("#rfc-photo", { filter: "blur(28px) brightness(2.6)" }, { filter: "blur(0px) brightness(1)", duration: 0.6, ease: "power2.out" }, 0.15);
+        tl.fromTo("#rfc-photo", { scale: 1.12 }, { scale: 1, duration: 4.3, ease: "power1.out" }, 0.15);
+        pop("#rfc-caption", 0.6);
+        draw("ring", 1.1, 0.6);
+        draw("arrow", 1.65, 0.4);
+        tl.to("#rfc-scene", { opacity: 0, duration: 0.22 }, 4.25);
+
+        tl.to({}, { duration: 0.01 }, 4.49);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["reference-card"] = tl;
+      })();
+    </script>
+  </body>
+</html>

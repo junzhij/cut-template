@@ -1,0 +1,114 @@
+{
+  "name": "fade-guard-scale",
+  "type": "hyperframes:block",
+  "title": "推子号数渐层尺",
+  "description": "侧面头像上，推子从脖子往上走，留下由短到长的渐层，每一段标出留发长度。适合男士渐层、寸头讲解。",
+  "tags": [
+    "仅供参考",
+    "理发",
+    "美发",
+    "发型",
+    "竖屏",
+    "渐层",
+    "寸头",
+    "推子",
+    "男士理发",
+    "发型讲解",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 7,
+  "params": [
+    {
+      "key": "title",
+      "label": "标题",
+      "type": "text",
+      "default": "渐层是这样推出来的"
+    },
+    {
+      "key": "guard1",
+      "label": "第一段长度",
+      "type": "text",
+      "default": "0.5 毫米"
+    },
+    {
+      "key": "guard2",
+      "label": "第二段长度",
+      "type": "text",
+      "default": "1.5 毫米"
+    },
+    {
+      "key": "guard3",
+      "label": "第三段长度",
+      "type": "text",
+      "default": "3 毫米"
+    },
+    {
+      "key": "guard4",
+      "label": "第四段长度",
+      "type": "text",
+      "default": "6 毫米"
+    },
+    {
+      "key": "top",
+      "label": "顶部说明",
+      "type": "text",
+      "default": "顶部用剪刀"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#d93a2b"
+    },
+    {
+      "key": "ground",
+      "label": "背景色",
+      "type": "color",
+      "default": "#d9dedb"
+    },
+    {
+      "key": "ink",
+      "label": "头发和文字",
+      "type": "color",
+      "default": "#1b1d22"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "fade-guard-scale.html",
+      "target": "compositions/fade-guard-scale.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/fade-guard-scale/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

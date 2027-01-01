@@ -1,0 +1,104 @@
+{
+  "name": "before-after-slider",
+  "type": "hyperframes:block",
+  "title": "前后对比滑动",
+  "description": "分界线从左扫到右再回到中间，同一个位置对比剪前和剪后。适合理发改造成片对比。",
+  "tags": [
+    "仅供参考",
+    "理发",
+    "美发",
+    "发型",
+    "竖屏",
+    "前后对比",
+    "变身",
+    "改造",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 6.5,
+  "params": [
+    {
+      "key": "before",
+      "label": "剪前照片",
+      "type": "text",
+      "default": "assets/before.webp"
+    },
+    {
+      "key": "after",
+      "label": "剪后照片",
+      "type": "text",
+      "default": "assets/after.webp"
+    },
+    {
+      "key": "label1",
+      "label": "左侧标签",
+      "type": "text",
+      "default": "剪前"
+    },
+    {
+      "key": "label2",
+      "label": "右侧标签",
+      "type": "text",
+      "default": "剪后"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#e8262b"
+    },
+    {
+      "key": "ground",
+      "label": "分界线颜色",
+      "type": "color",
+      "default": "#fffdf7"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "before-after-slider.html",
+      "target": "compositions/before-after-slider.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "assets/before.webp",
+      "target": "compositions/before-after-slider/assets/before.webp",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "assets/after.webp",
+      "target": "compositions/before-after-slider/assets/after.webp",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/before-after-slider/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

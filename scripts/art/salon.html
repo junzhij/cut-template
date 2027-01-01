@@ -1,0 +1,64 @@
+<!doctype html><!-- Source of the salon templates' sample pictures: drawn stand-ins, not real people.
+  Open with ?hair=bowl&tone=black&shirt=tank&wall=grey&x=540&y=700&s=1.25; units are described in headUnits -->
+<meta charset="utf-8" /><style>body{margin:0;background:#8d9698}svg{display:block;width:100vw;height:100vh}</style>
+<svg id="art"></svg>
+<script>
+// headUnits: the point between the eyebrows is 0,0, the face is 350 wide, the chin is at y 306
+const q = new URLSearchParams(location.search), get = (k, d) => q.get(k) ?? d, n = (k, d) => Number(get(k, d));
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647), jit = (v) => (rnd() - 0.5) * 2 * v;
+const TONES = { black: ["#15151a", "#22222a", "#34343f", "#4b4b59"], brown: ["#2b1b14", "#432a1e", "#62402d", "#87593e"], blond: ["#a8792b", "#cf9f45", "#e8c36a", "#f7e0a0"], ash: ["#4d4a50", "#6d6a72", "#908d96", "#b9b6bf"], copper: ["#5c2415", "#8a3820", "#b8532d", "#de8350"] };
+const WALLS = { grey: ["#aab4b4", "#7f8b8c"], dark: ["#4a4f57", "#1d2026"], warm: ["#d9c9b2", "#a88f74"], blue: ["#8ea6b8", "#536b7e"], green: ["#a9b7a6", "#6c7f6d"] };
+const SHIRTS = { tank: "#f1f0ec", knit: "#1c1f26", denim: "#48617d", rust: "#9d4a33", olive: "#5d6346" };
+const [d0, d1, d2, d3] = TONES[get("tone", "black")], [w0, w1] = WALLS[get("wall", "grey")], shirt = SHIRTS[get("shirt", "tank")], hair = get("hair", "bowl");
+const P = (x, y) => `${x.toFixed(1)} ${y.toFixed(1)}`;
+// One lock: thick at the root third, thin at the tip
+function lock([x0, y0], [x1, y1], [x2, y2], w, fill) {
+  const a = Math.atan2(y2 - y0, x2 - x0) + Math.PI / 2, c = Math.cos(a) * w, s = Math.sin(a) * w;
+  return `<path fill="${fill}" d="M${P(x0 - c * .5, y0 - s * .5)}Q${P(x1 - c, y1 - s)} ${P(x2, y2)}Q${P(x1 + c, y1 + s)} ${P(x0 + c * .5, y0 + s * .5)}Z"/>`;
+}
+function locks(count, at, w, shades) {
+  let out = "";
+  for (let i = 0; i < count; i++) { const u = (i + 0.5) / count, [a, b, c] = at(u); out += lock(a, b, c, w * (0.7 + rnd() * 0.6), shades[Math.floor(rnd() * shades.length)]); }
+  return out;
+}
+const mix = (a, b, u) => a + (b - a) * u;
+const HAIR = {
+  bowl: { back: `<path fill="${d0}" d="M-205 95C-262 -60 -225 -300 0 -306C225 -300 262 -60 205 95C196 40 186 0 176 -30L-176 -30C-186 0 -196 40 -205 95Z"/>`,
+    front: () => locks(34, (u) => { const x = mix(-232, 232, u); return [[x * .3, -292 + Math.abs(x) * .1], [x * 1.12, -210 + jit(10)], [x * .93 + jit(9), (Math.abs(x) > 175 ? 92 : 22) + jit(13)]]; }, 30, [d0, d1, d1])
+      + locks(30, (u) => { const x = mix(-205, 205, u); return [[x * .35, -270], [x * 1.05, -190], [x * .9 + jit(8), (Math.abs(x) > 175 ? 60 : -8) + jit(22)]]; }, 9, [d2, d1, d2, d3]) },
+  quiff: { back: `<path fill="${d0}" d="M-184 60C-214 -60 -206 -190 -150 -262C-70 -344 90 -350 160 -262C208 -190 212 -60 184 60L168 -20C170 -90 150 -138 110 -150L-112 -146C-150 -130 -168 -90 -168 -20Z"/>`,
+    front: () => locks(22, (u) => { const x = mix(-165, 150, u); return [[x, -140 + Math.abs(x) * .12], [x * 1.2 - 24, -290 + jit(14)], [x * 1.38 + 62 + jit(26), -350 + Math.abs(x - 10) * .3 + jit(26)]]; }, 40, [d0, d1, d1, d2])
+      + locks(26, (u) => { const x = mix(-150, 140, u); return [[x, -138 + Math.abs(x) * .1], [x * 1.16 - 26, -262 + jit(18)], [x * 1.3 + 50 + jit(30), -318 + Math.abs(x) * .25 + jit(28)]]; }, 13, [d2, d3, d2])
+      + locks(5, (u) => { const x = mix(-60, 30, u); return [[x - 10, -200], [x - 70, -150], [x - 62 + jit(14), -62 + jit(20)]]; }, 9, [d1, d2])
+      + [-1, 1].map((s) => locks(12, (u) => [[s * 176, mix(-170, -20, u)], [s * 198, mix(-130, 20, u)], [s * 184, mix(-80, 66, u)]], 9, [d1, d0, d2])).join("") },
+  curtain: { back: `<path fill="${d0}" d="M-196 118C-262 -20 -236 -270 0 -296C236 -270 262 -20 196 118C188 50 180 0 172 -40L-172 -40C-180 0 -188 50 -196 118Z"/>`,
+    front: () => [-1, 1].map((s) => locks(18, (u) => [[s * mix(4, 30, u), -268 + u * 12], [s * mix(70, 236, u), -262 + u * 60], [s * mix(112, 214, u) + jit(9), mix(6, 112, u) + jit(12)]], 34, [d0, d1, d1]) + locks(16, (u) => [[s * 10, -262], [s * mix(70, 225, u), -240 + u * 50], [s * mix(118, 210, u) + jit(7), mix(-10, 90, u) + jit(20)]], 9, [d2, d3, d2])).join("") },
+  crop: { back: `<path fill="${d0}" d="M-182 40C-206 -80 -190 -240 0 -250C190 -240 206 -80 182 40L168 -30C168 -80 160 -110 140 -124L-140 -124C-160 -110 -168 -80 -168 -30Z"/>`,
+    front: () => locks(30, (u) => { const x = mix(-160, 160, u); return [[x * .9, -242 + Math.abs(x) * .2], [x * 1.04 + 12, -180], [x + jit(12), -78 + Math.abs(x) * .05 + jit(12)]]; }, 20, [d0, d1, d2]) + locks(24, (u) => { const x = mix(-140, 140, u); return [[x * .85, -236], [x + 14, -190], [x + jit(16), -104 + jit(22)]]; }, 7, [d3, d2]) },
+  curly: { back: `<path fill="${d0}" d="M-190 70C-250 -70 -230 -280 0 -310C230 -280 250 -70 190 70L170 -30L-170 -30Z"/>`,
+    front: () => { let o = ""; for (let i = 0; i < 150; i++) { const a = mix(Math.PI * 1.02, Math.PI * 1.98, rnd()), r = mix(.66, 1.02, rnd()), x = Math.cos(a) * 222 * r, y = -62 + Math.sin(a) * 236 * r + (rnd() < .3 ? 24 : 0), k = 15 + rnd() * 15; if (y > -92 && Math.abs(x) < 150) continue; o += `<path fill="none" stroke="${[d1, d2, d1, d3, d0][i % 5]}" stroke-width="${5 + rnd() * 7}" stroke-linecap="round" d="M${P(x - k, y)}a${k} ${k} 0 1 1 ${P(k * 1.5, k * .7)}a${k * .55} ${k * .55} 0 1 1 ${P(-k * .7, -k * .5)}"/>`; } return o; } },
+  bob: { back: `<path fill="${d0}" d="M-212 330C-276 120 -262 -286 0 -300C262 -286 276 120 212 330C160 356 150 330 150 290L150 -40L-150 -40L-150 290C-150 330 -160 356 -212 330Z"/>`,
+    front: () => [-1, 1].map((s) => locks(18, (u) => [[s * mix(-20, 30, u) - 26, -284 + u * 10], [s * mix(120, 282, u), -220 + u * 120], [s * mix(160, 226, u) + jit(6), 318 + jit(16)]], 32, [d0, d1, d1]) + locks(14, (u) => [[-26, -276], [s * mix(120, 262, u), -200 + u * 110], [s * mix(168, 222, u) + jit(6), 288 + jit(34)]], 8, [d2, d3, d2])).join("") },
+};
+const skin = get("skin", "a") === "a" ? ["#dfae8c", "#c98f6c", "#b27755"] : ["#edc4a4", "#d8a27f", "#c0845f"];
+const art = document.getElementById("art"), W = innerWidth, H = innerHeight, S = n("s", 1.25);
+art.setAttribute("viewBox", `0 0 ${W} ${H}`);
+art.innerHTML = `<defs><radialGradient id="w" cx=".5" cy=".38" r=".8"><stop offset="0" stop-color="${w0}"/><stop offset="1" stop-color="${w1}"/></radialGradient>
+<linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${skin[2]}"/><stop offset="1" stop-color="${skin[0]}"/></linearGradient>
+<clipPath id="f"><path d="M-172 -20C-178 90 -160 180 -110 245C-70 292 -35 306 0 306C35 306 70 292 110 245C160 180 178 90 172 -20C172 -150 100 -215 0 -215C-100 -215 -172 -150 -172 -20Z"/></clipPath></defs>
+<rect width="${W}" height="${H}" fill="url(#w)"/>
+<g transform="translate(${n("x", W / 2)} ${n("y", H * .36)}) scale(${S})">
+<path d="M-90 200L-90 400C-130 440 -330 440 -420 540C-470 640 -480 900 -480 1400L480 1400C480 900 470 640 420 540C330 440 130 440 90 400L90 200Z" fill="url(#n)"/>
+${get("shirt", "tank") === "tank"
+  ? `<path d="M-250 462C-222 700 -300 760 -318 1400L318 1400C300 760 222 700 250 462L176 440C160 600 -160 600 -176 440Z" fill="${shirt}"/><path d="M-176 440C-160 600 160 600 176 440" fill="none" stroke="#0002" stroke-width="10"/>`
+  : `<path d="M-120 412C-340 440 -430 500 -456 620C-490 800 -500 1000 -500 1400L500 1400C500 1000 490 800 456 620C430 500 340 440 120 412C70 520 -70 520 -120 412Z" fill="${shirt}"/><path d="M-120 412C-70 520 70 520 120 412" fill="none" stroke="#fff3" stroke-width="12"/><path d="M0 496V1400" stroke="#0003" stroke-width="5"/>`}
+${HAIR[hair].back}
+<ellipse cx="-180" cy="48" rx="24" ry="46" fill="${skin[1]}"/><ellipse cx="180" cy="48" rx="24" ry="46" fill="${skin[1]}"/>
+<path d="M-172 -20C-178 90 -160 180 -110 245C-70 292 -35 306 0 306C35 306 70 292 110 245C160 180 178 90 172 -20C172 -150 100 -215 0 -215C-100 -215 -172 -150 -172 -20Z" fill="${skin[0]}"/>
+<g clip-path="url(#f)"><path d="M62 -215C120 -60 130 130 40 310L200 310L200 -215Z" fill="${skin[1]}" opacity=".42"/><ellipse cx="0" cy="-130" rx="190" ry="90" fill="${skin[2]}" opacity=".22"/></g>
+<g fill="none" stroke-linecap="round"><path d="M-120 6Q-84 -18 -38 0M38 0Q84 -18 120 6" stroke="#2a2022" stroke-width="13"/>
+<path d="M-106 52Q-76 30 -42 52M42 52Q76 30 106 52" stroke="#2a2022" stroke-width="7"/><path d="M6 66Q-14 130 -20 148Q-4 164 18 154" stroke="${skin[2]}" stroke-width="7"/>
+<path d="M-44 208Q0 ${get("smile", "0") === "1" ? 238 : 212} 44 208" stroke="#9c5347" stroke-width="10"/><path d="M-18 236Q0 242 18 236" stroke="${skin[2]}" stroke-width="6" opacity=".7"/></g>
+<circle cx="-74" cy="56" r="14" fill="#231b1d"/><circle cx="74" cy="56" r="14" fill="#231b1d"/><circle cx="-69" cy="51" r="4" fill="#fff"/><circle cx="79" cy="51" r="4" fill="#fff"/>
+${HAIR[hair].front()}</g>`;
+</script>

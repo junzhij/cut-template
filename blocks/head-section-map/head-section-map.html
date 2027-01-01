@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>head-section-map</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #hsm-root {
+        --hsm-own-ground: #f4efe6;
+        --hsm-own-ink: #211b1a;
+        --hsm-own-accent: #211b1b;
+        --hsm-ground: var(--hsm-own-ground);
+        --hsm-ink: var(--hsm-own-ink);
+        --hsm-accent: var(--hsm-own-accent);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        color: var(--hsm-ink);
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+        font-weight: 700;
+      }
+      #hsm-root[data-palette$="-project"] {
+        --hsm-ground: var(--ground, var(--hsm-own-ground));
+        --hsm-ink: var(--ink, var(--hsm-own-ink));
+        --hsm-accent: var(--accent, var(--hsm-own-accent));
+      }
+      :where(#hsm-root) * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      .hsm-all {
+        position: absolute;
+        inset: 0;
+      }
+      #hsm-root svg {
+        position: absolute;
+        overflow: visible;
+      }
+      #hsm-root { background: var(--hsm-ground); }
+      #hsm-root { --hsm-zone-1: #e05a3c; }
+      #hsm-root { --hsm-zone-2: #e9a93a; }
+      #hsm-root { --hsm-zone-3: #3f8f86; }
+      #hsm-root { --hsm-zone-4: #4b66a8; }
+      #hsm-title { position: absolute; left: 80px; top: 180px; font-size: 96px; line-height: 1.25; white-space: nowrap; }
+      .hsm-skin { fill: #dca784; }
+      #hsm-hair { fill: var(--hsm-ink); }
+      #hsm-strands { fill: none; stroke: #fff; stroke-width: 5px; stroke-linecap: round; opacity: 0.3; }
+      .hsm-zone { opacity: 0; }
+      .hsm-cut { fill: none; stroke: #fff; stroke-width: 9px; stroke-dasharray: 20 14; }
+      .hsm-tag { position: absolute; transform: translate(-50%, -50%); font-size: 52px; line-height: 1.2; color: #fff; white-space: nowrap; }
+      #hsm-tag-1 { left: 540px; top: 560px; }
+      #hsm-tag-2 { left: 540px; top: 800px; }
+      #hsm-tag-3 { left: 808px; top: 830px; }
+      #hsm-tag-4 { left: 540px; top: 1095px; }
+      .hsm-note { position: absolute; left: 80px; top: 1310px; width: 920px; display: flex; align-items: baseline; gap: 34px; white-space: nowrap; font-size: 112px; line-height: 1.25; }
+      .hsm-note i { align-self: center; flex: none; width: 34px; height: 112px; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="hsm-root"
+      data-composition-id="head-section-map"
+      data-palette="palette-own"
+      data-start="0"
+      data-duration="8"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="7.6"
+    >
+      <section id="hsm-scene" class="clip hsm-all" data-start="0" data-duration="8" data-track-index="0">
+        <p id="hsm-title">每个区剪法不一样</p>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true">
+          <defs>
+            <clipPath id="hsm-shape"><ellipse cx="540" cy="840" rx="345" ry="400" /></clipPath>
+            <clipPath id="hsm-clip-1"><rect id="hsm-sweep-1" x="180" y="420" width="720" height="840" /></clipPath>
+            <clipPath id="hsm-clip-2"><rect id="hsm-sweep-2" x="180" y="420" width="720" height="840" /></clipPath>
+            <clipPath id="hsm-clip-3"><rect id="hsm-sweep-3" x="180" y="420" width="720" height="840" /></clipPath>
+          </defs>
+          <g id="hsm-skull"><path class="hsm-skin" d="M500 470Q540 380 580 470Z" /><ellipse class="hsm-skin" cx="190" cy="850" rx="34" ry="62" /><ellipse class="hsm-skin" cx="890" cy="850" rx="34" ry="62" /><ellipse id="hsm-hair" cx="540" cy="840" rx="345" ry="400" /><path id="hsm-strands" d="M561 850Q618 873 672 907M593 854Q629 884 663 915M648 868Q695 925 739 976M612 868Q661 920 706 973M607 873Q645 922 680 971M581 868Q636 927 684 994M572 867Q612 917 647 972M612 895Q658 976 698 1059M591 888Q611 938 629 986M575 880Q615 956 646 1037M603 912Q626 991 646 1067M590 908Q603 971 614 1031M575 896Q600 985 617 1076M553 870Q568 926 576 983M585 929Q592 1020 594 1109M551 873Q562 940 563 1009M589 970Q576 1054 565 1132M551 884Q554 965 546 1047M577 985Q552 1055 532 1119M567 981Q540 1032 520 1077M556 961Q528 1053 497 1140M552 990Q516 1051 486 1107M541 895Q516 983 481 1065M536 990Q487 1069 440 1141M527 996Q471 1073 418 1145M529 926Q493 976 457 1021M520 947Q482 980 448 1011M503 984Q436 1048 371 1107M519 913Q459 981 395 1041M531 872Q481 933 424 983M481 972Q412 1006 350 1039M489 939Q426 972 365 1001M473 952Q408 972 347 993M462 953Q372 984 293 1005M494 903Q417 934 340 955M484 906Q430 914 379 920M519 868Q478 880 436 885M450 917Q397 905 350 898M490 882Q422 885 355 881M486 879Q421 875 359 865M510 863Q452 861 395 850M503 863Q436 854 370 836M464 869Q380 843 300 810M509 855Q425 836 344 800M417 860Q344 809 277 760M461 850Q409 811 360 772M431 841Q370 784 314 730M468 838Q424 794 382 750M466 831Q426 784 390 738M425 811Q379 740 337 675M432 804Q407 744 382 693M506 832Q444 761 392 681M459 799Q433 735 409 677M450 783Q428 712 406 646M450 772Q429 693 409 619M484 794Q468 732 454 673M518 824Q483 742 460 654M466 752Q464 680 460 616M479 758Q478 684 476 615M479 742Q482 662 485 587M530 829Q523 781 523 733M529 824Q522 747 524 668M521 794Q522 700 533 607M524 790Q532 705 547 623M510 709Q540 631 566 559M523 735Q550 678 574 625M531 746Q561 674 592 606M538 796Q560 737 586 683M543 765Q579 690 618 621M547 770Q581 715 616 665M552 767Q595 705 639 648M548 812Q588 744 635 683M572 732Q629 682 681 636M569 764Q615 728 658 695M584 743Q641 708 694 675M556 818Q608 767 665 726M574 791Q621 764 667 741M585 781Q663 736 742 701M581 796Q629 779 676 764M617 762Q700 740 781 723M613 777Q671 774 724 771M580 815Q632 806 684 801M585 817Q668 801 752 797M621 799Q693 805 760 814M599 819Q665 824 730 834M602 823Q679 833 754 850M561 843Q638 846 713 865M639 825Q681 856 719 880M641 833Q702 870 760 906M624 843Q661 875 696 903" /></g>
+          <g clip-path="url(#hsm-shape)">
+            <path id="hsm-zone-1" class="hsm-zone" fill="var(--hsm-zone-1)" d="M180 430H900V560L740 640Q540 690 340 640L180 560Z" />
+            <path id="hsm-zone-2" class="hsm-zone" fill="var(--hsm-zone-2)" d="M340 640Q540 690 740 640L730 980Q540 1040 350 980Z" />
+            <path id="hsm-zone-3" class="hsm-zone" fill="var(--hsm-zone-3)" d="M180 560L340 640L350 980L180 1060ZM900 560L740 640L730 980L900 1060Z" />
+            <path id="hsm-zone-4" class="hsm-zone" fill="var(--hsm-zone-4)" d="M180 1060L350 980Q540 1040 730 980L900 1060V1260H180Z" />
+            <g clip-path="url(#hsm-clip-1)"><path class="hsm-cut" d="M180 560L340 640Q540 690 740 640L900 560" /></g>
+            <g clip-path="url(#hsm-clip-2)"><path class="hsm-cut" d="M340 640L350 980M740 640L730 980" /></g>
+            <g clip-path="url(#hsm-clip-3)"><path class="hsm-cut" d="M180 1060L350 980Q540 1040 730 980L900 1060" /></g>
+          </g>
+        </svg>
+        <p id="hsm-tag-1" class="hsm-tag">刘海区</p>
+        <p id="hsm-tag-2" class="hsm-tag">顶区</p>
+        <p id="hsm-tag-3" class="hsm-tag">两侧</p>
+        <p id="hsm-tag-4" class="hsm-tag">后枕区</p>
+        <div id="hsm-note-1" class="hsm-note"><i style="background: var(--hsm-zone-1)"></i><b>修到眉峰</b></div>
+        <div id="hsm-note-2" class="hsm-note"><i style="background: var(--hsm-zone-2)"></i><b>留长做纹理</b></div>
+        <div id="hsm-note-3" class="hsm-note"><i style="background: var(--hsm-zone-3)"></i><b>推短贴头皮</b></div>
+        <div id="hsm-note-4" class="hsm-note"><i style="background: var(--hsm-zone-4)"></i><b>做出弧度</b></div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const root = document.getElementById("hsm-root");
+
+        // Shrinks one-line texts whose replacement is longer than its space; lines given together
+        // keep one size. Widths are estimated from the characters, so no font has to be loaded.
+        function fit(selector, width) {
+          const lines = Array.from(document.querySelectorAll(selector));
+          const sizes = lines.map(function (el) {
+            const ems = Array.from(el.textContent.trim()).reduce(function (sum, c) {
+              return sum + (c > "\u2e7f" ? 1 : /[A-Z@%&]/.test(c) ? 0.72 : c === " " ? 0.28 : 0.6);
+            }, 0);
+            const css = getComputedStyle(el);
+            const size = parseFloat(css.fontSize);
+            return Math.min(size, width / Math.max(ems * (1 + (parseFloat(css.letterSpacing) || 0) / size), 1));
+          });
+          lines.forEach(function (el) {
+            el.style.fontSize = Math.min.apply(null, sizes) + "px";
+          });
+        }
+        function show(selector, at, extra) {
+          tl.fromTo(
+            selector,
+            { opacity: 0, y: 36 },
+            Object.assign({ opacity: 1, y: 0, duration: 0.5, ease: "power4.out" }, extra),
+            at,
+          );
+        }
+
+        fit("#hsm-title", 920);
+        fit(".hsm-tag", 290);
+        fit("#hsm-tag-3", 136);
+        fit(".hsm-note b", 840);
+        show("#hsm-title", 0.1);
+        tl.fromTo("#hsm-skull", { scale: 0.6, rotation: -50, opacity: 0, svgOrigin: "540 840" }, { scale: 1, rotation: 0, opacity: 1, svgOrigin: "540 840", duration: 0.8, ease: "expo.out" }, 0.2);
+        // The comb parts the hair: across the front, down both sides, across the back
+        tl.fromTo("#hsm-sweep-1", { attr: { width: 0 } }, { attr: { width: 720 }, duration: 0.45, ease: "power2.inOut" }, 1.1);
+        tl.fromTo("#hsm-sweep-2", { attr: { height: 0 } }, { attr: { height: 840 }, duration: 0.45, ease: "power2.inOut" }, 1.45);
+        tl.fromTo("#hsm-sweep-3", { attr: { width: 0 } }, { attr: { width: 720 }, duration: 0.45, ease: "power2.inOut" }, 1.8);
+        [1, 2, 3, 4].forEach(function (n, i) {
+          const at = 2.4 + i * 1.25;
+          tl.to("#hsm-zone-" + n, { opacity: 0.9, duration: 0.3, ease: "power2.out" }, at);
+          tl.fromTo("#hsm-tag-" + n, { xPercent: -50, yPercent: -50, x: 0, y: 0, scale: 0.4, opacity: 0 }, { xPercent: -50, yPercent: -50, scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)" }, at + 0.08);
+          tl.fromTo("#hsm-note-" + n, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" }, at + 0.1);
+          if (n < 4) {
+            tl.to("#hsm-note-" + n, { opacity: 0, y: -40, duration: 0.18, ease: "power2.in" }, at + 1.08);
+            tl.to("#hsm-zone-" + n, { opacity: 0.45, duration: 0.3 }, at + 1.1);
+          }
+        });
+        tl.to(".hsm-zone", { opacity: 0.9, duration: 0.4 }, 7);
+
+        tl.to({}, { duration: 0.01 }, 7.99);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["head-section-map"] = tl;
+      })();
+    </script>
+  </body>
+</html>

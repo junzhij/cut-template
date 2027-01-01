@@ -1,0 +1,83 @@
+{
+  "name": "makeover-flash",
+  "type": "hyperframes:block",
+  "title": "变身卡点闪白",
+  "description": "取景框收紧，节拍三连闪，快门闪白后换成改造后的画面，打出结果标题。适合理发改造的变身瞬间。",
+  "tags": [
+    "仅供参考",
+    "理发",
+    "美发",
+    "发型",
+    "竖屏",
+    "变身",
+    "卡点",
+    "改造",
+    "透明叠加",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 4.5,
+  "params": [
+    {
+      "key": "tease",
+      "label": "变身前的字",
+      "type": "text",
+      "default": "别眨眼"
+    },
+    {
+      "key": "title",
+      "label": "变身后的字",
+      "type": "text",
+      "default": "换了个人"
+    },
+    {
+      "key": "sub",
+      "label": "小标题",
+      "type": "text",
+      "default": "改造完成"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#e8262b"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "makeover-flash.html",
+      "target": "compositions/makeover-flash.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/makeover-flash/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

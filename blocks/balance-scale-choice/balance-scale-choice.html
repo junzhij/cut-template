@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>balance-scale-choice</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #bsc-root {
+        --bsc-own-ground: #e9dcf5;
+        --bsc-own-ink: #2b1745;
+        --bsc-own-accent: #7a3ff2;
+        --bsc-ground: var(--bsc-own-ground);
+        --bsc-ink: var(--bsc-own-ink);
+        --bsc-accent: var(--bsc-own-accent);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        color: var(--bsc-ink);
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+        font-weight: 700;
+      }
+      #bsc-root[data-palette$="-project"] {
+        --bsc-ground: var(--ground, var(--bsc-own-ground));
+        --bsc-ink: var(--ink, var(--bsc-own-ink));
+        --bsc-accent: var(--accent, var(--bsc-own-accent));
+      }
+      :where(#bsc-root) * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      .bsc-all {
+        position: absolute;
+        inset: 0;
+      }
+      #bsc-root svg {
+        position: absolute;
+        overflow: visible;
+      }
+      #bsc-root { background: var(--bsc-ground); }
+      #bsc-title { position: absolute; left: 0; top: 180px; width: 1080px; text-align: center; font-size: 108px; line-height: 1.3; white-space: nowrap; }
+      .bsc-solid { fill: var(--bsc-ink); }
+      .bsc-rope { fill: none; stroke: var(--bsc-ink); stroke-width: 7px; }
+      .bsc-pan { position: absolute; top: 560px; width: 440px; height: 720px; }
+      #bsc-pan-1 { left: 30px; }
+      #bsc-pan-2 { left: 610px; }
+      .bsc-pan svg { left: 0; top: 0; }
+      .bsc-chip { position: absolute; left: 40px; width: 360px; height: 104px; display: flex; align-items: center; justify-content: center; border-radius: 20px; font-size: 56px; line-height: 1; white-space: nowrap; color: #fff; background: var(--bsc-ink); }
+      #bsc-pan-2 .bsc-chip { background: var(--bsc-accent); }
+      .bsc-chip-1 { top: 474px; }
+      .bsc-chip-2 { top: 360px; }
+      .bsc-chip-3 { top: 246px; }
+      .bsc-side { position: absolute; left: 0; top: 625px; width: 440px; text-align: center; font-size: 82px; line-height: 1.25; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="bsc-root"
+      data-composition-id="balance-scale-choice"
+      data-palette="palette-own"
+      data-heavy="heavy-right"
+      data-start="0"
+      data-duration="8"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="7"
+    >
+      <section id="bsc-scene" class="clip bsc-all" data-start="0" data-duration="8" data-track-index="0">
+        <p id="bsc-title">留下还是离开</p>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true">
+          <path class="bsc-solid" d="M528 560H552V1400H528ZM390 1400H690Q700 1400 700 1410V1440H380V1410Q380 1400 390 1400Z" />
+          <g id="bsc-beam"><path class="bsc-solid" d="M238 552Q540 520 842 552V570Q540 560 238 570Z" /><circle class="bsc-solid" cx="540" cy="548" r="34" /></g>
+        </svg>
+        <div id="bsc-pan-1" class="bsc-pan">
+          <svg width="440" height="720" viewBox="0 0 440 720" aria-hidden="true"><path class="bsc-rope" d="M220 2L16 586M220 2L424 586" /><path class="bsc-solid" d="M0 584H440Q426 622 360 622H80Q14 622 0 584Z" /></svg>
+          <b class="bsc-chip bsc-chip-1">离家近</b>
+          <b class="bsc-chip bsc-chip-2">熟人多</b>
+          <b class="bsc-chip bsc-chip-3">花销小</b>
+          <p class="bsc-side">留下来</p>
+        </div>
+        <div id="bsc-pan-2" class="bsc-pan">
+          <svg width="440" height="720" viewBox="0 0 440 720" aria-hidden="true"><path class="bsc-rope" d="M220 2L16 586M220 2L424 586" /><path class="bsc-solid" d="M0 584H440Q426 622 360 622H80Q14 622 0 584Z" /></svg>
+          <b class="bsc-chip bsc-chip-1">机会多</b>
+          <b class="bsc-chip bsc-chip-2">工资高</b>
+          <b class="bsc-chip bsc-chip-3">能学新东西</b>
+          <p class="bsc-side">出去闯</p>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const root = document.getElementById("bsc-root");
+
+        // Shrinks one-line texts whose replacement is longer than its space; lines given together
+        // keep one size. Widths are estimated from the characters, so no font has to be loaded.
+        function fit(selector, width) {
+          const lines = Array.from(document.querySelectorAll(selector));
+          const sizes = lines.map(function (el) {
+            const ems = Array.from(el.textContent.trim()).reduce(function (sum, c) {
+              return sum + (c > "\u2e7f" ? 1 : /[A-Z@%&]/.test(c) ? 0.72 : c === " " ? 0.28 : 0.6);
+            }, 0);
+            const css = getComputedStyle(el);
+            const size = parseFloat(css.fontSize);
+            return Math.min(size, width / Math.max(ems * (1 + (parseFloat(css.letterSpacing) || 0) / size), 1));
+          });
+          lines.forEach(function (el) {
+            el.style.fontSize = Math.min.apply(null, sizes) + "px";
+          });
+        }
+        function show(selector, at, extra) {
+          tl.fromTo(
+            selector,
+            { opacity: 0, y: 36 },
+            Object.assign({ opacity: 1, y: 0, duration: 0.5, ease: "power4.out" }, extra),
+            at,
+          );
+        }
+
+        fit("#bsc-title", 960);
+        fit(".bsc-chip", 300);
+        fit(".bsc-side", 420);
+        show("#bsc-title", 0.1);
+        tl.fromTo("#bsc-beam, .bsc-pan", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.2);
+        // The beam turns and the pans only rise and fall, so what lies on them stays level
+        function tilt(from, to, at, duration, ease) {
+          const drop = function (deg) { return 290 * Math.sin((deg * Math.PI) / 180); };
+          const first = at < 1;
+          tl.fromTo("#bsc-beam", { rotation: from, svgOrigin: "540 548" }, { rotation: to, svgOrigin: "540 548", duration: duration, ease: ease, immediateRender: first }, at);
+          tl.fromTo("#bsc-pan-1", { y: -drop(from) }, { y: -drop(to), duration: duration, ease: ease, immediateRender: first }, at);
+          tl.fromTo("#bsc-pan-2", { y: drop(from) }, { y: drop(to), duration: duration, ease: ease, immediateRender: first }, at);
+        }
+        const right = root.dataset.heavy !== "heavy-left";
+        const angles = right ? [0, -7, 1, -6, 2, -3, 12] : [0, 7, -1, 6, -2, 3, -12];
+        const order = right ? [1, 2] : [2, 1];
+        for (let i = 0; i < 6; i++) {
+          const at = 0.95 + i * 0.72;
+          const chip = "#bsc-pan-" + order[i % 2] + " .bsc-chip-" + (Math.floor(i / 2) + 1);
+          tl.fromTo(chip, { opacity: 0, y: -420 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.in" }, at);
+          tilt(angles[i], angles[i + 1], at + 0.3, i === 5 ? 1.5 : 0.42, i === 5 ? "elastic.out(1, 0.4)" : "back.out(2)");
+        }
+        tl.to("#bsc-pan-" + order[0], { opacity: 0.45, duration: 0.4 }, 5.9);
+        tl.to("#bsc-pan-" + order[1] + " .bsc-side", { scale: 1.22, duration: 0.45, ease: "back.out(2.4)" }, 5.9);
+
+        tl.to({}, { duration: 0.01 }, 7.99);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["balance-scale-choice"] = tl;
+      })();
+    </script>
+  </body>
+</html>

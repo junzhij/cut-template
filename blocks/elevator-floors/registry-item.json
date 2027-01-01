@@ -1,0 +1,87 @@
+{
+  "name": "elevator-floors",
+  "type": "hyperframes:block",
+  "title": "电梯到层转场",
+  "description": "电梯门合上，楼层数字跳动，到站后门打开就是下一个画面。适合清单、递进内容和章节之间的转场。",
+  "tags": [
+    "仅供参考",
+    "通用",
+    "竖屏",
+    "转场",
+    "章节",
+    "电梯",
+    "清单",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 3.6,
+  "params": [
+    {
+      "key": "floor1",
+      "label": "出发楼层",
+      "type": "text",
+      "default": "1 楼"
+    },
+    {
+      "key": "floor2",
+      "label": "经过楼层",
+      "type": "text",
+      "default": "2 楼"
+    },
+    {
+      "key": "floor3",
+      "label": "到达楼层",
+      "type": "text",
+      "default": "3 楼"
+    },
+    {
+      "key": "label",
+      "label": "门上的字",
+      "type": "text",
+      "default": "下一件事"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#ff7a1a"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "elevator-floors.html",
+      "target": "compositions/elevator-floors.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/elevator-floors/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

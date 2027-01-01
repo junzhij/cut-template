@@ -1,0 +1,109 @@
+{
+  "name": "people-dots-ratio",
+  "type": "hyperframes:block",
+  "title": "小人点阵比例",
+  "description": "一百个小人排成方阵，其中一部分依次变色跳起，大数字同步数上去。适合讲比例、调查结果和人群占比。",
+  "tags": [
+    "仅供参考",
+    "通用",
+    "竖屏",
+    "数据",
+    "比例",
+    "占比",
+    "人群",
+    "图表",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 6.5,
+  "params": [
+    {
+      "key": "title",
+      "label": "标题",
+      "type": "text",
+      "default": "每 100 位上班族"
+    },
+    {
+      "key": "percent",
+      "label": "人数（0 到 100）",
+      "type": "number",
+      "default": "37",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "key": "unit",
+      "label": "单位",
+      "type": "text",
+      "default": "人"
+    },
+    {
+      "key": "claim",
+      "label": "说明",
+      "type": "text",
+      "default": "早上会按掉闹钟"
+    },
+    {
+      "key": "source",
+      "label": "数据来源",
+      "type": "text",
+      "default": "来源写在这里"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#e4572e"
+    },
+    {
+      "key": "ground",
+      "label": "背景色",
+      "type": "color",
+      "default": "#f7efe2"
+    },
+    {
+      "key": "ink",
+      "label": "文字色",
+      "type": "color",
+      "default": "#23303b"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "people-dots-ratio.html",
+      "target": "compositions/people-dots-ratio.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/people-dots-ratio/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

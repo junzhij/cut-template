@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>fade-guard-scale</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #fgs-root {
+        --fgs-own-ground: #d9dedb;
+        --fgs-own-ink: #1b1d22;
+        --fgs-own-accent: #d93a2b;
+        --fgs-ground: var(--fgs-own-ground);
+        --fgs-ink: var(--fgs-own-ink);
+        --fgs-accent: var(--fgs-own-accent);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        color: var(--fgs-ink);
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+        font-weight: 700;
+      }
+      #fgs-root[data-palette$="-project"] {
+        --fgs-ground: var(--ground, var(--fgs-own-ground));
+        --fgs-ink: var(--ink, var(--fgs-own-ink));
+        --fgs-accent: var(--accent, var(--fgs-own-accent));
+      }
+      :where(#fgs-root) * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      .fgs-all {
+        position: absolute;
+        inset: 0;
+      }
+      #fgs-root svg {
+        position: absolute;
+        overflow: visible;
+      }
+      #fgs-root { background: var(--fgs-ground); }
+      #fgs-title { position: absolute; left: 80px; top: 180px; font-size: 92px; line-height: 1.25; white-space: nowrap; }
+      .fgs-skin { fill: #dca784; }
+      .fgs-skin-line { fill: none; stroke: #a86f50; stroke-width: 9px; stroke-linecap: round; stroke-linejoin: round; }
+      .fgs-band, #fgs-long { fill: var(--fgs-ink); }
+      .fgs-stubble { fill: none; stroke: var(--fgs-ink); stroke-width: 3.4px; stroke-linecap: round; }
+      .fgs-rule { stroke: var(--fgs-accent); stroke-width: 7px; stroke-dasharray: 18 12; }
+      .fgs-tag { position: absolute; right: 50px; font-size: 54px; line-height: 1.2; white-space: nowrap; }
+      #fgs-tag-1 { top: 1240px; }
+      #fgs-tag-2 { top: 1115px; }
+      #fgs-tag-3 { top: 1010px; }
+      #fgs-tag-4 { top: 900px; }
+      #fgs-tag-5 { top: 500px; color: var(--fgs-accent); font-size: 62px; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="fgs-root"
+      data-composition-id="fade-guard-scale"
+      data-palette="palette-own"
+      data-start="0"
+      data-duration="7"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="5.8"
+    >
+      <section id="fgs-scene" class="clip fgs-all" data-start="0" data-duration="7" data-track-index="0">
+        <p id="fgs-title">渐层是这样推出来的</p>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true">
+          <defs>
+            <clipPath id="fgs-shape"><path d="M-232 -176C-190 -330 -40 -372 90 -346C250 -312 322 -170 312 -20C306 90 270 190 236 300L96 300C110 220 120 170 104 112C96 60 70 20 34 10C0 4 -22 30 -30 66L-40 150L-88 150C-92 60 -98 -10 -120 -60C-140 -110 -190 -130 -232 -176Z" /></clipPath>
+            <clipPath id="fgs-done"><rect id="fgs-rise" x="-400" y="-60" width="800" height="400" /></clipPath>
+            <clipPath id="fgs-todo"><rect id="fgs-left" x="-400" y="-500" width="800" height="440" /></clipPath>
+          </defs>
+          <g transform="translate(400 900) scale(1.12)">
+            <path class="fgs-skin" d="M-232 -176C-262 -120 -262 -70 -254 -40C-262 0 -300 40 -322 74C-330 92 -306 100 -286 102C-292 120 -300 128 -290 142C-300 150 -294 166 -284 170C-292 200 -282 236 -236 244C-180 252 -120 240 -84 216C-70 260 -70 320 -84 400L250 400C232 360 232 320 240 290L312 -20L90 -340Z" />
+            <path class="fgs-skin-line" d="M-232 -22Q-206 -44 -176 -30M-222 16Q-200 6 -184 20M-290 142Q-262 150 -244 142" />
+            <g clip-path="url(#fgs-shape)">
+              <g clip-path="url(#fgs-done)">
+                <rect class="fgs-band" x="-400" y="230" width="800" height="120" opacity="0.05" />
+                <rect class="fgs-band" x="-400" y="140" width="800" height="92" opacity="0.28" />
+                <rect class="fgs-band" x="-400" y="40" width="800" height="102" opacity="0.56" />
+                <rect class="fgs-band" x="-400" y="-60" width="800" height="102" opacity="0.84" />
+                <path class="fgs-stubble" d="M250 308l1.5 6M274 250l1.5 6M-54 259l1.5 6M84 310l1.5 6M208 268l1.5 6M-47 275l1.5 6M142 309l1.5 6M11 237l1.5 6M79 307l1.5 6M245 236l1.5 6M130 288l1.5 6M256 270l1.5 6M34 245l1.5 6M280 283l1.5 6M-68 274l1.5 6M25 281l1.5 6M248 232l1.5 6M123 300l1.5 6M234 292l1.5 6M-59 247l1.5 6M206 292l1.5 6M-87 287l1.5 6M251 260l1.5 6M25 270l1.5 6M-42 237l1.5 6M106 293l1.5 6M313 272l1.5 6M299 301l1.5 6M37 303l1.5 6M83 283l1.5 6M183 297l1.5 6M-66 300l1.5 6M-122 256l1.5 6M316 285l1.5 6M291 292l1.5 6M-127 231l1.5 6M98 230l1.5 6M100 278l1.5 6M98 269l1.5 6M-14 246l1.5 6M229 239l1.5 6M-112 302l1.5 6M52 304l1.5 6M29 258l1.5 6M271 252l1.5 6M83 264l1.5 6M-0 307l1.5 6M146 240l1.5 6M115 280l1.5 6M161 238l1.5 6M-70 240l1.5 6M-80 295l1.5 6M178 231l1.5 6M95 260l1.5 6M145 306l1.5 6M-80 289l1.5 6M260 296l1.5 6M126 239l1.5 6M56 309l1.5 6M165 289l1.5 6M166 253l1.5 6M34 307l1.5 6M149 276l1.5 6M94 271l1.5 6M184 253l1.5 6M45 293l1.5 6M-88 267l1.5 6M152 289l1.5 6M128 292l1.5 6M22 267l1.5 6M296 240l1.5 6M-72 268l1.5 6M90 295l1.5 6M58 268l1.5 6M185 289l1.5 6M251 236l1.5 6M15 303l1.5 6M-24 251l1.5 6M-97 299l1.5 6M-100 293l1.5 6M45 265l1.5 6M164 231l1.5 6M288 261l1.5 6M-100 257l1.5 6M112 235l1.5 6M180 252l1.5 6M59 283l1.5 6M253 282l1.5 6M37 293l1.5 6M301 290l1.5 6M-75 243l1.5 6M-123 236l1.5 6M-127 238l1.5 6M290 284l1.5 6M191 253l1.5 6M155 231l1.5 6M315 249l1.5 6M216 292l1.5 6M224 294l1.5 6M53 252l1.5 6M278 282l1.5 6M-96 253l1.5 6M267 234l1.5 6M74 300l1.5 6M227 305l1.5 6M146 247l1.5 6M230 236l1.5 6M65 286l1.5 6M201 309l1.5 6M-1 260l1.5 6M-20 302l1.5 6M-18 294l1.5 6M286 237l1.5 6M309 237l1.5 6M116 263l1.5 6M-84 241l1.5 6M199 273l1.5 6M62 279l1.5 6M220 291l1.5 6M303 251l1.5 6M120 250l1.5 6M-117 288l1.5 6M280 282l1.5 6M-65 244l1.5 6M163 258l1.5 6M92 281l1.5 6M155 298l1.5 6M305 231l1.5 6M58 256l1.5 6M-61 261l1.5 6M22 240l1.5 6M83 302l1.5 6M46 258l1.5 6M188 236l1.5 6M259 290l1.5 6M178 261l1.5 6M-93 270l1.5 6M287 248l1.5 6M193 298l1.5 6M215 283l1.5 6M295 300l1.5 6M181 259l1.5 6M160 308l1.5 6M275 256l1.5 6M-3 254l1.5 6M-17 231l1.5 6M-100 305l1.5 6M137 290l1.5 6M278 275l1.5 6M-72 246l1.5 6" opacity="0.3" />
+                <path class="fgs-stubble" d="M32 205l2.5 10M17 221l2.5 10M67 183l2.5 10M-7 209l2.5 10M300 182l2.5 10M95 162l2.5 10M46 186l2.5 10M16 177l2.5 10M111 180l2.5 10M-45 156l2.5 10M222 148l2.5 10M83 192l2.5 10M-48 216l2.5 10M-47 210l2.5 10M106 166l2.5 10M38 181l2.5 10M17 216l2.5 10M-106 158l2.5 10M108 227l2.5 10M78 194l2.5 10M256 205l2.5 10M91 206l2.5 10M262 209l2.5 10M-65 197l2.5 10M277 156l2.5 10M-14 221l2.5 10M-86 171l2.5 10M146 214l2.5 10M218 173l2.5 10M225 210l2.5 10M183 154l2.5 10M-14 145l2.5 10M168 195l2.5 10M252 172l2.5 10M136 171l2.5 10M-39 204l2.5 10M-4 166l2.5 10M168 230l2.5 10M291 141l2.5 10M58 199l2.5 10M281 199l2.5 10M-42 157l2.5 10M-60 175l2.5 10M240 214l2.5 10M31 186l2.5 10M177 216l2.5 10M275 159l2.5 10M271 145l2.5 10M123 209l2.5 10M52 143l2.5 10M287 169l2.5 10M175 145l2.5 10M139 184l2.5 10M209 177l2.5 10M267 201l2.5 10M186 216l2.5 10M-32 196l2.5 10M-92 156l2.5 10M316 197l2.5 10M240 227l2.5 10M94 182l2.5 10M179 180l2.5 10M176 206l2.5 10M-31 179l2.5 10M-17 230l2.5 10M183 211l2.5 10M68 221l2.5 10M242 155l2.5 10M-37 191l2.5 10M229 155l2.5 10M83 209l2.5 10M270 175l2.5 10M213 172l2.5 10M-2 187l2.5 10M-107 198l2.5 10M119 223l2.5 10M202 180l2.5 10M257 199l2.5 10M30 190l2.5 10M62 198l2.5 10M308 143l2.5 10M-63 163l2.5 10M139 229l2.5 10M301 168l2.5 10M208 177l2.5 10M-114 205l2.5 10M73 212l2.5 10M-35 146l2.5 10M188 163l2.5 10M-51 179l2.5 10M179 179l2.5 10M-81 203l2.5 10M-17 150l2.5 10M41 214l2.5 10M198 190l2.5 10M-70 180l2.5 10M-48 181l2.5 10M248 167l2.5 10M141 175l2.5 10M253 218l2.5 10M90 157l2.5 10M-28 208l2.5 10M125 153l2.5 10M-80 197l2.5 10M303 206l2.5 10M50 211l2.5 10M202 169l2.5 10M-127 218l2.5 10M178 171l2.5 10M-98 143l2.5 10M193 172l2.5 10M71 166l2.5 10M85 219l2.5 10M169 188l2.5 10M-110 172l2.5 10M126 208l2.5 10M107 175l2.5 10M183 156l2.5 10M-34 146l2.5 10M126 206l2.5 10M-1 185l2.5 10M160 173l2.5 10M-62 201l2.5 10M87 173l2.5 10M-5 215l2.5 10M264 144l2.5 10M167 147l2.5 10M202 217l2.5 10M14 194l2.5 10M117 193l2.5 10M146 151l2.5 10M93 143l2.5 10M231 189l2.5 10M131 222l2.5 10M215 155l2.5 10M-106 167l2.5 10M-117 181l2.5 10M-99 184l2.5 10M129 172l2.5 10M132 207l2.5 10M231 157l2.5 10M63 149l2.5 10M254 213l2.5 10M-10 171l2.5 10M196 199l2.5 10M145 168l2.5 10M22 161l2.5 10M-13 206l2.5 10M100 178l2.5 10M-111 219l2.5 10" opacity="0.5" />
+                <path class="fgs-stubble" d="M223 117l4.0 16M156 105l4.0 16M-63 59l4.0 16M194 108l4.0 16M111 57l4.0 16M46 107l4.0 16M301 129l4.0 16M-79 133l4.0 16M82 130l4.0 16M4 75l4.0 16M246 116l4.0 16M85 45l4.0 16M124 86l4.0 16M-4 135l4.0 16M222 75l4.0 16M149 79l4.0 16M-22 110l4.0 16M194 49l4.0 16M-52 133l4.0 16M172 122l4.0 16M235 108l4.0 16M299 141l4.0 16M217 100l4.0 16M-103 83l4.0 16M-45 136l4.0 16M167 87l4.0 16M314 128l4.0 16M168 76l4.0 16M-20 56l4.0 16M-36 97l4.0 16M23 126l4.0 16M129 66l4.0 16M228 103l4.0 16M5 115l4.0 16M282 90l4.0 16M318 141l4.0 16M73 115l4.0 16M193 122l4.0 16M88 73l4.0 16M301 91l4.0 16M-63 67l4.0 16M6 102l4.0 16M-35 130l4.0 16M184 90l4.0 16M150 101l4.0 16M-54 58l4.0 16M61 56l4.0 16M199 74l4.0 16M249 85l4.0 16M213 45l4.0 16M-38 101l4.0 16M196 105l4.0 16M37 137l4.0 16M175 84l4.0 16M24 42l4.0 16M197 52l4.0 16M-82 68l4.0 16M-117 51l4.0 16M-88 121l4.0 16M-62 135l4.0 16M-2 109l4.0 16M153 101l4.0 16M-37 74l4.0 16M49 87l4.0 16M134 104l4.0 16M-102 53l4.0 16M-39 110l4.0 16M225 132l4.0 16M-40 57l4.0 16M36 140l4.0 16M111 44l4.0 16M-65 113l4.0 16M11 73l4.0 16M-73 116l4.0 16M-53 58l4.0 16M127 94l4.0 16M167 133l4.0 16M-12 96l4.0 16M-78 51l4.0 16M118 123l4.0 16M-28 63l4.0 16M-64 106l4.0 16M-24 63l4.0 16M317 135l4.0 16M-6 89l4.0 16M-103 50l4.0 16M278 80l4.0 16M79 97l4.0 16M272 97l4.0 16M-26 92l4.0 16M69 55l4.0 16M13 57l4.0 16M47 65l4.0 16M231 61l4.0 16M-69 54l4.0 16M160 117l4.0 16M-100 134l4.0 16M93 61l4.0 16M-48 66l4.0 16M-114 47l4.0 16M250 130l4.0 16M8 97l4.0 16M122 128l4.0 16M-86 44l4.0 16M81 70l4.0 16M129 60l4.0 16M135 108l4.0 16M225 131l4.0 16M320 63l4.0 16M1 109l4.0 16M30 98l4.0 16M44 113l4.0 16M209 56l4.0 16M227 60l4.0 16M152 127l4.0 16M-29 80l4.0 16M8 100l4.0 16M23 68l4.0 16M-130 85l4.0 16M282 40l4.0 16M13 76l4.0 16M259 81l4.0 16M-94 68l4.0 16M23 107l4.0 16M-45 48l4.0 16M261 136l4.0 16M-126 129l4.0 16M282 95l4.0 16M33 101l4.0 16M32 67l4.0 16M254 120l4.0 16M129 64l4.0 16M5 142l4.0 16M58 110l4.0 16M89 65l4.0 16M49 99l4.0 16M63 80l4.0 16M-95 102l4.0 16M119 97l4.0 16M-105 71l4.0 16M99 83l4.0 16M-98 93l4.0 16M-33 97l4.0 16M226 71l4.0 16M290 77l4.0 16M-106 66l4.0 16M8 54l4.0 16M173 77l4.0 16M-125 53l4.0 16M-34 74l4.0 16" opacity="0.75" />
+                <path class="fgs-stubble" d="M-18 -44l6.0 24M-100 39l6.0 24M129 33l6.0 24M19 -20l6.0 24M258 14l6.0 24M-34 28l6.0 24M77 -21l6.0 24M74 17l6.0 24M38 18l6.0 24M234 11l6.0 24M-50 13l6.0 24M23 -49l6.0 24M280 29l6.0 24M261 22l6.0 24M314 -34l6.0 24M25 23l6.0 24M174 -8l6.0 24M27 19l6.0 24M34 -37l6.0 24M-55 35l6.0 24M6 13l6.0 24M245 -24l6.0 24M-82 -41l6.0 24M0 -38l6.0 24M52 20l6.0 24M20 34l6.0 24M314 -42l6.0 24M-15 12l6.0 24M176 -40l6.0 24M-28 -33l6.0 24M250 -40l6.0 24M232 -39l6.0 24M34 6l6.0 24M-42 -54l6.0 24M158 -27l6.0 24M-117 -45l6.0 24M165 -17l6.0 24M220 -23l6.0 24M313 29l6.0 24M269 -30l6.0 24M113 -31l6.0 24M62 41l6.0 24M-98 20l6.0 24M264 26l6.0 24M-86 -49l6.0 24M269 -41l6.0 24M200 -5l6.0 24M217 15l6.0 24M50 -13l6.0 24M182 -21l6.0 24M-80 -12l6.0 24M266 -21l6.0 24M-26 -34l6.0 24M221 -55l6.0 24M138 -1l6.0 24M-52 -7l6.0 24M273 -20l6.0 24M175 -27l6.0 24M275 -21l6.0 24M95 8l6.0 24M-73 -4l6.0 24M236 -9l6.0 24M46 0l6.0 24M-37 0l6.0 24M252 35l6.0 24M117 -24l6.0 24M-45 13l6.0 24M112 -21l6.0 24M-50 3l6.0 24M269 -10l6.0 24M72 -8l6.0 24M-122 34l6.0 24M98 -33l6.0 24M-19 6l6.0 24M-66 -14l6.0 24M200 12l6.0 24M162 28l6.0 24M-43 -51l6.0 24M253 -31l6.0 24M256 -31l6.0 24M-100 -43l6.0 24M-64 -27l6.0 24M293 -7l6.0 24M70 39l6.0 24M14 17l6.0 24M274 41l6.0 24M-81 -30l6.0 24M-14 -56l6.0 24M-82 9l6.0 24M296 19l6.0 24M-23 35l6.0 24M-102 5l6.0 24M308 -45l6.0 24M-72 -17l6.0 24M-23 -46l6.0 24M-57 11l6.0 24M97 31l6.0 24M250 -8l6.0 24M-111 -1l6.0 24M-99 -9l6.0 24M-67 -25l6.0 24M24 -48l6.0 24M295 -58l6.0 24M273 -10l6.0 24M156 36l6.0 24M26 38l6.0 24M223 -60l6.0 24M278 23l6.0 24M-44 -18l6.0 24M242 -9l6.0 24M67 -7l6.0 24M46 -34l6.0 24M10 3l6.0 24M-118 -17l6.0 24M-32 -1l6.0 24M320 41l6.0 24M-59 26l6.0 24M213 -41l6.0 24M144 39l6.0 24M216 -38l6.0 24M19 6l6.0 24M-29 10l6.0 24M269 20l6.0 24M-84 3l6.0 24M-50 18l6.0 24M189 -31l6.0 24M175 -12l6.0 24M213 -30l6.0 24M157 7l6.0 24M140 -41l6.0 24M-4 -16l6.0 24M66 -49l6.0 24M66 17l6.0 24M-52 17l6.0 24M239 -15l6.0 24M243 19l6.0 24M-10 30l6.0 24M193 8l6.0 24M-16 -57l6.0 24M-79 -58l6.0 24M-67 37l6.0 24M56 1l6.0 24M-32 -1l6.0 24M112 -39l6.0 24M136 27l6.0 24M194 8l6.0 24M-27 -38l6.0 24M281 -55l6.0 24M179 -19l6.0 24M-29 7l6.0 24" opacity="1" />
+              </g>
+              <g clip-path="url(#fgs-todo)"><path id="fgs-long" d="M-232 -176C-190 -330 -40 -372 90 -346C250 -312 322 -170 312 -20C306 90 270 190 236 300L96 300C110 220 120 170 104 112C96 60 70 20 34 10C0 4 -22 30 -30 66L-40 150L-88 150C-92 60 -98 -10 -120 -60C-140 -110 -190 -130 -232 -176Z" /></g>
+            </g>
+            <path class="fgs-skin" d="M36 24C84 10 104 60 84 104C72 132 46 150 34 130C20 100 8 40 36 24Z" />
+            <path class="fgs-skin-line" d="M46 48C74 46 76 80 60 104" />
+            <g id="fgs-clipper"><path d="M-120 0H120L104 46H-104Z" fill="#c9ced3" /><path d="M-112 0V-20M-80 0V-20M-48 0V-20M-16 0V-20M16 0V-20M48 0V-20M80 0V-20M112 0V-20" stroke="#8d949b" stroke-width="13" /><path d="M-92 46H92L70 330Q0 356 -70 330Z" fill="#24272d" /><rect x="-16" y="110" width="32" height="74" rx="14" fill="var(--fgs-accent)" /></g>
+          </g>
+        </svg>
+        <p id="fgs-tag-1" class="fgs-tag">0.5 毫米</p>
+        <p id="fgs-tag-2" class="fgs-tag">1.5 毫米</p>
+        <p id="fgs-tag-3" class="fgs-tag">3 毫米</p>
+        <p id="fgs-tag-4" class="fgs-tag">6 毫米</p>
+        <p id="fgs-tag-5" class="fgs-tag">顶部用剪刀</p>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const root = document.getElementById("fgs-root");
+
+        // Shrinks one-line texts whose replacement is longer than its space; lines given together
+        // keep one size. Widths are estimated from the characters, so no font has to be loaded.
+        function fit(selector, width) {
+          const lines = Array.from(document.querySelectorAll(selector));
+          const sizes = lines.map(function (el) {
+            const ems = Array.from(el.textContent.trim()).reduce(function (sum, c) {
+              return sum + (c > "\u2e7f" ? 1 : /[A-Z@%&]/.test(c) ? 0.72 : c === " " ? 0.28 : 0.6);
+            }, 0);
+            const css = getComputedStyle(el);
+            const size = parseFloat(css.fontSize);
+            return Math.min(size, width / Math.max(ems * (1 + (parseFloat(css.letterSpacing) || 0) / size), 1));
+          });
+          lines.forEach(function (el) {
+            el.style.fontSize = Math.min.apply(null, sizes) + "px";
+          });
+        }
+        function show(selector, at, extra) {
+          tl.fromTo(
+            selector,
+            { opacity: 0, y: 36 },
+            Object.assign({ opacity: 1, y: 0, duration: 0.5, ease: "power4.out" }, extra),
+            at,
+          );
+        }
+
+        fit("#fgs-title", 920);
+        fit("#fgs-tag-1, #fgs-tag-2, #fgs-tag-3, #fgs-tag-4", 230);
+        fit("#fgs-tag-5", 340);
+        show("#fgs-title", 0.1);
+        // One number is the height of the blade: below it the hair is cut, above it still long
+        function rise(from, to, at, duration) {
+          tl.fromTo("#fgs-rise", { attr: { y: from } }, { attr: { y: to }, duration: duration, ease: "power1.inOut", immediateRender: at < 1 }, at);
+          tl.fromTo("#fgs-left", { attr: { height: from + 500 } }, { attr: { height: to + 500 }, duration: duration, ease: "power1.inOut", immediateRender: at < 1 }, at);
+          tl.fromTo("#fgs-clipper", { y: from }, { y: to, duration: duration, ease: "power1.inOut", immediateRender: at < 1 }, at);
+        }
+        tl.fromTo("#fgs-clipper", { x: 760 }, { x: 190, duration: 0.5, ease: "power3.out" }, 0.3);
+        rise(310, 232, 0.9, 0.6);
+        rise(232, 142, 1.75, 0.6);
+        rise(142, 42, 2.6, 0.6);
+        rise(42, -60, 3.45, 0.6);
+        [1, 2, 3, 4].forEach(function (n, i) {
+          tl.fromTo("#fgs-tag-" + n, { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.35, ease: "power4.out" }, 1.3 + i * 0.85);
+        });
+        // A faint shake while the motor runs
+        tl.to("#fgs-clipper", { rotation: 0.8, svgOrigin: "0 160", duration: 0.05, repeat: 63, yoyo: true, ease: "none" }, 0.85);
+        tl.to("#fgs-clipper", { x: 800, duration: 0.45, ease: "power3.in" }, 4.3);
+        tl.fromTo("#fgs-tag-5", { opacity: 0, scale: 0.7, transformOrigin: "100% 50%" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.9)" }, 4.75);
+
+        tl.to({}, { duration: 0.01 }, 6.99);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["fade-guard-scale"] = tl;
+      })();
+    </script>
+  </body>
+</html>

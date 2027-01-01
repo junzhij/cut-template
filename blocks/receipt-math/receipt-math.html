@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>receipt-math</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #rcm-root {
+        --rcm-own-ground: #2b59c3;
+        --rcm-own-ink: #1a1d24;
+        --rcm-own-accent: #e63946;
+        --rcm-ground: var(--rcm-own-ground);
+        --rcm-ink: var(--rcm-own-ink);
+        --rcm-accent: var(--rcm-own-accent);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        color: var(--rcm-ink);
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+        font-weight: 700;
+      }
+      #rcm-root[data-palette$="-project"] {
+        --rcm-ground: var(--ground, var(--rcm-own-ground));
+        --rcm-ink: var(--ink, var(--rcm-own-ink));
+        --rcm-accent: var(--accent, var(--rcm-own-accent));
+      }
+      :where(#rcm-root) * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      .rcm-all {
+        position: absolute;
+        inset: 0;
+      }
+      #rcm-root { background: var(--rcm-ground); }
+      #rcm-title { position: absolute; left: 0; top: 150px; width: 1080px; text-align: center; font-size: 108px; line-height: 1.3; white-space: nowrap; color: #fff; }
+      #rcm-window { position: absolute; left: 130px; top: 340px; width: 820px; height: 1040px; overflow: hidden; }
+      #rcm-paper { position: absolute; left: 30px; top: 0; width: 760px; height: 1000px; padding: 60px 56px; background: #fffdf6; clip-path: polygon(0 100%, 100% 100%, 100% 2%, 97.37% 0%, 94.74% 2%, 92.11% 0%, 89.47% 2%, 86.84% 0%, 84.21% 2%, 81.58% 0%, 78.95% 2%, 76.32% 0%, 73.68% 2%, 71.05% 0%, 68.42% 2%, 65.79% 0%, 63.16% 2%, 60.53% 0%, 57.89% 2%, 55.26% 0%, 52.63% 2%, 50.00% 0%, 47.37% 2%, 44.74% 0%, 42.11% 2%, 39.47% 0%, 36.84% 2%, 34.21% 0%, 31.58% 2%, 28.95% 0%, 26.32% 2%, 23.68% 0%, 21.05% 2%, 18.42% 0%, 15.79% 2%, 13.16% 0%, 10.53% 2%, 7.89% 0%, 5.26% 2%, 2.63% 0%, 0.00% 2%); }
+      .rcm-row { display: flex; justify-content: space-between; align-items: center; height: 124px; font-size: 62px; white-space: nowrap; }
+      .rcm-dash { height: 6px; margin: 14px 0; background: repeating-linear-gradient(90deg, var(--rcm-ink) 0 18px, transparent 18px 32px); }
+      #rcm-total { position: relative; }
+      #rcm-cross { position: absolute; right: -14px; top: 58px; width: 264px; height: 10px; background: var(--rcm-accent); transform: rotate(-4deg); transform-origin: 0 50%; }
+      #rcm-final { height: 220px; }
+      #rcm-final b { font-size: 76px; }
+      #rcm-final strong { font-size: 170px; line-height: 1; color: var(--rcm-accent); }
+      #rcm-slot { position: absolute; left: 100px; top: 1360px; width: 880px; height: 56px; border-radius: 28px; background: #10131a; }
+      #rcm-stamp { position: absolute; left: 290px; top: 1180px; padding: 10px 42px; border: 11px solid var(--rcm-accent); border-radius: 22px; font-size: 92px; line-height: 1.25; white-space: nowrap; color: var(--rcm-accent); background: #fffdf6; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="rcm-root"
+      data-composition-id="receipt-math"
+      data-palette="palette-own"
+      data-start="0"
+      data-duration="7"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="6.2"
+    >
+      <section id="rcm-scene" class="clip rcm-all" data-start="0" data-duration="7" data-track-index="0">
+        <p id="rcm-title">一起买省多少</p>
+        <div id="rcm-window"><div id="rcm-paper">
+          <div class="rcm-row"><b>单买主机</b><strong>¥899</strong></div>
+          <div class="rcm-row"><b>单买配件</b><strong>¥299</strong></div>
+          <div class="rcm-row"><b>上门安装</b><strong>¥150</strong></div>
+          <div class="rcm-dash"></div>
+          <div id="rcm-total" class="rcm-row"><b>合计</b><strong>¥1348</strong><i id="rcm-cross"></i></div>
+          <div id="rcm-final" class="rcm-row"><b>到手</b><strong>¥999</strong></div>
+        </div></div>
+        <div id="rcm-slot"></div>
+        <p id="rcm-stamp">省 ¥349</p>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const root = document.getElementById("rcm-root");
+
+        // Shrinks one-line texts whose replacement is longer than its space; lines given together
+        // keep one size. Widths are estimated from the characters, so no font has to be loaded.
+        function fit(selector, width) {
+          const lines = Array.from(document.querySelectorAll(selector));
+          const sizes = lines.map(function (el) {
+            const ems = Array.from(el.textContent.trim()).reduce(function (sum, c) {
+              return sum + (c > "\u2e7f" ? 1 : /[A-Z@%&]/.test(c) ? 0.72 : c === " " ? 0.28 : 0.6);
+            }, 0);
+            const css = getComputedStyle(el);
+            const size = parseFloat(css.fontSize);
+            return Math.min(size, width / Math.max(ems * (1 + (parseFloat(css.letterSpacing) || 0) / size), 1));
+          });
+          lines.forEach(function (el) {
+            el.style.fontSize = Math.min.apply(null, sizes) + "px";
+          });
+        }
+        function show(selector, at, extra) {
+          tl.fromTo(
+            selector,
+            { opacity: 0, y: 36 },
+            Object.assign({ opacity: 1, y: 0, duration: 0.5, ease: "power4.out" }, extra),
+            at,
+          );
+        }
+
+        fit("#rcm-title", 940);
+        fit(".rcm-row:not(#rcm-final) b", 340);
+        fit(".rcm-row:not(#rcm-final) strong", 250);
+        fit("#rcm-final strong", 440);
+        fit("#rcm-stamp", 560);
+        tl.fromTo("#rcm-slot", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, 0);
+        show("#rcm-title", 0.15);
+        // The printer feeds one line at a time: a quick push, then a short wait
+        const feed = [0, 190, 314, 438, 596, 816, 1000];
+        for (let i = 1; i < feed.length; i++) {
+          tl.fromTo("#rcm-paper", { y: 1040 - feed[i - 1] }, { y: 1040 - feed[i], duration: 0.3, ease: "steps(6)", immediateRender: i === 1 }, 0.5 + (i - 1) * 0.5);
+        }
+        tl.to("#rcm-paper", { rotation: 0.8, transformOrigin: "50% 100%", duration: 0.35, repeat: 1, yoyo: true, ease: "sine.inOut" }, 3.35);
+        tl.fromTo("#rcm-cross", { scaleX: 0 }, { scaleX: 1, duration: 0.25, ease: "power3.out" }, 3.9);
+        tl.fromTo("#rcm-final strong", { scale: 0.9 }, { scale: 1.06, duration: 0.3, repeat: 1, yoyo: true, ease: "sine.inOut" }, 4.2);
+        tl.fromTo("#rcm-stamp", { opacity: 0, scale: 2.2, rotation: -18 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.28, ease: "power4.in" }, 4.8);
+        tl.to("#rcm-window", { y: 10, duration: 0.06, repeat: 1, yoyo: true }, 5.08);
+
+        tl.to({}, { duration: 0.01 }, 6.99);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["receipt-math"] = tl;
+      })();
+    </script>
+  </body>
+</html>

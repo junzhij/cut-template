@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>salon-coupon</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #scp-root {
+        --scp-own-ground: #fbf1dc;
+        --scp-own-ink: #1d1715;
+        --scp-own-accent: #d93226;
+        --scp-ground: var(--scp-own-ground);
+        --scp-ink: var(--scp-own-ink);
+        --scp-accent: var(--scp-own-accent);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        color: var(--scp-ink);
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+        font-weight: 700;
+      }
+      #scp-root[data-palette$="-project"] {
+        --scp-ground: var(--ground, var(--scp-own-ground));
+        --scp-ink: var(--ink, var(--scp-own-ink));
+        --scp-accent: var(--accent, var(--scp-own-accent));
+      }
+      :where(#scp-root) * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      .scp-all {
+        position: absolute;
+        inset: 0;
+      }
+      #scp-root svg {
+        position: absolute;
+        overflow: visible;
+      }
+      #scp-root { background: var(--scp-accent); }
+      #scp-ticket { position: absolute; left: 90px; top: 300px; width: 900px; height: 1100px; }
+      #scp-main { position: absolute; left: 0; top: 0; width: 900px; height: 800px; padding: 70px 70px 0; background: var(--scp-ground); color: var(--scp-ink); }
+      #scp-head { font-size: 116px; line-height: 1.2; white-space: nowrap; }
+      #scp-price { margin-top: 4px; font-size: 330px; line-height: 1.15; white-space: nowrap; letter-spacing: -8px; color: var(--scp-accent); }
+      #scp-was { display: inline-block; font-size: 56px; line-height: 1.3; white-space: nowrap; position: relative; }
+      #scp-was i { position: absolute; left: -6px; right: -6px; top: 52%; height: 8px; background: var(--scp-accent); transform-origin: 0 50%; }
+      #scp-until { margin-top: 10px; font-size: 48px; line-height: 1.4; white-space: nowrap; }
+      #scp-stub { position: absolute; left: 0; top: 800px; width: 900px; height: 300px; background: var(--scp-ground); color: var(--scp-ink); font-size: 88px; line-height: 300px; text-align: center; white-space: nowrap; transform-origin: 0 0; }
+      #scp-dash { position: absolute; left: 20px; top: 796px; width: 860px; height: 0; border-top: 8px dashed var(--scp-ink); }
+      #scp-how { position: absolute; left: 0; top: 1190px; width: 1080px; text-align: center; color: var(--scp-ground); font-size: 104px; line-height: 1.3; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="scp-root"
+      data-composition-id="salon-coupon"
+      data-palette="palette-own"
+      data-start="0"
+      data-duration="6"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="2.2"
+    >
+      <section id="scp-scene" class="clip scp-all" data-start="0" data-duration="6" data-track-index="0">
+        <p id="scp-how">到店出示这条视频</p>
+        <div id="scp-ticket">
+          <div id="scp-stub">剪下这一角</div>
+          <div id="scp-main">
+            <p id="scp-head">新客首剪</p>
+            <p id="scp-price">¥68</p>
+            <p id="scp-was">原价 ¥128<i></i></p>
+            <p id="scp-until">截止日期写在这里</p>
+          </div>
+          <div id="scp-dash"></div>
+        </div>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true"><g id="scp-run"><g transform="translate(0 1100) scale(1.5)"><g id="scp-sc"><g class="scp-blade-a"><path d="M-26 -9L168 -5Q176 0 166 5L-8 13Z" fill="#dfe3e6"/><path d="M-26 -9L168 -5L-14 2Z" fill="#fff"/><path d="M-20 2Q-60 10 -84 26" fill="none" stroke="#2b2d33" stroke-width="15"/><ellipse cx="-116" cy="42" rx="38" ry="27" fill="none" stroke="#2b2d33" stroke-width="14"/></g><g class="scp-blade-b"><path d="M-26 9L168 5Q176 0 166 -5L-8 -13Z" fill="#c3c9cf"/><path d="M-20 -2Q-60 -10 -84 -26" fill="none" stroke="#2b2d33" stroke-width="15"/><ellipse cx="-116" cy="-42" rx="38" ry="27" fill="none" stroke="#2b2d33" stroke-width="14"/></g><circle r="8" fill="#8b9097"/></g></g></g></svg>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const root = document.getElementById("scp-root");
+
+        // Shrinks one-line texts whose replacement is longer than its space; lines given together
+        // keep one size. Widths are estimated from the characters, so no font has to be loaded.
+        function fit(selector, width) {
+          const lines = Array.from(document.querySelectorAll(selector));
+          const sizes = lines.map(function (el) {
+            const ems = Array.from(el.textContent.trim()).reduce(function (sum, c) {
+              return sum + (c > "\u2e7f" ? 1 : /[A-Z@%&]/.test(c) ? 0.72 : c === " " ? 0.28 : 0.6);
+            }, 0);
+            const css = getComputedStyle(el);
+            const size = parseFloat(css.fontSize);
+            return Math.min(size, width / Math.max(ems * (1 + (parseFloat(css.letterSpacing) || 0) / size), 1));
+          });
+          lines.forEach(function (el) {
+            el.style.fontSize = Math.min.apply(null, sizes) + "px";
+          });
+        }
+        // Opens and closes the scissors a whole number of times
+        function snip(id, at, duration, times) {
+          ["a", "b"].forEach(function (side, i) {
+            const open = i === 0 ? 17 : -17;
+            tl.fromTo("#scp-" + id + " .scp-blade-" + side, { rotation: open, svgOrigin: "0 0" }, { rotation: 0, svgOrigin: "0 0", duration: duration / (times * 2), ease: "sine.inOut", repeat: times * 2 - 1, yoyo: true }, at);
+          });
+        }
+
+        fit("#scp-head", 760);
+        fit("#scp-price", 760);
+        fit("#scp-until", 760);
+        fit("#scp-stub", 760);
+        fit("#scp-how", 940);
+        tl.fromTo("#scp-ticket", { y: 1700, rotation: 10 }, { y: 0, rotation: 0, duration: 0.8, ease: "expo.out" }, 0.1);
+        tl.fromTo("#scp-price", { scale: 0.6, opacity: 0, transformOrigin: "0 60%" }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.8)" }, 0.75);
+        tl.fromTo("#scp-was i", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.out" }, 1.3);
+        tl.fromTo("#scp-run", { x: -280 }, { x: 1400, duration: 1.3, ease: "power1.inOut" }, 2.1);
+        snip("sc", 2.1, 1.3, 5);
+        tl.fromTo("#scp-dash", { clipPath: "inset(-10px 0 -10px 0%)" }, { clipPath: "inset(-10px 0 -10px 100%)", duration: 0.95, ease: "power1.inOut" }, 2.35);
+        // The stub hangs by its last corner for a moment, then drops
+        tl.to("#scp-stub", { rotation: 7, duration: 0.3, ease: "power2.in" }, 3.05);
+        tl.to("#scp-stub", { y: 1100, x: 120, rotation: 38, duration: 0.65, ease: "power2.in" }, 3.35);
+        tl.fromTo("#scp-how", { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 0.5, ease: "power4.out" }, 3.8);
+
+        tl.to({}, { duration: 0.01 }, 5.99);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["salon-coupon"] = tl;
+      })();
+    </script>
+  </body>
+</html>

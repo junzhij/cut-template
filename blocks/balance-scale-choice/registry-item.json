@@ -1,0 +1,146 @@
+{
+  "name": "balance-scale-choice",
+  "type": "hyperframes:block",
+  "title": "天平称重二选一",
+  "description": "两边轮流放上理由，天平来回倾斜，最后停在更重的一边。适合二选一、利弊分析和纠结类话题。",
+  "tags": [
+    "仅供参考",
+    "通用",
+    "竖屏",
+    "对比",
+    "二选一",
+    "利弊",
+    "选择",
+    "观点",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 8,
+  "params": [
+    {
+      "key": "title",
+      "label": "标题",
+      "type": "text",
+      "default": "留下还是离开"
+    },
+    {
+      "key": "leftName",
+      "label": "左边",
+      "type": "text",
+      "default": "留下来"
+    },
+    {
+      "key": "rightName",
+      "label": "右边",
+      "type": "text",
+      "default": "出去闯"
+    },
+    {
+      "key": "left1",
+      "label": "左边理由一",
+      "type": "text",
+      "default": "离家近"
+    },
+    {
+      "key": "left2",
+      "label": "左边理由二",
+      "type": "text",
+      "default": "熟人多"
+    },
+    {
+      "key": "left3",
+      "label": "左边理由三",
+      "type": "text",
+      "default": "花销小"
+    },
+    {
+      "key": "right1",
+      "label": "右边理由一",
+      "type": "text",
+      "default": "机会多"
+    },
+    {
+      "key": "right2",
+      "label": "右边理由二",
+      "type": "text",
+      "default": "工资高"
+    },
+    {
+      "key": "right3",
+      "label": "右边理由三",
+      "type": "text",
+      "default": "能学新东西"
+    },
+    {
+      "key": "heavy",
+      "label": "最后哪边重",
+      "type": "select",
+      "default": "heavy-right",
+      "options": [
+        {
+          "label": "左边",
+          "value": "heavy-left"
+        },
+        {
+          "label": "右边",
+          "value": "heavy-right"
+        }
+      ]
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#7a3ff2"
+    },
+    {
+      "key": "ground",
+      "label": "背景色",
+      "type": "color",
+      "default": "#e9dcf5"
+    },
+    {
+      "key": "ink",
+      "label": "文字色",
+      "type": "color",
+      "default": "#2b1745"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "balance-scale-choice.html",
+      "target": "compositions/balance-scale-choice.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/balance-scale-choice/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

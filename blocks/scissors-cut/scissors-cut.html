@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>scissors-cut</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #scc-root {
+        --scc-own-ground: #f6ecd8;
+        --scc-own-ink: #1d1715;
+        --scc-own-accent: #e8262b;
+        --scc-ground: var(--scc-own-ground);
+        --scc-ink: var(--scc-own-ink);
+        --scc-accent: var(--scc-own-accent);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        color: #fff;
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+        font-weight: 700;
+      }
+      #scc-root[data-palette$="-project"] {
+        --scc-accent: var(--accent, var(--scc-own-accent));
+      }
+      :where(#scc-root) * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      .scc-all {
+        position: absolute;
+        inset: 0;
+      }
+      #scc-root svg {
+        position: absolute;
+        overflow: visible;
+      }
+      .scc-half { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: var(--scc-ground); color: var(--scc-ink); }
+      #scc-half-1 { clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%); transform-origin: 0 100%; }
+      #scc-half-2 { clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%); transform-origin: 100% 100%; }
+      .scc-half p { position: absolute; left: 0; top: 800px; width: 1080px; text-align: center; font-size: 250px; line-height: 1.2; white-space: nowrap; }
+      .scc-half i { position: absolute; left: 70px; right: 70px; height: 14px; background: var(--scc-accent); }
+      .scc-half i:first-child { top: 230px; }
+      .scc-half i:last-child { bottom: 230px; }
+      #scc-gap { position: absolute; left: 534px; top: 0; width: 12px; height: 1920px; background: rgba(0, 0, 0, 0.72); transform-origin: 50% 0; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="scc-root"
+      data-composition-id="scissors-cut"
+      data-palette="palette-own"
+      data-start="0"
+      data-duration="3"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="1.45"
+    >
+      <section id="scc-scene" class="clip scc-all" data-start="0" data-duration="3" data-track-index="0">
+        <div id="scc-sheet" class="scc-all">
+          <div id="scc-half-1" class="scc-half"><i></i><p>下一位</p><i></i></div>
+          <div id="scc-half-2" class="scc-half" aria-hidden="true"><i></i><p id="scc-copy"></p><i></i></div>
+          <div id="scc-gap"></div>
+        </div>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true"><g id="scc-run"><g transform="translate(540 0) rotate(90) scale(1.7)"><g id="scc-sc"><g class="scc-blade-a"><path d="M-26 -9L168 -5Q176 0 166 5L-8 13Z" fill="#dfe3e6"/><path d="M-26 -9L168 -5L-14 2Z" fill="#fff"/><path d="M-20 2Q-60 10 -84 26" fill="none" stroke="#2b2d33" stroke-width="15"/><ellipse cx="-116" cy="42" rx="38" ry="27" fill="none" stroke="#2b2d33" stroke-width="14"/></g><g class="scc-blade-b"><path d="M-26 9L168 5Q176 0 166 -5L-8 -13Z" fill="#c3c9cf"/><path d="M-20 -2Q-60 -10 -84 -26" fill="none" stroke="#2b2d33" stroke-width="15"/><ellipse cx="-116" cy="-42" rx="38" ry="27" fill="none" stroke="#2b2d33" stroke-width="14"/></g><circle r="8" fill="#8b9097"/></g></g></g></svg>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const root = document.getElementById("scc-root");
+
+        // Shrinks one-line texts whose replacement is longer than its space; lines given together
+        // keep one size. Widths are estimated from the characters, so no font has to be loaded.
+        function fit(selector, width) {
+          const lines = Array.from(document.querySelectorAll(selector));
+          const sizes = lines.map(function (el) {
+            const ems = Array.from(el.textContent.trim()).reduce(function (sum, c) {
+              return sum + (c > "\u2e7f" ? 1 : /[A-Z@%&]/.test(c) ? 0.72 : c === " " ? 0.28 : 0.6);
+            }, 0);
+            const css = getComputedStyle(el);
+            const size = parseFloat(css.fontSize);
+            return Math.min(size, width / Math.max(ems * (1 + (parseFloat(css.letterSpacing) || 0) / size), 1));
+          });
+          lines.forEach(function (el) {
+            el.style.fontSize = Math.min.apply(null, sizes) + "px";
+          });
+        }
+        // Opens and closes the scissors a whole number of times
+        function snip(id, at, duration, times) {
+          ["a", "b"].forEach(function (side, i) {
+            const open = i === 0 ? 17 : -17;
+            tl.fromTo("#scc-" + id + " .scc-blade-" + side, { rotation: open, svgOrigin: "0 0" }, { rotation: 0, svgOrigin: "0 0", duration: duration / (times * 2), ease: "sine.inOut", repeat: times * 2 - 1, yoyo: true }, at);
+          });
+        }
+
+        // Both halves carry the whole word; each shows its own side
+        document.getElementById("scc-copy").textContent = document.querySelector("#scc-half-1 p").textContent;
+        fit(".scc-half p", 900);
+        tl.fromTo("#scc-sheet", { y: 1930 }, { y: 0, duration: 0.5, ease: "expo.out" }, 0);
+        tl.fromTo("#scc-run", { y: -320 }, { y: 2250, duration: 1.15, ease: "power1.in" }, 0.75);
+        tl.fromTo("#scc-gap", { scaleY: 0 }, { scaleY: 1, duration: 1.0, ease: "power1.in" }, 0.84);
+        snip("sc", 0.75, 1.15, 4);
+        tl.set("#scc-gap", { opacity: 0 }, 1.9);
+        tl.to("#scc-half-1", { rotation: -24, x: -760, duration: 0.75, ease: "power3.in" }, 1.9);
+        tl.to("#scc-half-2", { rotation: 24, x: 760, duration: 0.75, ease: "power3.in" }, 1.96);
+
+        tl.to({}, { duration: 0.01 }, 2.99);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scissors-cut"] = tl;
+      })();
+    </script>
+  </body>
+</html>

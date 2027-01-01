@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>chair-spin-reveal</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #csr-root {
+        --csr-own-ground: #244a4b;
+        --csr-own-ink: #101c1f;
+        --csr-own-accent: #e5533a;
+        --csr-ground: var(--csr-own-ground);
+        --csr-ink: var(--csr-own-ink);
+        --csr-accent: var(--csr-own-accent);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        color: var(--csr-ink);
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+        font-weight: 700;
+      }
+      #csr-root[data-palette$="-project"] {
+        --csr-ground: var(--ground, var(--csr-own-ground));
+        --csr-ink: var(--ink, var(--csr-own-ink));
+        --csr-accent: var(--accent, var(--csr-own-accent));
+      }
+      :where(#csr-root) * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      .csr-all {
+        position: absolute;
+        inset: 0;
+      }
+      #csr-root svg {
+        position: absolute;
+        overflow: visible;
+      }
+      #csr-root { background: var(--csr-ground); }
+      #csr-floor { fill: var(--csr-ink); opacity: 0.45; }
+      .csr-steel { fill: #b9c2c5; }
+      .csr-dark { fill: var(--csr-ink); }
+      #csr-stage { position: absolute; left: 190px; top: 330px; width: 700px; height: 860px; perspective: 2200px; }
+      #csr-turn { position: absolute; inset: 0; transform-style: preserve-3d; }
+      .csr-side { position: absolute; inset: 0; padding: 26px; border-radius: 70px 70px 34px 34px; background: var(--csr-ink); backface-visibility: hidden; }
+      #csr-back { transform: rotateY(180deg); }
+      .csr-side img { width: 100%; height: 100%; object-fit: cover; border-radius: 46px 46px 14px 14px; display: block; }
+      .csr-side i { position: absolute; left: 190px; top: -64px; width: 320px; height: 84px; border-radius: 34px 34px 10px 10px; background: var(--csr-accent); }
+      .csr-words { position: absolute; left: 0; top: 80px; width: 1080px; text-align: center; font-size: 124px; line-height: 1.25; white-space: nowrap; color: #fff; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="csr-root"
+      data-composition-id="chair-spin-reveal"
+      data-palette="palette-own"
+      data-start="0"
+      data-duration="5.5"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="4.2"
+    >
+      <section id="csr-scene" class="clip csr-all" data-start="0" data-duration="5.5" data-track-index="0">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true">
+          <ellipse id="csr-floor" cx="540" cy="1610" rx="400" ry="52" />
+          <rect class="csr-steel" x="506" y="1290" width="68" height="270" />
+          <path class="csr-steel" d="M300 1600Q320 1548 480 1540H600Q760 1548 780 1600Z" />
+          <path class="csr-dark" d="M360 1400H506V1430H390V1480H360Z" />
+        </svg>
+        <div id="csr-stage"><div id="csr-turn">
+          <div class="csr-side"><i></i><img src="assets/before.webp" alt="" /></div>
+          <div id="csr-back" class="csr-side"><i></i><img src="assets/after.webp" alt="" /></div>
+        </div></div>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true">
+          <g id="csr-seat"><rect class="csr-dark" x="210" y="1180" width="660" height="120" rx="46" /><rect x="210" y="1180" width="660" height="34" rx="17" fill="var(--csr-accent)" /><rect class="csr-dark" x="130" y="1000" width="84" height="260" rx="36" /><rect class="csr-dark" x="866" y="1000" width="84" height="260" rx="36" /></g>
+        </svg>
+        <p id="csr-words-1" class="csr-words">坐下之前</p>
+        <p id="csr-words-2" class="csr-words">站起来之后</p>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const root = document.getElementById("csr-root");
+
+        // Shrinks one-line texts whose replacement is longer than its space; lines given together
+        // keep one size. Widths are estimated from the characters, so no font has to be loaded.
+        function fit(selector, width) {
+          const lines = Array.from(document.querySelectorAll(selector));
+          const sizes = lines.map(function (el) {
+            const ems = Array.from(el.textContent.trim()).reduce(function (sum, c) {
+              return sum + (c > "\u2e7f" ? 1 : /[A-Z@%&]/.test(c) ? 0.72 : c === " " ? 0.28 : 0.6);
+            }, 0);
+            const css = getComputedStyle(el);
+            const size = parseFloat(css.fontSize);
+            return Math.min(size, width / Math.max(ems * (1 + (parseFloat(css.letterSpacing) || 0) / size), 1));
+          });
+          lines.forEach(function (el) {
+            el.style.fontSize = Math.min.apply(null, sizes) + "px";
+          });
+        }
+        function show(selector, at, extra) {
+          tl.fromTo(
+            selector,
+            { opacity: 0, y: 36 },
+            Object.assign({ opacity: 1, y: 0, duration: 0.5, ease: "power4.out" }, extra),
+            at,
+          );
+        }
+
+        fit(".csr-words", 920);
+        show("#csr-words-1", 0.15);
+        // Two and a half turns: a slow start, a blur in the middle, a soft stop on the other side
+        tl.fromTo("#csr-turn", { rotationY: 0 }, { rotationY: 900, duration: 2.5, ease: "power3.inOut" }, 1);
+        tl.to("#csr-seat", { scaleX: 0.82, svgOrigin: "540 1240", duration: 0.16, repeat: 9, yoyo: true, ease: "sine.inOut" }, 1.5);
+        tl.to("#csr-words-1", { opacity: 0, duration: 0.25 }, 1.5);
+        show("#csr-words-2", 3.3);
+        tl.to("#csr-stage", { scale: 1.05, duration: 0.5, ease: "back.out(2.4)" }, 3.45);
+
+        tl.to({}, { duration: 0.01 }, 5.49);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["chair-spin-reveal"] = tl;
+      })();
+    </script>
+  </body>
+</html>

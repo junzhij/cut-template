@@ -1,0 +1,108 @@
+{
+  "name": "client-review",
+  "type": "hyperframes:block",
+  "title": "顾客评价",
+  "description": "五颗星依次点亮，顾客原话逐行出现，关键一句用荧光笔划过。适合理发店展示口碑。",
+  "tags": [
+    "仅供参考",
+    "理发",
+    "美发",
+    "发型",
+    "竖屏",
+    "评价",
+    "口碑",
+    "好评",
+    "门店宣传",
+    "透明叠加",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 6,
+  "params": [
+    {
+      "key": "line1",
+      "label": "第一行",
+      "type": "text",
+      "default": "把顾客的原话放在这里"
+    },
+    {
+      "key": "line2",
+      "label": "第二行（划重点）",
+      "type": "text",
+      "default": "最打动人的一句划重点"
+    },
+    {
+      "key": "line3",
+      "label": "第三行",
+      "type": "text",
+      "default": "保留口语，不用修饰"
+    },
+    {
+      "key": "who",
+      "label": "顾客称呼",
+      "type": "text",
+      "default": "顾客称呼"
+    },
+    {
+      "key": "what",
+      "label": "做的项目",
+      "type": "text",
+      "default": "剪发和烫发"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#ffd84d"
+    },
+    {
+      "key": "ground",
+      "label": "卡片颜色",
+      "type": "color",
+      "default": "#fffdf6"
+    },
+    {
+      "key": "ink",
+      "label": "文字颜色",
+      "type": "color",
+      "default": "#1c1b1f"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "client-review.html",
+      "target": "compositions/client-review.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/client-review/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

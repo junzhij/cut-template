@@ -1,0 +1,129 @@
+{
+  "name": "hair-color-swatches",
+  "type": "hyperframes:block",
+  "title": "染发色卡",
+  "description": "一把发束色卡像扇子一样展开，选中的颜色抽出来，并说明漂发次数和掉色后的样子。适合染发介绍和发色推荐。",
+  "tags": [
+    "仅供参考",
+    "理发",
+    "美发",
+    "发型",
+    "竖屏",
+    "染发",
+    "色卡",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 6.5,
+  "params": [
+    {
+      "key": "title",
+      "label": "标题",
+      "type": "text",
+      "default": "这次染哪一个"
+    },
+    {
+      "key": "pick",
+      "label": "选中的色名",
+      "type": "text",
+      "default": "奶茶浅金"
+    },
+    {
+      "key": "fact1",
+      "label": "说明一",
+      "type": "text",
+      "default": "需要漂 1 次"
+    },
+    {
+      "key": "fact2",
+      "label": "说明二",
+      "type": "text",
+      "default": "掉色后偏米金"
+    },
+    {
+      "key": "color1",
+      "label": "发束一颜色",
+      "type": "color",
+      "default": "#2a211f"
+    },
+    {
+      "key": "color2",
+      "label": "发束二颜色",
+      "type": "color",
+      "default": "#6b4430"
+    },
+    {
+      "key": "color3",
+      "label": "发束三颜色",
+      "type": "color",
+      "default": "#b98d5a"
+    },
+    {
+      "key": "color4",
+      "label": "发束四颜色（选中）",
+      "type": "color",
+      "default": "#e3c58c"
+    },
+    {
+      "key": "color5",
+      "label": "发束五颜色",
+      "type": "color",
+      "default": "#a9a4b4"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#c8362d"
+    },
+    {
+      "key": "ground",
+      "label": "背景色",
+      "type": "color",
+      "default": "#f3ead9"
+    },
+    {
+      "key": "ink",
+      "label": "文字色",
+      "type": "color",
+      "default": "#1d1715"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "hair-color-swatches.html",
+      "target": "compositions/hair-color-swatches.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/hair-color-swatches/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

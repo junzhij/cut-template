@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>search-box-question</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #sbq-root {
+        --sbq-own-ground: #dfe8f5;
+        --sbq-own-ink: #16203a;
+        --sbq-own-accent: #ffcf3f;
+        --sbq-ground: var(--sbq-own-ground);
+        --sbq-ink: var(--sbq-own-ink);
+        --sbq-accent: var(--sbq-own-accent);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        color: var(--sbq-ink);
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+        font-weight: 700;
+      }
+      #sbq-root[data-palette$="-project"] {
+        --sbq-ground: var(--ground, var(--sbq-own-ground));
+        --sbq-ink: var(--ink, var(--sbq-own-ink));
+        --sbq-accent: var(--accent, var(--sbq-own-accent));
+      }
+      :where(#sbq-root) * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      .sbq-all {
+        position: absolute;
+        inset: 0;
+      }
+      #sbq-root svg {
+        position: absolute;
+        overflow: visible;
+      }
+      #sbq-root { background: var(--sbq-ground); }
+      #sbq-box { position: absolute; left: 70px; top: 430px; width: 940px; height: 190px; border-radius: 95px; background: #fff; }
+      #sbq-text { position: absolute; left: 190px; top: 0; height: 190px; display: flex; align-items: center; font-size: 84px; white-space: nowrap; }
+      #sbq-text span { display: none; }
+      #sbq-caret { flex: none; width: 8px; height: 96px; margin-left: 8px; background: var(--sbq-ink); }
+      #sbq-glass { left: 62px; top: 52px; fill: none; stroke: var(--sbq-ink); stroke-width: 13px; stroke-linecap: round; }
+      .sbq-hint { position: absolute; left: 70px; width: 940px; height: 158px; padding: 0 60px; border-radius: 34px; display: flex; align-items: center; font-size: 72px; line-height: 1.2; white-space: nowrap; }
+      .sbq-hint i { position: absolute; inset: 0; z-index: -1; border-radius: 34px; background: var(--sbq-accent); transform-origin: 0 50%; }
+      #sbq-hint-1 { top: 670px; }
+      #sbq-hint-2 { top: 838px; }
+      #sbq-hint-3 { top: 1006px; }
+      #sbq-hint-4 { top: 1174px; }
+      #sbq-answer { position: absolute; left: 70px; top: 1010px; width: 940px; text-align: center; font-size: 100px; line-height: 1.25; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="sbq-root"
+      data-composition-id="search-box-question"
+      data-palette="palette-own"
+      data-start="0"
+      data-duration="6"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="5"
+    >
+      <section id="sbq-scene" class="clip sbq-all" data-start="0" data-duration="6" data-track-index="0">
+        <div id="sbq-box">
+          <svg id="sbq-glass" width="92" height="92" viewBox="0 0 92 92" aria-hidden="true"><circle cx="38" cy="38" r="30" /><path d="M61 61L84 84" /></svg>
+          <div id="sbq-text"><b id="sbq-query">为什么</b><i id="sbq-caret"></i></div>
+        </div>
+        <div id="sbq-hint-1" class="sbq-hint"><b>总是睡不够</b></div>
+        <div id="sbq-hint-2" class="sbq-hint"><i id="sbq-pick"></i><b>越睡越累</b></div>
+        <div id="sbq-hint-3" class="sbq-hint"><b>周末反而更困</b></div>
+        <div id="sbq-hint-4" class="sbq-hint"><b>午睡起来头疼</b></div>
+        <p id="sbq-answer">今天把它讲清楚</p>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const root = document.getElementById("sbq-root");
+
+        // Shrinks one-line texts whose replacement is longer than its space; lines given together
+        // keep one size. Widths are estimated from the characters, so no font has to be loaded.
+        function fit(selector, width) {
+          const lines = Array.from(document.querySelectorAll(selector));
+          const sizes = lines.map(function (el) {
+            const ems = Array.from(el.textContent.trim()).reduce(function (sum, c) {
+              return sum + (c > "\u2e7f" ? 1 : /[A-Z@%&]/.test(c) ? 0.72 : c === " " ? 0.28 : 0.6);
+            }, 0);
+            const css = getComputedStyle(el);
+            const size = parseFloat(css.fontSize);
+            return Math.min(size, width / Math.max(ems * (1 + (parseFloat(css.letterSpacing) || 0) / size), 1));
+          });
+          lines.forEach(function (el) {
+            el.style.fontSize = Math.min.apply(null, sizes) + "px";
+          });
+        }
+        function show(selector, at, extra) {
+          tl.fromTo(
+            selector,
+            { opacity: 0, y: 36 },
+            Object.assign({ opacity: 1, y: 0, duration: 0.5, ease: "power4.out" }, extra),
+            at,
+          );
+        }
+
+        fit("#sbq-query", 760);
+        fit("#sbq-answer", 920);
+        const query = document.getElementById("sbq-query");
+        const typed = Array.from(query.textContent.trim());
+        // Suggestions begin with what was typed, so the question is written only once
+        root.querySelectorAll(".sbq-hint b").forEach(function (hint) {
+          hint.textContent = typed.join("") + hint.textContent.trim();
+        });
+        query.textContent = "";
+        fit(".sbq-hint b", 820);
+        tl.fromTo("#sbq-box", { scaleX: 0.2, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.5, ease: "expo.out" }, 0.1);
+        // Each character appears at its own moment; the caret is the next thing in the row, so it follows
+        typed.forEach(function (c, i) {
+          const span = document.createElement("span");
+          span.textContent = c === " " ? "\u00a0" : c;
+          query.appendChild(span);
+          tl.set(span, { display: "inline" }, 0.75 + i * (0.9 / typed.length));
+        });
+        tl.fromTo("#sbq-caret", { opacity: 1 }, { opacity: 0, duration: 0.01, repeat: 7, repeatDelay: 0.34, yoyo: true }, 1.8);
+        [1, 2, 3, 4].forEach(function (n, i) {
+          tl.fromTo("#sbq-hint-" + n, { opacity: 0, y: -46 }, { opacity: 1, y: 0, duration: 0.38, ease: "back.out(1.6)" }, 1.85 + i * 0.13);
+        });
+        tl.fromTo("#sbq-pick", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power3.inOut" }, 3.1);
+        tl.to("#sbq-hint-1, #sbq-hint-3, #sbq-hint-4", { opacity: 0, x: -60, duration: 0.28, stagger: 0.05, ease: "power2.in" }, 3.55);
+        tl.to("#sbq-hint-2", { scale: 1.06, duration: 0.4, ease: "back.out(2)" }, 3.75);
+        show("#sbq-answer", 3.95);
+
+        tl.to({}, { duration: 0.01 }, 5.99);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["search-box-question"] = tl;
+      })();
+    </script>
+  </body>
+</html>

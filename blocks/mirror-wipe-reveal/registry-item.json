@@ -1,0 +1,88 @@
+{
+  "name": "mirror-wipe-reveal",
+  "type": "hyperframes:block",
+  "title": "擦镜子揭晓",
+  "description": "镜面蒙着水汽，手擦过三下，露出改造后的样子，水珠顺着镜子流下。适合理发改造揭晓。",
+  "tags": [
+    "仅供参考",
+    "理发",
+    "美发",
+    "发型",
+    "竖屏",
+    "变身",
+    "揭晓",
+    "镜子",
+    "改造",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 5.5,
+  "params": [
+    {
+      "key": "photo",
+      "label": "剪后照片",
+      "type": "text",
+      "default": "assets/after.webp"
+    },
+    {
+      "key": "tease",
+      "label": "水汽上的字",
+      "type": "text",
+      "default": "猜猜剪成什么样"
+    },
+    {
+      "key": "title",
+      "label": "揭晓后的字",
+      "type": "text",
+      "default": "清爽了"
+    },
+    {
+      "key": "ground",
+      "label": "文字颜色",
+      "type": "color",
+      "default": "#f4f7f8"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "mirror-wipe-reveal.html",
+      "target": "compositions/mirror-wipe-reveal.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "assets/after.webp",
+      "target": "compositions/mirror-wipe-reveal/assets/after.webp",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/mirror-wipe-reveal/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}
