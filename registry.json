@@ -14,5 +14,11 @@
       "name": "data-argument",
       "type": "hyperframes:block"
     }
+  ],
+  "recipes": [
+    {
+      "name": "text-behind-person"
+    },
+    { "name": "freeze-cutout-intro" }
   ]
 }

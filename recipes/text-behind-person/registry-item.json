@@ -1,0 +1,14 @@
+{
+  "name": "text-behind-person",
+  "type": "hyperframes:recipe",
+  "title": "字幕穿过人物",
+  "description": "大字从画面一侧平移进来，从人物身后经过，再从另一侧离开。先对实拍视频抠像，再把字夹在原视频和人物之间。用于开场关键词、产品名、卖点强调。Text passes behind the person in real footage.",
+  "tags": ["抠像", "人物", "字幕", "标题", "实拍", "遮挡", "景深", "text behind subject", "cutout"],
+  "needs": ["人物实拍视频或照片", "抠像"],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "files": [
+    { "path": "REFERENCE.md", "type": "hyperframes:asset" },
+    { "path": "example.html", "type": "hyperframes:asset" }
+  ]
+}

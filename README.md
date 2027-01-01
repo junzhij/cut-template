@@ -8,6 +8,15 @@
 | [口播包装](blocks/talking-head-pack) | 9:16，15 秒 | 开头问题、人名条、两个关键词，留出字幕位置 |
 | [数据论证](blocks/data-argument) | 16:9，10 秒 | 大数字、柱状图、重点标注、结论 |
 
+前三个模板是示例内容加纯动画，质感还没有打磨，都带「仅供参考」标签：借鉴节奏、构图和做法，用自己的实拍素材重做。
+
+| 做法 | 需要 | 内容 |
+| --- | --- | --- |
+| [字幕穿过人物](recipes/text-behind-person) | 人物实拍、抠像 | 大字从人物身后平移经过，中段变慢 |
+| [人物定格抠像登场](recipes/freeze-cutout-intro) | 人物实拍、抠像 | 停在最好的一帧，墙变品牌色，人物带白边站出来报身份，再接回原视频 |
+
+「做法」是写给 Agent 的文字步骤，用于光靠代码说不清的效果，没有可以直接插入的画面。
+
 ## 使用
 
 在 Cut 里打开「模板市场」，选中模板并插入，然后在右侧参数面板里改文字、颜色和素材。
@@ -34,6 +43,25 @@
 - 横屏和竖屏做成两个模板，模板之间不互相依赖。
 
 `product-launch-hero` 的截图和 `talking-head-pack` 的人物都是为本仓库画的示例，源文件在 `scripts/art/`，用 `npm run previews -- --art` 重新生成。
+
+### 「仅供参考」标签
+
+画面没有打磨到可以直接交付时，把 `"仅供参考"` 放在 `registry-item.json` 的 `tags` 第一项。Cut 会在市场里标出，并让 Agent 用用户的素材重做，而不是原样插入。
+
+## 添加做法
+
+1. 新建 `recipes/<名称>/`，放入 `registry-item.json` 和 `REFERENCE.md`，示例代码可以有也可以没有。参照 [text-behind-person](recipes/text-behind-person)。
+2. 在 `registry.json` 的 `recipes` 里登记名称，不要放进 `items`。
+3. 运行 `npm run validate`。
+
+`registry-item.json` 的 `type` 写 `hyperframes:recipe`，`needs` 列出需要的素材和处理，例如 `["人物实拍视频", "抠像"]`；不写尺寸、时长和参数。
+
+`REFERENCE.md` 依次写八节：适合什么画面、需要的素材、预处理、图层顺序、步骤、交给代码的部分、检查、做不到时。写的时候注意：
+
+- 先自己照着做一遍再提交，数值写实际用过的。
+- 分清哪些能照抄代码，哪些要看画面决定，并说明怎么判断。
+- 只写确实存在的工具：Cut 的 MCP 工具、ffmpeg，以及 `npx --yes hyperframes@<版本> remove-background`（抠人物）和 `measure`（测量）。后两个不随 Cut 自带，要写明需要 Node 和网络。
+- 「做不到时」按顺序给出退一步的方案，并要求告诉用户用了哪一种。
 
 ## 许可证
 

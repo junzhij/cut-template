@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+html,body{margin:0;background:#000}
+#root{position:relative;width:1080px;height:1080px;overflow:hidden}
+.layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#word{z-index:2;position:absolute;left:0;right:0;top:300px;text-align:center;white-space:nowrap;font:900 190px/1 "Noto Sans SC",sans-serif;color:#fff;text-shadow:0 6px 24px rgb(0 0 0/.35)}
+#person-layer{z-index:3}
+</style></head><body>
+<div id="root" data-composition-id="main" data-width="1080" data-height="1080" data-start="0" data-duration="3">
+  <video id="footage" class="clip layer" src="assets/speaker.mp4" data-start="0" data-duration="3" data-track-index="0" muted playsinline></video>
+  <div id="word" class="clip" data-start="0.3" data-duration="2.4" data-track-index="1">穿过人物</div>
+  <div id="person-layer" class="layer" data-layout-allow-occlusion>
+    <video id="person" class="clip layer" src="assets/speaker-cutout.webm" data-start="0" data-duration="3" data-track-index="2" muted playsinline data-layout-allow-occlusion></video>
+  </div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+// Fast in, slow behind the person, fast out. SLOW is the speed in the middle against the average.
+const SLOW = 0.28;
+const passBehind = (p) => SLOW * p + (1 - SLOW) * ((2 * p - 1) ** 5 + 1) / 2;
+tl.fromTo("#word", { x: 1000 }, { x: -1000, duration: 2.4, ease: passBehind }, 0.3);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script></body></html>
