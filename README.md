@@ -64,6 +64,24 @@
 | [电梯到层转场](blocks/elevator-floors) | 3.6 秒 | 电梯门合上，楼层数字跳动，到站后门打开就是下一个画面 |
 | [二选一投票片尾](blocks/vote-split-ending) | 6 秒 | 画面斜着分成两半，两个选项互相推挤，最后停在中间，请观众在评论区选一边 |
 
+### 来自 HeyGen
+
+仅供参考。改编自 [HeyGen HyperFrames](https://github.com/heygen-com/hyperframes) 0.10.85（Apache-2.0），改成了 9:16 竖屏、中文和可改参数。动作本身来自 HeyGen，版权说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+| 模板 | 时长 | 原组件 |
+| --- | --- | --- |
+| [幕布揭晓（HeyGen）](blocks/heygen-curtain-reveal) | 4 秒 | curtain-reveal |
+| [撕纸换画面（HeyGen）](blocks/heygen-torn-paper-rip) | 2.4 秒 | torn-paper-rip |
+| [墨迹晕开店名（HeyGen）](blocks/heygen-ink-bleed-reveal) | 4.5 秒 | ink-bleed-reveal |
+| [网点换画面（HeyGen）](blocks/heygen-halftone-dissolve) | 3.2 秒 | halftone-dissolve |
+| [碎纸拼贴揭晓（HeyGen）](blocks/heygen-paper-collage-reveal) | 3.6 秒 | paper-collage-reveal |
+| [灯光扫过亮相（HeyGen）](blocks/heygen-light-sweep-pass) | 4.5 秒 | light-sweep-pass |
+| [焦点切换对比（HeyGen）](blocks/heygen-focus-rack) | 4 秒 | focus-rack |
+| [圆形镜头揭晓（HeyGen）](blocks/heygen-iris-reveal) | 3 秒 | iris-reveal |
+| [照片叠牌轮播（HeyGen）](blocks/heygen-spring-stack-shuffle) | 5.5 秒 | spring-stack-shuffle |
+| [甩镜转场（HeyGen）](blocks/heygen-whip-pan-cut) | 1.6 秒 | whip-pan-cut |
+| [一字换一词（HeyGen）](blocks/heygen-kinetic-type-swap) | 4.5 秒 | kinetic-type-swap |
+
 ## 使用
 
 在 Cut 里打开「模板市场」，选中模板并插入，然后在右侧参数面板里改文字、颜色和素材。

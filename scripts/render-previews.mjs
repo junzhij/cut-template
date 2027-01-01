@@ -1,6 +1,7 @@
 // Renders preview/poster.webp and preview/preview.mp4 for every template, or for the names given.
 // Needs `npm install` and ffmpeg. `--art` also redraws the sample pictures and footage,
-// `--salon` only the salon templates' pictures.
+// `--salon` and `--scenes` only the salon and the general templates' pictures,
+// of the templates named if there are any.
 import { execFileSync, spawn } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -66,8 +67,14 @@ async function record(page, duration, output, seek, extra) {
 
 const H264 = ["-c:v", "libx264", "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart"];
 
+const wanted = ([file]) => names.length === 0 || names.includes(file.split("/")[0]);
+
 async function drawSalon() {
-  for (const [file, query, width, height] of SALON) await salon(query, width, height, join(ROOT, "blocks", file));
+  for (const [file, query, width, height] of SALON.filter(wanted)) await salon(query, width, height, join(ROOT, "blocks", file));
+}
+
+async function drawScenes() {
+  for (const [file, query, width, height] of SCENES.filter(wanted)) await salon(query, width, height, join(ROOT, "blocks", file));
 }
 
 async function drawArt() {
@@ -104,11 +111,33 @@ const SALON = [
   ["hairstyle-picks/assets/style-3.webp", "hair=curly&tone=copper&shirt=olive&wall=green&x=300&y=350&s=0.95", 600, 800],
   ["hairstyle-picks/assets/style-4.webp", "hair=quiff&tone=blond&shirt=knit&wall=dark&x=290&y=380&s=0.95", 600, 800],
   ["reference-card/assets/reference.webp", "hair=quiff&tone=brown&shirt=denim&wall=warm&x=370&y=480&s=1.15", 760, 1013],
+  ["heygen-curtain-reveal/assets/after.webp", "hair=quiff&tone=blond&shirt=knit&wall=dark&x=540&y=702&s=1.25", 1080, 1920],
+  ["heygen-torn-paper-rip/assets/before.webp", "hair=bowl&tone=black&shirt=tank&wall=grey&x=540&y=702&s=1.25", 1080, 1920],
+  ["heygen-torn-paper-rip/assets/after.webp", "hair=quiff&tone=blond&shirt=knit&wall=dark&x=540&y=702&s=1.25", 1080, 1920],
+  ["heygen-halftone-dissolve/assets/before.webp", "hair=bowl&tone=black&shirt=tank&wall=grey&x=540&y=702&s=1.25", 1080, 1920],
+  ["heygen-halftone-dissolve/assets/after.webp", "hair=quiff&tone=blond&shirt=knit&wall=dark&x=540&y=702&s=1.25", 1080, 1920],
+  ["heygen-focus-rack/assets/before.webp", "hair=bowl&tone=black&shirt=tank&wall=grey&x=540&y=702&s=1.25", 1080, 1920],
+  ["heygen-focus-rack/assets/after.webp", "hair=quiff&tone=blond&shirt=knit&wall=dark&x=540&y=702&s=1.25", 1080, 1920],
+  ["heygen-iris-reveal/assets/before.webp", "hair=bowl&tone=black&shirt=tank&wall=grey&x=540&y=702&s=1.25", 1080, 1920],
+  ["heygen-iris-reveal/assets/after.webp", "hair=quiff&tone=blond&shirt=knit&wall=dark&x=540&y=702&s=1.25", 1080, 1920],
+  ["heygen-spring-stack-shuffle/assets/work-1.webp", "hair=curtain&tone=brown&shirt=denim&wall=warm&x=360&y=420&s=1.1", 720, 1000],
+  ["heygen-spring-stack-shuffle/assets/work-2.webp", "hair=crop&tone=ash&shirt=rust&wall=blue&x=360&y=420&s=1.1", 720, 1000],
+  ["heygen-spring-stack-shuffle/assets/work-3.webp", "hair=curly&tone=copper&shirt=olive&wall=green&x=360&y=440&s=1.1", 720, 1000],
+  ["heygen-spring-stack-shuffle/assets/work-4.webp", "hair=bob&tone=black&shirt=knit&wall=grey&x=360&y=420&s=1.1&smile=1", 720, 1000],
+  ["heygen-whip-pan-cut/assets/before.webp", "hair=bowl&tone=black&shirt=tank&wall=grey&x=540&y=702&s=1.25", 1080, 1920],
+  ["heygen-whip-pan-cut/assets/after.webp", "hair=quiff&tone=blond&shirt=knit&wall=dark&x=540&y=702&s=1.25", 1080, 1920],
 ];
+// The general templates' sample pictures: [file, query of scenes.html, width, height]
+const SCENES = [
+  ["heygen-paper-collage-reveal/assets/photo.webp", "scene=cup&tone=red", 1080, 1920],
+  ["heygen-light-sweep-pass/assets/photo.webp", "scene=cup&tone=dark&wall=%23807566&floor=%23443629", 1080, 1920],
+];
+
 // A transparent template is previewed over a drawn client: the picture, and the one that
 // replaces it at `cut` seconds
 const BEFORE = "hair=bowl&tone=black&shirt=tank&wall=grey&x=540&y=702&s=1.25";
 const CURTAIN = "hair=curtain&tone=black&shirt=tank&wall=grey&x=540&y=702&s=1.25";
+const SPEAKER = "hair=crop&tone=brown&shirt=denim&wall=green&x=540&y=690&s=1&smile=1";
 const AFTER = "hair=quiff&tone=blond&shirt=knit&wall=dark&x=540&y=702&s=1.25";
 const BACKDROPS = {
   "hair-flow-lines": [CURTAIN],
@@ -123,12 +152,16 @@ const BACKDROPS = {
   "elevator-floors": ["hair=curly&tone=brown&shirt=rust&wall=blue&x=540&y=690&s=0.95", "hair=bob&tone=brown&shirt=denim&wall=warm&x=540&y=690&s=1&smile=1", 1.4],
   "side-keywords": ["hair=curly&tone=brown&shirt=rust&wall=blue&x=540&y=690&s=0.95"],
   "inner-voice": [BEFORE],
+  "door-ajar-title": ["scene=home&tone=yellow"],
+  "sticky-note-point": [SPEAKER],
+  "term-explain-card": [SPEAKER],
+  "aside-brackets": [SPEAKER],
   "hair-meter": [CURTAIN],
   "client-review": ["hair=bob&tone=brown&shirt=denim&wall=warm&x=540&y=620&s=1&smile=1"],
 };
 
 async function salon(query, width, height, output) {
-  const page = await open("scripts/art/salon.html?" + query, width, height, 1);
+  const page = await open(`scripts/art/${query.startsWith("scene=") ? "scenes" : "salon"}.html?` + query, width, height, 1);
   const png = `${output}.png`;
   await page.screenshot({ path: png });
   ffmpeg("-i", png, "-quality", "84", output);
@@ -214,6 +247,7 @@ async function renderTemplate(name) {
 try {
   if (args.includes("--art")) await drawArt();
   if (args.includes("--art") || args.includes("--salon")) await drawSalon();
+  if (args.includes("--art") || args.includes("--scenes")) await drawScenes();
   const all = JSON.parse(readFileSync(join(ROOT, "registry.json"), "utf8")).items.map((item) => item.name);
   for (const name of names.length > 0 ? names : all) {
     await renderTemplate(name);

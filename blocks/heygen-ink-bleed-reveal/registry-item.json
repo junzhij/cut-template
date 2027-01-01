@@ -1,0 +1,68 @@
+{
+  "name": "heygen-ink-bleed-reveal",
+  "type": "hyperframes:block",
+  "title": "墨迹晕开店名（HeyGen）",
+  "description": "几滴墨在纸上晕开、融合，再收缩成一行店名。适合工作室片头片尾和安静叙事。改编自 HeyGen HyperFrames 的 ink-bleed-reveal。",
+  "tags": [
+    "仅供参考",
+    "HeyGen",
+    "HyperFrames",
+    "通用",
+    "竖屏",
+    "标题",
+    "片尾",
+    "墨水",
+    "店名",
+    "国风"
+  ],
+  "author": "HeyGen",
+  "license": "Apache-2.0",
+  "source": {
+    "name": "HeyGen HyperFrames",
+    "item": "ink-bleed-reveal",
+    "version": "0.10.85",
+    "url": "https://github.com/heygen-com/hyperframes/tree/v0.10.85/registry/components/ink-bleed-reveal",
+    "adaptedBy": "junzhij"
+  },
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 4.5,
+  "params": [
+    {
+      "key": "text",
+      "label": "店名或标题",
+      "type": "text",
+      "default": "你的店名"
+    },
+    {
+      "key": "paper",
+      "label": "纸张颜色",
+      "type": "color",
+      "default": "#efe8d8"
+    },
+    {
+      "key": "accent",
+      "label": "墨水颜色",
+      "type": "color",
+      "default": "#1d3b36"
+    }
+  ],
+  "files": [
+    {
+      "path": "heygen-ink-bleed-reveal.html",
+      "target": "compositions/heygen-ink-bleed-reveal.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/heygen-ink-bleed-reveal/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}
