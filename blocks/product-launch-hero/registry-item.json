@@ -1,0 +1,123 @@
+{
+  "name": "product-launch-hero",
+  "type": "hyperframes:block",
+  "title": "产品发布开场",
+  "description": "产品截图在一束暖光里立起，标题逐字扫出，再用三条引线点出卖点。",
+  "tags": [
+    "产品发布",
+    "开场",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1920,
+    "height": 1080
+  },
+  "duration": 8,
+  "params": [
+    {
+      "key": "name",
+      "label": "产品名",
+      "type": "text",
+      "default": "示例产品"
+    },
+    {
+      "key": "title1",
+      "label": "标题第一行",
+      "type": "text",
+      "default": "把灵感排好"
+    },
+    {
+      "key": "title2",
+      "label": "标题第二行",
+      "type": "text",
+      "default": "马上就开工"
+    },
+    {
+      "key": "subtitle",
+      "label": "副标题",
+      "type": "text",
+      "default": "从第一条笔记到最终交付，都在同一块画布上完成。"
+    },
+    {
+      "key": "feature1",
+      "label": "卖点一",
+      "type": "text",
+      "default": "多人同时编辑"
+    },
+    {
+      "key": "feature2",
+      "label": "卖点二",
+      "type": "text",
+      "default": "一眼看清进度"
+    },
+    {
+      "key": "feature3",
+      "label": "卖点三",
+      "type": "text",
+      "default": "自动整理归档"
+    },
+    {
+      "key": "screenshot",
+      "label": "截图文件",
+      "type": "text",
+      "default": "assets/screenshot.webp"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#f0541e"
+    },
+    {
+      "key": "ground",
+      "label": "背景色",
+      "type": "color",
+      "default": "#efece4"
+    },
+    {
+      "key": "ink",
+      "label": "文字色",
+      "type": "color",
+      "default": "#17191e"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "product-launch-hero.html",
+      "target": "compositions/product-launch-hero.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "assets/screenshot.webp",
+      "target": "compositions/product-launch-hero/assets/screenshot.webp",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/product-launch-hero/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

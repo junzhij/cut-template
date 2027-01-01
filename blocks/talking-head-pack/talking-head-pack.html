@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>talking-head-pack</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #thp-root {
+        --thp-own-ground: #ffffff;
+        --thp-own-ink: #14171c;
+        --thp-own-accent: #ffd21f;
+        --thp-ground: var(--thp-own-ground);
+        --thp-ink: var(--thp-own-ink);
+        --thp-accent: var(--thp-own-accent);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        color: #fff;
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+      }
+      #thp-root[data-palette$="-project"] {
+        --thp-ground: var(--ground, var(--thp-own-ground));
+        --thp-ink: var(--ink, var(--thp-own-ink));
+        --thp-accent: var(--accent, var(--thp-own-accent));
+      }
+      #thp-root * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      #thp-footage {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+      }
+      .thp-layer {
+        position: absolute;
+        inset: 0;
+      }
+      .thp-shade {
+        position: absolute;
+        left: 0;
+        width: 1080px;
+      }
+      #thp-shade-top {
+        top: 0;
+        height: 860px;
+        background: linear-gradient(rgba(8, 10, 14, 0.74), rgba(8, 10, 14, 0.5) 55%, transparent);
+      }
+      .thp-shade-low {
+        top: 1040px;
+        height: 880px;
+        background: linear-gradient(transparent, rgba(8, 10, 14, 0.56) 28%, rgba(8, 10, 14, 0.3));
+      }
+      .thp-mark {
+        position: relative;
+        display: inline-block;
+        white-space: nowrap;
+      }
+      .thp-mark > i {
+        position: absolute;
+        inset: 0 -22px;
+        background: var(--thp-accent);
+        transform-origin: 0 50%;
+      }
+      .thp-mark > b {
+        position: relative;
+        font-weight: 700;
+      }
+
+      #thp-hook-box {
+        position: absolute;
+        left: 90px;
+        top: 250px;
+        width: 900px;
+        font-size: 100px;
+        font-weight: 700;
+        line-height: 1.34;
+      }
+      #thp-hook-1 {
+        white-space: nowrap;
+      }
+      #thp-hook-box .thp-mark {
+        margin-left: 22px;
+      }
+
+      #thp-name-box {
+        position: absolute;
+        left: 90px;
+        top: 1210px;
+        display: flex;
+        align-items: stretch;
+      }
+      #thp-name-bar {
+        width: 16px;
+        background: var(--thp-accent);
+        transform-origin: 50% 100%;
+      }
+      #thp-name-card {
+        padding: 24px 44px 26px 34px;
+        background: var(--thp-ground);
+        color: var(--thp-ink);
+      }
+      #thp-name {
+        font-size: 64px;
+        font-weight: 700;
+        line-height: 1.25;
+        white-space: nowrap;
+      }
+      #thp-role {
+        font-size: 38px;
+        line-height: 1.4;
+        white-space: nowrap;
+        color: color-mix(in srgb, var(--thp-ink) 74%, var(--thp-ground));
+      }
+
+      .thp-key {
+        position: absolute;
+        left: 90px;
+        top: 1190px;
+        width: 900px;
+      }
+      .thp-key-lead {
+        font-size: 50px;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+      .thp-key .thp-mark {
+        margin: 14px 0 0 22px;
+        font-size: 156px;
+        line-height: 1.24;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="thp-root"
+      data-composition-id="talking-head-pack"
+      data-palette="palette-own"
+      data-start="0"
+      data-duration="15"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="3.4"
+    >
+      <video
+        id="thp-footage"
+        class="clip"
+        data-start="0"
+        data-duration="15"
+        data-track-index="0"
+        src="assets/speaker.mp4"
+        playsinline
+        data-has-audio="true"
+      ></video>
+
+      <section id="thp-hook" class="clip thp-layer" data-start="0.2" data-duration="5" data-track-index="1">
+        <div id="thp-shade-top" class="thp-shade"></div>
+        <div id="thp-hook-box">
+          <p id="thp-hook-1">同样一天</p>
+          <p class="thp-mark"><i id="thp-hook-mark"></i><b id="thp-hook-2">为什么有人更从容</b></p>
+        </div>
+      </section>
+
+      <section id="thp-person" class="clip thp-layer" data-start="1.2" data-duration="4.4" data-track-index="2">
+        <div id="thp-name-box">
+          <div id="thp-name-bar"></div>
+          <div id="thp-name-card">
+            <p id="thp-name">你的名字</p>
+            <p id="thp-role">一句话介绍自己</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="thp-key-1" class="clip thp-layer" data-start="6.2" data-duration="4" data-track-index="1">
+        <div class="thp-shade thp-shade-low"></div>
+        <div class="thp-key">
+          <p class="thp-key-lead">第一件事</p>
+          <p class="thp-mark"><i></i><b>先做减法</b></p>
+        </div>
+      </section>
+
+      <section id="thp-key-2" class="clip thp-layer" data-start="10.6" data-duration="4" data-track-index="1">
+        <div class="thp-shade thp-shade-low"></div>
+        <div class="thp-key">
+          <p class="thp-key-lead">第二件事</p>
+          <p class="thp-mark"><i></i><b>留出空白</b></p>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+
+        // Shrinks one-line texts whose replacement is longer than its space; lines given together
+        // keep one size. Widths are estimated from the characters, so the result does not depend
+        // on when a font arrives.
+        function fit(selector, width) {
+          const lines = Array.from(document.querySelectorAll(selector));
+          const sizes = lines.map(function (el) {
+            const size = parseFloat(getComputedStyle(el).fontSize);
+            const ems = Array.from(el.textContent.trim()).reduce(function (sum, c) {
+              return sum + (c > "\u2e7f" ? 1 : /[A-Z@%&]/.test(c) ? 0.72 : c === " " ? 0.28 : 0.6);
+            }, 0);
+            return Math.min(size, width / Math.max(ems, 1));
+          });
+          lines.forEach(function (el) {
+            el.style.fontSize = Math.min.apply(null, sizes) + "px";
+          });
+        }
+        // Text on the accent colour takes whichever of the two base colours reads better there
+        function readableOnAccent(selector, prefix) {
+          document.querySelectorAll(selector).forEach(function (el) {
+            const light = function (name) {
+              el.style.color = "var(" + prefix + name + ")";
+              const rgb = (getComputedStyle(el).color.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(function (v) {
+                const c = Number(v) / 255;
+                return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+              });
+              return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2] + 0.05;
+            };
+            const accent = light("accent");
+            const contrast = function (name) {
+              const other = light(name);
+              return Math.max(accent, other) / Math.min(accent, other);
+            };
+            const best = contrast("ink") >= contrast("ground") ? "ink" : "ground";
+            el.style.color = "var(" + prefix + best + ")";
+          });
+        }
+        fit("#thp-hook-1", 900);
+        fit("#thp-hook-2", 856);
+        fit("#thp-name", 780);
+        fit("#thp-role", 780);
+        fit(".thp-key .thp-mark > b", 856);
+        readableOnAccent(".thp-mark > b", "--thp-");
+
+        // A marker stroke lands first, then the word it underlines
+        function stroke(mark, word, at) {
+          tl.fromTo(mark, { scaleX: 0 }, { scaleX: 1, duration: 0.42, ease: "expo.out" }, at);
+          tl.fromTo(
+            word,
+            { opacity: 0, clipPath: "inset(0 100% 0 0)" },
+            { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 0.45, ease: "power3.out" },
+            at + 0.1,
+          );
+        }
+
+        tl.fromTo("#thp-shade-top", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, 0.2);
+        tl.fromTo(
+          "#thp-hook-1",
+          { opacity: 0, filter: "blur(10px)" },
+          { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power2.out" },
+          0.35,
+        );
+        stroke("#thp-hook-mark", "#thp-hook-2", 0.7);
+        tl.to("#thp-hook-box", { opacity: 0, filter: "blur(10px)", duration: 0.22, ease: "power2.in" }, 4.9);
+        tl.to("#thp-shade-top", { opacity: 0, duration: 0.25, ease: "power1.in" }, 4.9);
+
+        tl.fromTo("#thp-name-bar", { scaleY: 0 }, { scaleY: 1, duration: 0.35, ease: "power4.out" }, 1.4);
+        tl.fromTo(
+          "#thp-name-card",
+          { clipPath: "inset(0 100% 0 0)" },
+          { clipPath: "inset(0 0% 0 0)", duration: 0.55, ease: "expo.out" },
+          1.6,
+        );
+        tl.fromTo("#thp-name", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power4.out" }, 1.72);
+        tl.fromTo("#thp-role", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power4.out" }, 1.82);
+        tl.to("#thp-name-card", { clipPath: "inset(0 100% 0 0)", duration: 0.28, ease: "power3.in" }, 5.12);
+        tl.to("#thp-name-bar", { scaleY: 0, duration: 0.2, ease: "power3.in" }, 5.36);
+
+        [
+          ["#thp-key-1", 6.2],
+          ["#thp-key-2", 10.6],
+        ].forEach(function (entry) {
+          const id = entry[0];
+          const at = entry[1];
+          tl.fromTo(id + " .thp-shade", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power1.out" }, at);
+          tl.fromTo(
+            id + " .thp-key-lead",
+            { opacity: 0, y: 24 },
+            { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" },
+            at + 0.1,
+          );
+          stroke(id + " .thp-mark > i", id + " .thp-mark > b", at + 0.3);
+          tl.to(id + " .thp-key", { opacity: 0, filter: "blur(10px)", duration: 0.22, ease: "power2.in" }, at + 3.7);
+          tl.to(id + " .thp-shade", { opacity: 0, duration: 0.25, ease: "power1.in" }, at + 3.7);
+        });
+
+        tl.to({}, { duration: 0.01 }, 14.99);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["talking-head-pack"] = tl;
+      })();
+    </script>
+  </body>
+</html>

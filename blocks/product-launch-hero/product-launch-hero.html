@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>product-launch-hero</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #plh-root {
+        --plh-own-ground: #efece4;
+        --plh-own-ink: #17191e;
+        --plh-own-accent: #f0541e;
+        --plh-ground: var(--plh-own-ground);
+        --plh-ink: var(--plh-own-ink);
+        --plh-accent: var(--plh-own-accent);
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        color: var(--plh-ink);
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+      }
+      #plh-root[data-palette$="-project"] {
+        --plh-ground: var(--ground, var(--plh-own-ground));
+        --plh-ink: var(--ink, var(--plh-own-ink));
+        --plh-accent: var(--accent, var(--plh-own-accent));
+      }
+      #plh-root * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      #plh-scene {
+        position: absolute;
+        inset: 0;
+        background: var(--plh-ground);
+      }
+      /* One warm light source, upper right, that everything in the scene answers to */
+      #plh-glow {
+        position: absolute;
+        left: 760px;
+        top: -420px;
+        width: 1500px;
+        height: 1500px;
+        background: radial-gradient(
+          closest-side,
+          color-mix(in srgb, var(--plh-accent) 62%, transparent),
+          color-mix(in srgb, var(--plh-accent) 20%, transparent) 52%,
+          transparent
+        );
+      }
+      #plh-copy {
+        position: absolute;
+        left: 120px;
+        top: 0;
+        width: 760px;
+        height: 1080px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      #plh-name {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 36px;
+        font-weight: 700;
+      }
+      #plh-name::before {
+        content: "";
+        width: 26px;
+        height: 26px;
+        background: var(--plh-accent);
+      }
+      .plh-line {
+        font-size: 116px;
+        font-weight: 700;
+        line-height: 1.16;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+      }
+      #plh-title-1 {
+        margin-top: 44px;
+      }
+      #plh-title-2 {
+        color: var(--plh-accent);
+      }
+      .plh-wipe {
+        --plh-at: 100%;
+        -webkit-mask-image: linear-gradient(90deg, #000 var(--plh-at), transparent calc(var(--plh-at) + 16%));
+        mask-image: linear-gradient(90deg, #000 var(--plh-at), transparent calc(var(--plh-at) + 16%));
+      }
+      #plh-sub {
+        margin-top: 40px;
+        max-width: 620px;
+        font-size: 38px;
+        line-height: 1.5;
+        text-wrap: balance;
+        color: color-mix(in srgb, var(--plh-ink) 72%, var(--plh-ground));
+      }
+      #plh-space {
+        position: absolute;
+        left: 930px;
+        top: 190px;
+        width: 1120px;
+        height: 700px;
+        perspective: 2200px;
+      }
+      #plh-window {
+        position: absolute;
+        inset: 0;
+        transform-origin: 30% 60%;
+        border-radius: 26px;
+        overflow: hidden;
+        background: var(--plh-ink);
+        box-shadow:
+          0 60px 120px -30px rgba(20, 16, 12, 0.55),
+          0 12px 32px rgba(20, 16, 12, 0.2);
+      }
+      #plh-shot {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 0 0;
+      }
+      #plh-sheen {
+        position: absolute;
+        top: -20%;
+        left: -50%;
+        width: 36%;
+        height: 140%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      }
+      .plh-tag {
+        position: absolute;
+        display: flex;
+        align-items: center;
+      }
+      .plh-dot {
+        flex: none;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--plh-accent);
+        border: 4px solid var(--plh-ground);
+      }
+      .plh-lead {
+        flex: none;
+        width: 64px;
+        height: 3px;
+        background: var(--plh-accent);
+        transform-origin: 0 50%;
+      }
+      .plh-label {
+        padding: 14px 24px;
+        border: 2px solid var(--plh-ground);
+        border-radius: 12px;
+        background: var(--plh-ink);
+        color: var(--plh-ground);
+        font-size: 34px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      #plh-tag-1 {
+        left: 1412px;
+        top: 214px;
+      }
+      #plh-tag-2 {
+        left: 1310px;
+        top: 482px;
+      }
+      #plh-tag-3 {
+        left: 1310px;
+        top: 770px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="plh-root"
+      data-composition-id="product-launch-hero"
+      data-palette="palette-own"
+      data-start="0"
+      data-duration="8"
+      data-width="1920"
+      data-height="1080"
+      data-poster-time="6"
+    >
+      <section id="plh-scene" class="clip" data-start="0" data-duration="8" data-track-index="1">
+        <div id="plh-glow" data-layout-allow-overflow></div>
+
+        <div id="plh-space" data-layout-allow-overflow>
+          <div id="plh-window">
+            <img id="plh-shot" src="assets/screenshot.webp" alt="" />
+            <div id="plh-sheen" data-layout-allow-overflow></div>
+          </div>
+        </div>
+
+        <div id="plh-copy">
+          <p id="plh-name">示例产品</p>
+          <h1 id="plh-title-1" class="plh-line plh-wipe">把灵感排好</h1>
+          <h1 id="plh-title-2" class="plh-line plh-wipe">马上就开工</h1>
+          <p id="plh-sub">从第一条笔记到最终交付，都在同一块画布上完成。</p>
+        </div>
+
+        <div id="plh-tag-1" class="plh-tag" data-layout-allow-overlap>
+          <i class="plh-dot"></i><i class="plh-lead"></i><span class="plh-label">多人同时编辑</span>
+        </div>
+        <div id="plh-tag-2" class="plh-tag" data-layout-allow-overlap>
+          <i class="plh-dot"></i><i class="plh-lead"></i><span class="plh-label">一眼看清进度</span>
+        </div>
+        <div id="plh-tag-3" class="plh-tag" data-layout-allow-overlap>
+          <i class="plh-dot"></i><i class="plh-lead"></i><span class="plh-label">自动整理归档</span>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+
+        // Shrinks one-line texts whose replacement is longer than its space; lines given together
+        // keep one size. Widths are estimated from the characters, so the result does not depend
+        // on when a font arrives.
+        function fit(selector, width) {
+          const lines = Array.from(document.querySelectorAll(selector));
+          const sizes = lines.map(function (el) {
+            const size = parseFloat(getComputedStyle(el).fontSize);
+            const ems = Array.from(el.textContent.trim()).reduce(function (sum, c) {
+              return sum + (c > "\u2e7f" ? 1 : /[A-Z@%&]/.test(c) ? 0.72 : c === " " ? 0.28 : 0.6);
+            }, 0);
+            return Math.min(size, width / Math.max(ems, 1));
+          });
+          lines.forEach(function (el) {
+            el.style.fontSize = Math.min.apply(null, sizes) + "px";
+          });
+        }
+        fit(".plh-line", 740);
+        fit(".plh-label", 330);
+
+        // Light and product arrive together: the light leads by a few frames
+        tl.fromTo("#plh-glow", { opacity: 0, x: 260 }, { opacity: 1, x: 0, duration: 1.6, ease: "power2.out" }, 0);
+        tl.fromTo(
+          "#plh-window",
+          { opacity: 0, y: 420, rotationX: 26, rotationY: -30, scale: 0.86 },
+          { opacity: 1, y: 0, rotationX: 5, rotationY: -13, scale: 1, duration: 1.5, ease: "expo.out" },
+          0.15,
+        );
+        tl.fromTo("#plh-sheen", { xPercent: 0 }, { xPercent: 460, duration: 1.1, ease: "power2.inOut" }, 0.9);
+
+        tl.fromTo("#plh-name", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5, ease: "power4.out" }, 1.1);
+        tl.fromTo("#plh-title-1", { "--plh-at": "-16%" }, { "--plh-at": "100%", duration: 0.75, ease: "power1.inOut" }, 1.35);
+        tl.fromTo("#plh-title-2", { "--plh-at": "-16%" }, { "--plh-at": "100%", duration: 0.75, ease: "power1.inOut" }, 1.8);
+        tl.fromTo("#plh-sub", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, 2.5);
+
+        // The window turns a little further towards the viewer as its three points are named
+        tl.to("#plh-window", { rotationX: 3, rotationY: -7, duration: 2.2, ease: "power2.inOut" }, 3.1);
+        ["#plh-tag-1", "#plh-tag-2", "#plh-tag-3"].forEach(function (tag, i) {
+          const at = 3.5 + i * 0.55;
+          tl.fromTo(tag + " .plh-dot", { scale: 0 }, { scale: 1, duration: 0.4, ease: "back.out(1.6)" }, at);
+          tl.fromTo(tag + " .plh-lead", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.out" }, at + 0.15);
+          tl.fromTo(
+            tag + " .plh-label",
+            { opacity: 0, clipPath: "inset(0 100% 0 0 round 12px)" },
+            { opacity: 1, clipPath: "inset(0 0% 0 0 round 12px)", duration: 0.45, ease: "power4.out" },
+            at + 0.3,
+          );
+        });
+
+        tl.to({}, { duration: 0.01 }, 7.99);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["product-launch-hero"] = tl;
+      })();
+    </script>
+  </body>
+</html>

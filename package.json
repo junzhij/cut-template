@@ -1,0 +1,15 @@
+{
+  "name": "cut-template",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "previews": "node scripts/render-previews.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/noto-sans-sc": "^5.2.8",
+    "gsap": "3.15.0",
+    "playwright": "1.63.0"
+  }
+}

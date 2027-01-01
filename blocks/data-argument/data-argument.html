@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>data-argument</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #dar-root {
+        --dar-own-ground: #10302b;
+        --dar-own-ink: #f3efe2;
+        --dar-own-accent: #f5b83d;
+        --dar-ground: var(--dar-own-ground);
+        --dar-ink: var(--dar-own-ink);
+        --dar-accent: var(--dar-own-accent);
+        --dar-quiet: color-mix(in srgb, var(--dar-ink) 72%, var(--dar-ground));
+        --dar-bar: color-mix(in srgb, var(--dar-ink) 30%, var(--dar-ground));
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        color: var(--dar-ink);
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+      }
+      #dar-root[data-palette$="-project"] {
+        --dar-ground: var(--ground, var(--dar-own-ground));
+        --dar-ink: var(--ink, var(--dar-own-ink));
+        --dar-accent: var(--accent, var(--dar-own-accent));
+      }
+      #dar-root * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      #dar-scene {
+        position: absolute;
+        inset: 0;
+        background: var(--dar-ground);
+      }
+      #dar-figure {
+        position: absolute;
+        left: 120px;
+        top: 250px;
+        width: 800px;
+        transform-origin: 0 0;
+      }
+      #dar-topic {
+        font-size: 44px;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+      #dar-number {
+        margin-left: -12px;
+        font-size: 296px;
+        font-weight: 700;
+        line-height: 1.12;
+        letter-spacing: -0.04em;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        color: var(--dar-accent);
+      }
+      #dar-meaning {
+        font-size: 44px;
+        line-height: 1.45;
+        color: var(--dar-quiet);
+      }
+      #dar-chart {
+        position: absolute;
+        left: 1010px;
+        top: 200px;
+        width: 790px;
+        height: 700px;
+      }
+      #dar-axis {
+        position: absolute;
+        left: 0;
+        bottom: 70px;
+        width: 100%;
+        height: 3px;
+        background: var(--dar-quiet);
+        transform-origin: 0 50%;
+      }
+      .dar-bar {
+        position: absolute;
+        bottom: 73px;
+        background: var(--dar-bar);
+        transform-origin: 50% 100%;
+      }
+      .dar-bar.dar-last {
+        background: var(--dar-accent);
+      }
+      .dar-value,
+      .dar-name {
+        position: absolute;
+        text-align: center;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      .dar-value {
+        font-size: 38px;
+        font-weight: 700;
+        line-height: 50px;
+      }
+      .dar-name {
+        bottom: 6px;
+        font-size: 32px;
+        line-height: 46px;
+        color: var(--dar-quiet);
+      }
+      #dar-note {
+        position: absolute;
+        right: 190px;
+        top: -12px;
+        padding: 14px 24px;
+        background: var(--dar-accent);
+        font-size: 36px;
+        font-weight: 700;
+        line-height: 1.3;
+        white-space: nowrap;
+      }
+      #dar-note::after {
+        content: "";
+        position: absolute;
+        left: 100%;
+        top: 50%;
+        width: 34px;
+        height: 3px;
+        background: var(--dar-accent);
+      }
+      .dar-point {
+        position: absolute;
+        left: 120px;
+        width: 850px;
+        font-size: 92px;
+        font-weight: 700;
+        line-height: 1.3;
+        white-space: nowrap;
+        --dar-at: 100%;
+        -webkit-mask-image: linear-gradient(90deg, #000 var(--dar-at), transparent calc(var(--dar-at) + 16%));
+        mask-image: linear-gradient(90deg, #000 var(--dar-at), transparent calc(var(--dar-at) + 16%));
+      }
+      #dar-point-1 {
+        top: 560px;
+      }
+      #dar-point-2 {
+        top: 684px;
+      }
+      #dar-source {
+        position: absolute;
+        left: 120px;
+        bottom: 80px;
+        font-size: 28px;
+        color: var(--dar-quiet);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="dar-root"
+      data-composition-id="data-argument"
+      data-palette="palette-own"
+      data-start="0"
+      data-duration="10"
+      data-width="1920"
+      data-height="1080"
+      data-poster-time="5.8"
+    >
+      <section id="dar-scene" class="clip" data-start="0" data-duration="10" data-track-index="1">
+        <div id="dar-figure">
+          <p id="dar-topic">每周专注时长</p>
+          <p id="dar-number">3.2 倍</p>
+          <p id="dar-meaning">关掉通知之后，五周里的变化</p>
+        </div>
+
+        <div id="dar-chart">
+          <p id="dar-series" hidden>第 1 周 5, 第 2 周 6.5, 第 3 周 9, 第 4 周 12.5, 第 5 周 16</p>
+          <div id="dar-axis"></div>
+          <p id="dar-note">第五周 16 小时</p>
+        </div>
+
+        <p id="dar-point-1" class="dar-point">不是时间变多了</p>
+        <p id="dar-point-2" class="dar-point">是打断变少了</p>
+        <p id="dar-source">示例数据，使用前请替换为真实来源</p>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const byId = function (id) {
+          return document.getElementById(id);
+        };
+        const tl = gsap.timeline({ paused: true });
+
+        // Shrinks one-line texts whose replacement is longer than its space; lines given together
+        // keep one size. Widths are estimated from the characters, so the result does not depend
+        // on when a font arrives.
+        function fit(selector, width) {
+          const lines = Array.from(document.querySelectorAll(selector));
+          const sizes = lines.map(function (el) {
+            const size = parseFloat(getComputedStyle(el).fontSize);
+            const ems = Array.from(el.textContent.trim()).reduce(function (sum, c) {
+              return sum + (c > "\u2e7f" ? 1 : /[A-Z@%&]/.test(c) ? 0.72 : c === " " ? 0.28 : 0.6);
+            }, 0);
+            return Math.min(size, width / Math.max(ems, 1));
+          });
+          lines.forEach(function (el) {
+            el.style.fontSize = Math.min.apply(null, sizes) + "px";
+          });
+        }
+        // Text on the accent colour takes whichever of the two base colours reads better there
+        function readableOnAccent(selector, prefix) {
+          document.querySelectorAll(selector).forEach(function (el) {
+            const light = function (name) {
+              el.style.color = "var(" + prefix + name + ")";
+              const rgb = (getComputedStyle(el).color.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(function (v) {
+                const c = Number(v) / 255;
+                return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+              });
+              return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2] + 0.05;
+            };
+            const accent = light("accent");
+            const contrast = function (name) {
+              const other = light(name);
+              return Math.max(accent, other) / Math.min(accent, other);
+            };
+            const best = contrast("ink") >= contrast("ground") ? "ink" : "ground";
+            el.style.color = "var(" + prefix + best + ")";
+          });
+        }
+        fit("#dar-number", 860);
+        fit("#dar-topic", 800);
+        fit("#dar-meaning", 800);
+        fit("#dar-note", 500);
+        fit(".dar-point", 850);
+        readableOnAccent("#dar-note", "--dar-");
+
+        // "name value" pairs; the last number of each pair is its value
+        const series = byId("dar-series")
+          .textContent.split(/[,，]/)
+          .map(function (part) {
+            const found = /^(.*?)\s*(\d+(?:\.\d+)?)\s*$/.exec(part.trim());
+            return found ? { name: found[1], text: found[2], value: Number(found[2]) } : null;
+          })
+          .filter(Boolean)
+          .slice(0, 8);
+        const chart = byId("dar-chart");
+        const WIDTH = 790;
+        const TALLEST = 500;
+        const highest = Math.max.apply(null, series.map(function (d) { return d.value; }).concat(1e-9));
+        const slot = WIDTH / Math.max(series.length, 1);
+        const wide = Math.min(slot * 0.62, 110);
+        const bars = series.map(function (d, i) {
+          const last = i === series.length - 1;
+          const height = Math.max((d.value / highest) * TALLEST, 4);
+          const left = slot * i + (slot - wide) / 2;
+          const add = function (className, text, style) {
+            const el = document.createElement("div");
+            el.className = className;
+            el.textContent = text;
+            Object.assign(el.style, style);
+            chart.appendChild(el);
+            return el;
+          };
+          return {
+            bar: add("dar-bar" + (last ? " dar-last" : ""), "", {
+              left: left + "px",
+              width: wide + "px",
+              height: height + "px",
+            }),
+            value: add("dar-value", d.text, {
+              left: slot * i + "px",
+              width: slot + "px",
+              bottom: 73 + height + 10 + "px",
+            }),
+            name: add("dar-name", d.name, { left: slot * i + "px", width: slot + "px" }),
+          };
+        });
+
+        // Act 1: one number, counted up to exactly what is written in the page
+        const number = byId("dar-number");
+        const written = number.textContent;
+        const figure = /\d[\d,]*(?:\.\d+)?/.exec(written);
+        tl.fromTo("#dar-topic", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5, ease: "power4.out" }, 0.2);
+        tl.fromTo("#dar-number", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 0.5);
+        if (figure) {
+          const target = Number(figure[0].replace(/,/g, ""));
+          const decimals = (figure[0].split(".")[1] || "").length;
+          const grouped = figure[0].includes(",");
+          const count = { value: 0 };
+          const show = function () {
+            let digits = count.value.toFixed(decimals);
+            if (grouped) digits = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            number.textContent =
+              written.slice(0, figure.index) + digits + written.slice(figure.index + figure[0].length);
+          };
+          tl.fromTo(count, { value: 0 }, { value: target, duration: 1.4, ease: "power3.out", onUpdate: show }, 0.5);
+          show();
+        }
+        tl.fromTo("#dar-meaning", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, 1.5);
+        tl.fromTo("#dar-source", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, 1.7);
+
+        // Act 2: the evidence, read left to right, then one note on the bar that matters
+        tl.fromTo("#dar-axis", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.out" }, 2.3);
+        bars.forEach(function (item, i) {
+          const at = 2.6 + i * 0.2;
+          tl.fromTo(item.bar, { scaleY: 0 }, { scaleY: 1, duration: 0.8, ease: "expo.out" }, at);
+          tl.fromTo([item.value, item.name], { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, at + 0.25);
+        });
+        tl.fromTo(
+          "#dar-note",
+          { opacity: 0, clipPath: "inset(0 -40px 0 100%)" },
+          { opacity: 1, clipPath: "inset(0 -40px 0 0%)", duration: 0.5, ease: "power4.out" },
+          4.6,
+        );
+
+        // Act 3: the number steps back to make room for what it means
+        tl.to("#dar-figure", { scale: 0.62, y: -70, duration: 0.8, ease: "power3.inOut" }, 6.3);
+        tl.fromTo("#dar-point-1", { "--dar-at": "-16%" }, { "--dar-at": "100%", duration: 0.7, ease: "power1.inOut" }, 6.8);
+        tl.fromTo("#dar-point-2", { "--dar-at": "-16%" }, { "--dar-at": "100%", duration: 0.7, ease: "power1.inOut" }, 7.3);
+
+        tl.to({}, { duration: 0.01 }, 9.99);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["data-argument"] = tl;
+      })();
+    </script>
+  </body>
+</html>

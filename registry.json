@@ -1,0 +1,18 @@
+{
+  "name": "Cut 官方模板",
+  "homepage": "https://github.com/junzhij/cut-template",
+  "items": [
+    {
+      "name": "product-launch-hero",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "talking-head-pack",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "data-argument",
+      "type": "hyperframes:block"
+    }
+  ]
+}

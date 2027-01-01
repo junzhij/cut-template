@@ -1,0 +1,129 @@
+{
+  "name": "talking-head-pack",
+  "type": "hyperframes:block",
+  "title": "口播包装",
+  "description": "给竖屏口播加上开头问题、人名条和两个关键词，并为字幕留出位置。",
+  "tags": [
+    "口播",
+    "竖屏",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 15,
+  "params": [
+    {
+      "key": "footage",
+      "label": "实拍视频文件",
+      "type": "text",
+      "default": "assets/speaker.mp4"
+    },
+    {
+      "key": "hook1",
+      "label": "开头第一行",
+      "type": "text",
+      "default": "同样一天"
+    },
+    {
+      "key": "hook2",
+      "label": "开头第二行",
+      "type": "text",
+      "default": "为什么有人更从容"
+    },
+    {
+      "key": "name",
+      "label": "姓名",
+      "type": "text",
+      "default": "你的名字"
+    },
+    {
+      "key": "role",
+      "label": "身份",
+      "type": "text",
+      "default": "一句话介绍自己"
+    },
+    {
+      "key": "lead1",
+      "label": "关键词一引语",
+      "type": "text",
+      "default": "第一件事"
+    },
+    {
+      "key": "key1",
+      "label": "关键词一",
+      "type": "text",
+      "default": "先做减法"
+    },
+    {
+      "key": "lead2",
+      "label": "关键词二引语",
+      "type": "text",
+      "default": "第二件事"
+    },
+    {
+      "key": "key2",
+      "label": "关键词二",
+      "type": "text",
+      "default": "留出空白"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#ffd21f"
+    },
+    {
+      "key": "ground",
+      "label": "名牌底色",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "key": "ink",
+      "label": "名牌文字色",
+      "type": "color",
+      "default": "#14171c"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "talking-head-pack.html",
+      "target": "compositions/talking-head-pack.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "assets/speaker.mp4",
+      "target": "compositions/talking-head-pack/assets/speaker.mp4",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/talking-head-pack/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}
