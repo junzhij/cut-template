@@ -1,0 +1,14 @@
+{
+  "name": "freeze-cutout-intro",
+  "type": "hyperframes:recipe",
+  "title": "人物定格抠像登场",
+  "description": "实拍视频播到人物姿势最好的一帧停住，身后的墙换成品牌色，人物带白边从墙上站出来，报出身份，再无缝接回原视频。用于发型师、店主、讲师、嘉宾出场介绍。Freeze frame, cut out the person, outline, name card, back to live footage.",
+  "tags": ["定格", "抠像", "人物", "出场", "人物介绍", "描边", "理发", "实拍", "freeze frame", "cutout"],
+  "needs": ["人物实拍视频", "抠像"],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "files": [
+    { "path": "REFERENCE.md", "type": "hyperframes:asset" },
+    { "path": "example.html", "type": "hyperframes:asset" }
+  ]
+}

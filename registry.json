@@ -18,6 +18,7 @@
   "recipes": [
     {
       "name": "text-behind-person"
-    }
+    },
+    { "name": "freeze-cutout-intro" }
   ]
 }
