@@ -226,5 +226,11 @@
       "name": "heygen-kinetic-type-swap",
       "type": "hyperframes:block"
     }
+  ],
+  "recipes": [
+    {
+      "name": "text-behind-person"
+    },
+    { "name": "freeze-cutout-intro" }
   ]
 }
