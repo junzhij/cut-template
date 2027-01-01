@@ -1,0 +1,90 @@
+{
+  "name": "heygen-focus-rack",
+  "type": "hyperframes:block",
+  "title": "焦点切换对比（HeyGen）",
+  "description": "两张卡片一清一虚，焦点从左边换到右边，像镜头转焦。适合前后对比和两个选项比较。改编自 HeyGen HyperFrames 的 focus-rack。",
+  "tags": [
+    "仅供参考",
+    "HeyGen",
+    "HyperFrames",
+    "理发",
+    "通用",
+    "竖屏",
+    "对比",
+    "焦点",
+    "前后对比",
+    "选择"
+  ],
+  "author": "HeyGen",
+  "license": "Apache-2.0",
+  "source": {
+    "name": "HeyGen HyperFrames",
+    "item": "focus-rack",
+    "version": "0.10.85",
+    "url": "https://github.com/heygen-com/hyperframes/tree/v0.10.85/registry/components/focus-rack",
+    "adaptedBy": "junzhij"
+  },
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 4,
+  "params": [
+    {
+      "key": "before",
+      "label": "左边照片",
+      "type": "text",
+      "default": "assets/before.webp"
+    },
+    {
+      "key": "after",
+      "label": "右边照片",
+      "type": "text",
+      "default": "assets/after.webp"
+    },
+    {
+      "key": "label1",
+      "label": "左边文字",
+      "type": "text",
+      "default": "剪之前"
+    },
+    {
+      "key": "label2",
+      "label": "右边文字",
+      "type": "text",
+      "default": "剪之后"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#ff7a45"
+    }
+  ],
+  "files": [
+    {
+      "path": "heygen-focus-rack.html",
+      "target": "compositions/heygen-focus-rack.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "assets/before.webp",
+      "target": "compositions/heygen-focus-rack/assets/before.webp",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "assets/after.webp",
+      "target": "compositions/heygen-focus-rack/assets/after.webp",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/heygen-focus-rack/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>hair-problem-marks</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #hpm-root {
+        --hpm-own-ground: #fff6e0;
+        --hpm-own-ink: #17130f;
+        --hpm-own-accent: #e8262b;
+        --hpm-ground: var(--hpm-own-ground);
+        --hpm-ink: var(--hpm-own-ink);
+        --hpm-accent: var(--hpm-own-accent);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        color: #fff;
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+        font-weight: 700;
+      }
+      #hpm-root[data-palette$="-project"] {
+        --hpm-accent: var(--accent, var(--hpm-own-accent));
+      }
+      :where(#hpm-root) * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      .hpm-all {
+        position: absolute;
+        inset: 0;
+      }
+      #hpm-root svg {
+        position: absolute;
+        overflow: visible;
+      }
+      .hpm-pen {
+        fill: var(--hpm-accent);
+        stroke: rgba(20, 12, 12, 0.72);
+        stroke-width: 3px;
+        paint-order: stroke;
+      }
+      .hpm-pen.hpm-light {
+        fill: var(--hpm-ground);
+      }
+      .hpm-label {
+        position: absolute;
+        white-space: nowrap;
+        font-size: 72px;
+        font-style: italic;
+        line-height: 1.2;
+        -webkit-text-stroke: 12px rgba(20, 14, 14, 0.82);
+        paint-order: stroke fill;
+      }
+      #hpm-dim {
+        background: radial-gradient(circle at 50% 38%, rgba(8, 10, 14, 0.12), rgba(8, 10, 14, 0.62) 78%);
+      }
+      .hpm-row {
+        position: absolute;
+        left: 70px;
+        display: flex;
+        align-items: center;
+        gap: 26px;
+      }
+      .hpm-row b {
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        background: var(--hpm-accent);
+        font-size: 50px;
+        line-height: 84px;
+        text-align: center;
+      }
+      .hpm-row .hpm-label { position: static; }
+      #hpm-row-1 { top: 1120px; }
+      #hpm-row-2 { top: 1240px; }
+      #hpm-row-3 { top: 1360px; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="hpm-root"
+      data-composition-id="hair-problem-marks"
+      data-palette="palette-own"
+      data-head-x="540"
+      data-head-y="702"
+      data-head-width="438"
+      data-start="0"
+      data-duration="7.5"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="5.8"
+    >
+      <section id="hpm-scene" class="clip hpm-all" data-start="0" data-duration="7.5" data-track-index="0">
+        <div id="hpm-dim" class="hpm-all"></div>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true"><g id="hpm-head">
+        <path id="hpm-ring" class="hpm-ink" data-w="15" d="M-150 16C-138 -46 30 -66 128 -34C192 -10 176 52 64 62C-44 72 -168 62 -158 4C-152 -24 -96 -46 -30 -50" />
+        <path id="hpm-s1" class="hpm-ink hpm-light" data-w="18" d="M-258 -230C-318 -130 -312 10 -240 100" />
+        <path id="hpm-s2" class="hpm-ink hpm-light" data-w="18" d="M258 -230C318 -130 312 10 240 100" />
+        <path id="hpm-t1" class="hpm-ink" data-w="14" data-arrow="1" d="M-120 -440L-120 -330" />
+        <path id="hpm-t2" class="hpm-ink" data-w="14" data-arrow="1" d="M0 -462L0 -344" />
+        <path id="hpm-t3" class="hpm-ink" data-w="14" data-arrow="1" d="M120 -440L120 -330" />
+        </g></svg>
+        <div id="hpm-row-1" class="hpm-row"><b>1</b><p class="hpm-label">刘海盖住眉眼</p></div>
+        <div id="hpm-row-2" class="hpm-row"><b>2</b><p class="hpm-label">两侧太厚</p></div>
+        <div id="hpm-row-3" class="hpm-row"><b>3</b><p class="hpm-label">头顶没有高度</p></div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const root = document.getElementById("hpm-root");
+
+        // Shrinks one-line texts whose replacement is longer than its space; lines given together
+        // keep one size. Widths are estimated from the characters, so no font has to be loaded.
+        function fit(selector, width) {
+          const lines = Array.from(document.querySelectorAll(selector));
+          const sizes = lines.map(function (el) {
+            const ems = Array.from(el.textContent.trim()).reduce(function (sum, c) {
+              return sum + (c > "\u2e7f" ? 1 : /[A-Z@%&]/.test(c) ? 0.72 : c === " " ? 0.28 : 0.6);
+            }, 0);
+            const css = getComputedStyle(el);
+            const size = parseFloat(css.fontSize);
+            return Math.min(size, width / Math.max(ems * (1 + (parseFloat(css.letterSpacing) || 0) / size), 1));
+          });
+          lines.forEach(function (el) {
+            el.style.fontSize = Math.min.apply(null, sizes) + "px";
+          });
+        }
+        // Turns each centre line (path.hpm-ink) into a tapered pen stroke that a mask can draw on.
+        // data-w is the thickness, data-arrow adds a head; to move a stroke, edit only its d.
+        function ink() {
+          const ns = root.querySelector("svg").namespaceURI;
+          const make = function (tag, attrs, parent) {
+            const el = document.createElementNS(ns, tag);
+            Object.keys(attrs).forEach(function (key) {
+              el.setAttribute(key, attrs[key]);
+            });
+            return parent.appendChild(el);
+          };
+          root.querySelectorAll("path.hpm-ink").forEach(function (line) {
+            const length = line.getTotalLength();
+            const w = Number(line.dataset.w);
+            const steps = 48;
+            const left = [];
+            const right = [];
+            for (let i = 0; i <= steps; i++) {
+              const u = i / steps;
+              const p = line.getPointAtLength(u * length);
+              const a = line.getPointAtLength(Math.max(0, u * length - 1));
+              const b = line.getPointAtLength(Math.min(length, u * length + 1));
+              const turn = Math.atan2(b.y - a.y, b.x - a.x) + Math.PI / 2;
+              const half = (w / 2) * (0.22 + 0.78 * Math.pow(Math.sin(Math.PI * Math.min(1, 0.06 + u * 0.9)), 0.55));
+              left.push((p.x + Math.cos(turn) * half).toFixed(1) + " " + (p.y + Math.sin(turn) * half).toFixed(1));
+              right.unshift((p.x - Math.cos(turn) * half).toFixed(1) + " " + (p.y - Math.sin(turn) * half).toFixed(1));
+            }
+            const group = make("g", { id: line.id + "-on", class: line.getAttribute("class").replace("hpm-ink", "hpm-pen") }, line.parentNode);
+            const mask = make("mask", { id: line.id + "-mask", maskUnits: "userSpaceOnUse", x: -1200, y: -1200, width: 3600, height: 3600 }, group);
+            make("path", { id: line.id + "-draw", d: line.getAttribute("d"), fill: "none", stroke: "#fff", "stroke-width": w * 2 + 14, "stroke-dasharray": length + " " + (length + 9), "stroke-dashoffset": length + 2 }, mask);
+            const body = make("g", { mask: "url(#" + line.id + "-mask)" }, group);
+            make("path", { d: "M" + left.concat(right).join("L") + "Z" }, body);
+            if (line.dataset.arrow) {
+              const tip = line.getPointAtLength(length);
+              const back = line.getPointAtLength(length - w * 1.5);
+              const angle = (Math.atan2(tip.y - back.y, tip.x - back.x) * 180) / Math.PI;
+              const spot = make("g", { transform: "translate(" + tip.x + " " + tip.y + ") rotate(" + angle + ")" }, group);
+              const s = w * 1.7;
+              make("path", { id: line.id + "-head", d: "M" + s * 0.55 + " 0L" + -s + " " + -s * 0.85 + "L" + -s * 0.45 + " 0L" + -s + " " + s * 0.85 + "Z" }, spot);
+            }
+            line.remove();
+          });
+        }
+        function draw(id, at, duration) {
+          tl.to("#hpm-" + id + "-draw", { strokeDashoffset: 0, duration: duration, ease: "power2.inOut" }, at);
+          if (document.getElementById("hpm-" + id + "-head")) {
+            tl.fromTo("#hpm-" + id + "-head", { scale: 0, svgOrigin: "0 0" }, { scale: 1, svgOrigin: "0 0", duration: 0.18, ease: "back.out(2)" }, at + duration * 0.82);
+          }
+        }
+        // Puts the drawing on the head: the point between the eyebrows, and the width of the face
+        function place() {
+          const d = root.dataset;
+          document
+            .getElementById("hpm-head")
+            .setAttribute("transform", "translate(" + d.headX + " " + d.headY + ") scale(" + Number(d.headWidth) / 350 + ")");
+        }
+        function pop(selector, at, extra) {
+          tl.fromTo(
+            selector,
+            { opacity: 0, scale: 0.5 },
+            Object.assign({ opacity: 1, scale: 1, duration: 0.42, ease: "back.out(1.9)" }, extra),
+            at,
+          );
+        }
+
+        place();
+        ink();
+        fit(".hpm-row .hpm-label", 800);
+        tl.fromTo("#hpm-dim", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, 0);
+        tl.to("#hpm-scene", { opacity: 0, duration: 0.25, ease: "power1.in" }, 7.2);
+        function row(n, at) {
+          pop("#hpm-row-" + n + " b", at);
+          tl.fromTo("#hpm-row-" + n + " p", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power4.out" }, at + 0.08);
+        }
+        draw("ring", 0.3, 0.6);
+        row(1, 0.65);
+        draw("s1", 2.2, 0.45);
+        draw("s2", 2.3, 0.45);
+        row(2, 2.5);
+        draw("t1", 4.0, 0.3);
+        draw("t2", 4.12, 0.3);
+        draw("t3", 4.24, 0.3);
+        row(3, 4.35);
+
+        tl.to({}, { duration: 0.01 }, 7.49);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["hair-problem-marks"] = tl;
+      })();
+    </script>
+  </body>
+</html>

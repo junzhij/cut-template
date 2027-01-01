@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>hair-care-tips</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #hct-root {
+        --hct-own-ground: #dfe8dd;
+        --hct-own-ink: #18261f;
+        --hct-own-accent: #e0452f;
+        --hct-ground: var(--hct-own-ground);
+        --hct-ink: var(--hct-own-ink);
+        --hct-accent: var(--hct-own-accent);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        color: var(--hct-ink);
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+        font-weight: 700;
+      }
+      #hct-root[data-palette$="-project"] {
+        --hct-ground: var(--ground, var(--hct-own-ground));
+        --hct-ink: var(--ink, var(--hct-own-ink));
+        --hct-accent: var(--accent, var(--hct-own-accent));
+      }
+      :where(#hct-root) * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      .hct-all {
+        position: absolute;
+        inset: 0;
+      }
+      #hct-root svg {
+        position: absolute;
+        overflow: visible;
+      }
+      #hct-root { background: var(--hct-ground); }
+      #hct-title { position: absolute; left: 80px; top: 180px; font-size: 64px; line-height: 1.3; white-space: nowrap; }
+      .hct-tip { position: absolute; inset: 0; }
+      .hct-num { position: absolute; right: 60px; top: 240px; font-size: 520px; line-height: 1; color: var(--hct-accent); }
+      .hct-tip svg { left: 90px; top: 760px; fill: none; stroke: var(--hct-ink); stroke-width: 15px; stroke-linecap: round; stroke-linejoin: round; }
+      .hct-hot { stroke: var(--hct-accent); }
+      .hct-tip b { position: absolute; left: 80px; top: 1220px; font-size: 138px; line-height: 1.2; white-space: nowrap; }
+      .hct-tip p { position: absolute; left: 80px; top: 1400px; font-size: 62px; line-height: 1.35; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="hct-root"
+      data-composition-id="hair-care-tips"
+      data-palette="palette-own"
+      data-start="0"
+      data-duration="9"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="2.6"
+    >
+      <section id="hct-scene" class="clip hct-all" data-start="0" data-duration="9" data-track-index="0">
+        <p id="hct-title">回家自己怎么弄</p>
+        <div id="hct-tip-1" class="hct-tip"><span class="hct-num">1</span><svg width="700" height="434" viewBox="0 0 500 310" aria-hidden="true"><path id="hct-i1-a" d="M40 70C40 20 90 0 150 0H290L340 30V110L290 140H150C90 140 40 120 40 70Z" /><path id="hct-i1-b" d="M150 140L176 300H232L222 140" /><path id="hct-i1-c" class="hct-hot" d="M390 20C420 0 440 40 470 20M390 70C420 50 440 90 470 70M390 120C420 100 440 140 470 120" /></svg><b>吹到八成干</b><p>先吹发根，再吹发尾</p></div>
+        <div id="hct-tip-2" class="hct-tip"><span class="hct-num">2</span><svg width="700" height="434" viewBox="0 0 500 310" aria-hidden="true"><path id="hct-i2-a" d="M60 130H440V250C440 290 410 310 380 310H120C90 310 60 290 60 250Z" /><path id="hct-i2-b" d="M40 70H460V130H40Z" /><path id="hct-i2-c" class="hct-hot" d="M180 210C210 180 240 240 270 210S320 200 330 216" /></svg><b>取一点发蜡</b><p>黄豆大小，搓到发热</p></div>
+        <div id="hct-tip-3" class="hct-tip"><span class="hct-num">3</span><svg width="700" height="434" viewBox="0 0 500 310" aria-hidden="true"><path id="hct-i3-a" d="M30 150H470V200H30Z" /><path id="hct-i3-b" d="M60 200V310M110 200V310M160 200V310M210 200V310M260 200V310M310 200V310M360 200V310M410 200V310" /><path id="hct-i3-c" class="hct-hot" d="M420 70C320 10 180 10 90 70M90 70L104 20M90 70L142 84" /></svg><b>从后往前抓</b><p>最后再整理刘海</p></div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const root = document.getElementById("hct-root");
+
+        // Shrinks one-line texts whose replacement is longer than its space; lines given together
+        // keep one size. Widths are estimated from the characters, so no font has to be loaded.
+        function fit(selector, width) {
+          const lines = Array.from(document.querySelectorAll(selector));
+          const sizes = lines.map(function (el) {
+            const ems = Array.from(el.textContent.trim()).reduce(function (sum, c) {
+              return sum + (c > "\u2e7f" ? 1 : /[A-Z@%&]/.test(c) ? 0.72 : c === " " ? 0.28 : 0.6);
+            }, 0);
+            const css = getComputedStyle(el);
+            const size = parseFloat(css.fontSize);
+            return Math.min(size, width / Math.max(ems * (1 + (parseFloat(css.letterSpacing) || 0) / size), 1));
+          });
+          lines.forEach(function (el) {
+            el.style.fontSize = Math.min.apply(null, sizes) + "px";
+          });
+        }
+        function show(selector, at, extra) {
+          tl.fromTo(
+            selector,
+            { opacity: 0, y: 36 },
+            Object.assign({ opacity: 1, y: 0, duration: 0.5, ease: "power4.out" }, extra),
+            at,
+          );
+        }
+
+        fit("#hct-title", 700);
+        fit(".hct-tip b", 920);
+        fit(".hct-tip p", 920);
+        show("#hct-title", 0.1);
+        [1, 2, 3].forEach(function (n, i) {
+          const at = 0.3 + i * 2.9;
+          const id = "#hct-tip-" + n;
+          tl.fromTo(id + " .hct-num", { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, at);
+          root.querySelectorAll(id + " path").forEach(function (path, k) {
+            const length = Math.ceil(path.getTotalLength());
+            path.setAttribute("stroke-dasharray", length + " " + (length + 40));
+            tl.fromTo(path, { strokeDashoffset: length + 20 }, { strokeDashoffset: 0, duration: k === 2 ? 0.45 : 0.6, ease: "power2.inOut" }, at + 0.1 + k * 0.35);
+          });
+          show(id + " b", at + 0.35);
+          show(id + " p", at + 0.6);
+          tl.to(id + " .hct-hot", { x: 12, duration: 0.25, repeat: 3, yoyo: true, ease: "sine.inOut" }, at + 1.4);
+          if (n < 3) tl.to(id, { opacity: 0, x: -90, duration: 0.25, ease: "power2.in" }, at + 2.65);
+        });
+
+        tl.to({}, { duration: 0.01 }, 8.99);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["hair-care-tips"] = tl;
+      })();
+    </script>
+  </body>
+</html>

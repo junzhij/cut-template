@@ -1,0 +1,256 @@
+{
+  "name": "coin-stack-compare",
+  "type": "hyperframes:block",
+  "title": "硬币堆高比花费",
+  "description": "硬币一枚枚落下，左右两摞越堆越高，最后量出差价。适合讲花费对比、省钱账和价格差。",
+  "tags": [
+    "仅供参考",
+    "通用",
+    "竖屏",
+    "数据",
+    "花费",
+    "省钱",
+    "对比",
+    "价格",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 6.5,
+  "params": [
+    {
+      "key": "title",
+      "label": "标题",
+      "type": "text",
+      "default": "一个月花多少"
+    },
+    {
+      "key": "name1",
+      "label": "左边名称",
+      "type": "text",
+      "default": "每天买"
+    },
+    {
+      "key": "price1",
+      "label": "左边金额",
+      "type": "text",
+      "default": "¥540"
+    },
+    {
+      "key": "left",
+      "label": "左边硬币数",
+      "type": "select",
+      "default": "left-15",
+      "options": [
+        {
+          "label": "1 枚",
+          "value": "left-1"
+        },
+        {
+          "label": "2 枚",
+          "value": "left-2"
+        },
+        {
+          "label": "3 枚",
+          "value": "left-3"
+        },
+        {
+          "label": "4 枚",
+          "value": "left-4"
+        },
+        {
+          "label": "5 枚",
+          "value": "left-5"
+        },
+        {
+          "label": "6 枚",
+          "value": "left-6"
+        },
+        {
+          "label": "7 枚",
+          "value": "left-7"
+        },
+        {
+          "label": "8 枚",
+          "value": "left-8"
+        },
+        {
+          "label": "9 枚",
+          "value": "left-9"
+        },
+        {
+          "label": "10 枚",
+          "value": "left-10"
+        },
+        {
+          "label": "11 枚",
+          "value": "left-11"
+        },
+        {
+          "label": "12 枚",
+          "value": "left-12"
+        },
+        {
+          "label": "13 枚",
+          "value": "left-13"
+        },
+        {
+          "label": "14 枚",
+          "value": "left-14"
+        },
+        {
+          "label": "15 枚",
+          "value": "left-15"
+        },
+        {
+          "label": "16 枚",
+          "value": "left-16"
+        }
+      ]
+    },
+    {
+      "key": "name2",
+      "label": "右边名称",
+      "type": "text",
+      "default": "自己做"
+    },
+    {
+      "key": "price2",
+      "label": "右边金额",
+      "type": "text",
+      "default": "¥180"
+    },
+    {
+      "key": "right",
+      "label": "右边硬币数",
+      "type": "select",
+      "default": "right-5",
+      "options": [
+        {
+          "label": "1 枚",
+          "value": "right-1"
+        },
+        {
+          "label": "2 枚",
+          "value": "right-2"
+        },
+        {
+          "label": "3 枚",
+          "value": "right-3"
+        },
+        {
+          "label": "4 枚",
+          "value": "right-4"
+        },
+        {
+          "label": "5 枚",
+          "value": "right-5"
+        },
+        {
+          "label": "6 枚",
+          "value": "right-6"
+        },
+        {
+          "label": "7 枚",
+          "value": "right-7"
+        },
+        {
+          "label": "8 枚",
+          "value": "right-8"
+        },
+        {
+          "label": "9 枚",
+          "value": "right-9"
+        },
+        {
+          "label": "10 枚",
+          "value": "right-10"
+        },
+        {
+          "label": "11 枚",
+          "value": "right-11"
+        },
+        {
+          "label": "12 枚",
+          "value": "right-12"
+        },
+        {
+          "label": "13 枚",
+          "value": "right-13"
+        },
+        {
+          "label": "14 枚",
+          "value": "right-14"
+        },
+        {
+          "label": "15 枚",
+          "value": "right-15"
+        },
+        {
+          "label": "16 枚",
+          "value": "right-16"
+        }
+      ]
+    },
+    {
+      "key": "gap",
+      "label": "差价结论",
+      "type": "text",
+      "default": "差出 ¥360"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#f5c542"
+    },
+    {
+      "key": "ground",
+      "label": "背景色",
+      "type": "color",
+      "default": "#1f4d3a"
+    },
+    {
+      "key": "ink",
+      "label": "文字色",
+      "type": "color",
+      "default": "#fdf6df"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "coin-stack-compare.html",
+      "target": "compositions/coin-stack-compare.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/coin-stack-compare/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

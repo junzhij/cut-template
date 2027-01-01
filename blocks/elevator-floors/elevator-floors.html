@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>elevator-floors</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #elf-root {
+        --elf-own-ground: #fff3d4;
+        --elf-own-ink: #171a1e;
+        --elf-own-accent: #ff7a1a;
+        --elf-ground: var(--elf-own-ground);
+        --elf-ink: var(--elf-own-ink);
+        --elf-accent: var(--elf-own-accent);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        color: #fff;
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+        font-weight: 700;
+      }
+      #elf-root[data-palette$="-project"] {
+        --elf-accent: var(--accent, var(--elf-own-accent));
+      }
+      :where(#elf-root) * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      .elf-all {
+        position: absolute;
+        inset: 0;
+      }
+      .elf-label {
+        position: absolute;
+        white-space: nowrap;
+        font-size: 72px;
+        font-style: italic;
+        line-height: 1.2;
+        -webkit-text-stroke: 12px rgba(20, 14, 14, 0.82);
+        paint-order: stroke fill;
+      }
+      .elf-door { position: absolute; top: 0; width: 541px; height: 1920px; background: linear-gradient(90deg, #8e979d, #c9d0d4 30%, #aab3b8 62%, #d4dadd); }
+      #elf-door-1 { left: 0; border-right: 5px solid #4c5459; }
+      #elf-door-2 { left: 539px; border-left: 5px solid #4c5459; }
+      .elf-door span { position: absolute; top: 980px; width: 1080px; text-align: center; font-size: 190px; line-height: 1.3; white-space: nowrap; color: #22282c; }
+      .elf-door { overflow: hidden; }
+      #elf-door-1 span { left: 0; }
+      #elf-door-2 span { left: -544px; }
+      #elf-panel { position: absolute; left: 290px; top: 330px; width: 500px; height: 250px; overflow: hidden; border-radius: 30px; background: #14171a; }
+      #elf-strip { position: absolute; left: 0; top: 0; width: 500px; text-align: center; color: var(--elf-accent); }
+      #elf-strip b { display: block; height: 250px; font-size: 150px; line-height: 250px; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="elf-root"
+      data-composition-id="elevator-floors"
+      data-palette="palette-own"
+      data-start="0"
+      data-duration="3.6"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="1.5"
+    >
+      <section id="elf-scene" class="clip elf-all" data-start="0" data-duration="3.6" data-track-index="0">
+        <div id="elf-door-1" class="elf-door"><span id="elf-label">下一件事</span></div>
+        <div id="elf-door-2" class="elf-door"><span id="elf-copy"></span></div>
+        <div id="elf-panel"><div id="elf-strip"><b>3 楼</b><b>2 楼</b><b>1 楼</b></div></div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const root = document.getElementById("elf-root");
+
+        // Shrinks one-line texts whose replacement is longer than its space; lines given together
+        // keep one size. Widths are estimated from the characters, so no font has to be loaded.
+        function fit(selector, width) {
+          const lines = Array.from(document.querySelectorAll(selector));
+          const sizes = lines.map(function (el) {
+            const ems = Array.from(el.textContent.trim()).reduce(function (sum, c) {
+              return sum + (c > "\u2e7f" ? 1 : /[A-Z@%&]/.test(c) ? 0.72 : c === " " ? 0.28 : 0.6);
+            }, 0);
+            const css = getComputedStyle(el);
+            const size = parseFloat(css.fontSize);
+            return Math.min(size, width / Math.max(ems * (1 + (parseFloat(css.letterSpacing) || 0) / size), 1));
+          });
+          lines.forEach(function (el) {
+            el.style.fontSize = Math.min.apply(null, sizes) + "px";
+          });
+        }
+
+        document.getElementById("elf-copy").textContent = document.getElementById("elf-label").textContent;
+        fit(".elf-door span", 940);
+        fit("#elf-strip b", 440);
+        // Each door carries half of the words, so they part with it
+        tl.fromTo("#elf-door-1", { x: -546 }, { x: 0, duration: 0.4, ease: "power3.in" }, 0.05);
+        tl.fromTo("#elf-door-2", { x: 546 }, { x: 0, duration: 0.4, ease: "power3.in" }, 0.05);
+        tl.to("#elf-door-1, #elf-door-2", { y: 7, duration: 0.05, repeat: 1, yoyo: true }, 0.45);
+        tl.fromTo("#elf-panel", { y: -640 }, { y: 0, duration: 0.35, ease: "back.out(1.4)" }, 0.3);
+        tl.fromTo("#elf-strip", { y: -500 }, { y: -250, duration: 0.35, ease: "power2.inOut" }, 0.95);
+        tl.to("#elf-strip", { y: 0, duration: 0.45, ease: "back.out(1.6)" }, 1.5);
+        tl.to("#elf-panel", { scale: 1.08, duration: 0.14, repeat: 1, yoyo: true }, 1.95);
+        tl.to("#elf-door-1", { x: -546, duration: 0.75, ease: "power3.inOut" }, 2.3);
+        tl.to("#elf-door-2", { x: 546, duration: 0.75, ease: "power3.inOut" }, 2.3);
+        tl.to("#elf-panel", { y: -640, duration: 0.5, ease: "power3.in" }, 2.45);
+
+        tl.to({}, { duration: 0.01 }, 3.59);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["elevator-floors"] = tl;
+      })();
+    </script>
+  </body>
+</html>

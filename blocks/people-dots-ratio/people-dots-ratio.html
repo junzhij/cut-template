@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>people-dots-ratio</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #pdr-root {
+        --pdr-own-ground: #f7efe2;
+        --pdr-own-ink: #23303b;
+        --pdr-own-accent: #e4572e;
+        --pdr-ground: var(--pdr-own-ground);
+        --pdr-ink: var(--pdr-own-ink);
+        --pdr-accent: var(--pdr-own-accent);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        color: var(--pdr-ink);
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+        font-weight: 700;
+      }
+      #pdr-root[data-palette$="-project"] {
+        --pdr-ground: var(--ground, var(--pdr-own-ground));
+        --pdr-ink: var(--ink, var(--pdr-own-ink));
+        --pdr-accent: var(--accent, var(--pdr-own-accent));
+      }
+      :where(#pdr-root) * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      .pdr-all {
+        position: absolute;
+        inset: 0;
+      }
+      #pdr-root svg {
+        position: absolute;
+        overflow: visible;
+      }
+      #pdr-root { background: var(--pdr-ground); }
+      #pdr-title { position: absolute; left: 80px; top: 190px; font-size: 84px; line-height: 1.3; white-space: nowrap; }
+      #pdr-crowd { left: 80px; top: 360px; fill: var(--pdr-ink); }
+      #pdr-crowd .pdr-on { fill: var(--pdr-accent); }
+      #pdr-row { position: absolute; left: 80px; top: 1180px; display: flex; align-items: flex-end; color: var(--pdr-accent); white-space: nowrap; font-size: 90px; line-height: 1; }
+      #pdr-number { position: relative; width: 1.35em; height: 1em; font-size: 240px; font-variant-numeric: tabular-nums; }
+      #pdr-number span { position: absolute; left: 0; top: 0; line-height: 1; opacity: 0; }
+      #pdr-claim { position: absolute; left: 470px; top: 1210px; width: 540px; font-size: 76px; line-height: 1.3; }
+      #pdr-source { position: absolute; left: 80px; top: 1435px; font-size: 38px; opacity: 0.7; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="pdr-root"
+      data-composition-id="people-dots-ratio"
+      data-palette="palette-own"
+      data-percent="37"
+      data-start="0"
+      data-duration="6.5"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="5.4"
+    >
+      <section id="pdr-scene" class="clip pdr-all" data-start="0" data-duration="6.5" data-track-index="0">
+        <p id="pdr-title">每 100 位上班族</p>
+        <svg id="pdr-crowd" width="920" height="780" viewBox="0 0 920 780" aria-hidden="true"></svg>
+        <div id="pdr-row"><b id="pdr-number"></b><b>人</b></div>
+        <p id="pdr-claim">早上会按掉闹钟</p>
+        <p id="pdr-source">来源写在这里</p>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const root = document.getElementById("pdr-root");
+
+        // Shrinks one-line texts whose replacement is longer than its space; lines given together
+        // keep one size. Widths are estimated from the characters, so no font has to be loaded.
+        function fit(selector, width) {
+          const lines = Array.from(document.querySelectorAll(selector));
+          const sizes = lines.map(function (el) {
+            const ems = Array.from(el.textContent.trim()).reduce(function (sum, c) {
+              return sum + (c > "\u2e7f" ? 1 : /[A-Z@%&]/.test(c) ? 0.72 : c === " " ? 0.28 : 0.6);
+            }, 0);
+            const css = getComputedStyle(el);
+            const size = parseFloat(css.fontSize);
+            return Math.min(size, width / Math.max(ems * (1 + (parseFloat(css.letterSpacing) || 0) / size), 1));
+          });
+          lines.forEach(function (el) {
+            el.style.fontSize = Math.min.apply(null, sizes) + "px";
+          });
+        }
+        function show(selector, at, extra) {
+          tl.fromTo(
+            selector,
+            { opacity: 0, y: 36 },
+            Object.assign({ opacity: 1, y: 0, duration: 0.5, ease: "power4.out" }, extra),
+            at,
+          );
+        }
+
+        fit("#pdr-title", 920);
+        fit("#pdr-source", 920);
+        const crowd = document.getElementById("pdr-crowd");
+        const share = Math.max(0, Math.min(100, Math.round(Number(root.dataset.percent))));
+        const people = [];
+        for (let i = 0; i < 100; i++) {
+          const col = i % 10;
+          const row = Math.floor(i / 10);
+          const spot = document.createElementNS(crowd.namespaceURI, "g");
+          spot.setAttribute("transform", "translate(" + (46 + col * 92) + " " + (39 + row * 78) + ")");
+          const person = ["base", "on"].map(function (kind) {
+            const figure = document.createElementNS(crowd.namespaceURI, "path");
+            figure.setAttribute("class", "pdr-" + kind);
+            figure.setAttribute("d", "M0 -33A13 13 0 1 1 0 -7A13 13 0 1 1 0 -33ZM-22 31V14A19 19 0 0 1 -3 -4H3A19 19 0 0 1 22 14V31Z");
+            spot.appendChild(figure);
+            return figure;
+          });
+          crowd.appendChild(spot);
+          tl.fromTo(person[0], { scale: 0, svgOrigin: "0 0" }, { scale: 1, svgOrigin: "0 0", duration: 0.35, ease: "back.out(2)" }, 0.3 + (col + row) * 0.045);
+          people.push(person);
+        }
+        show("#pdr-title", 0.1);
+        // The marked figures and the number share one clock, so they always agree
+        const number = document.getElementById("pdr-number");
+        const step = share ? 2 / share : 0;
+        for (let i = 0; i < 100; i++) {
+          if (i < share) {
+            const at = 1.7 + i * step;
+            tl.fromTo(people[i][1], { opacity: 0, y: 0 }, { opacity: 1, duration: 0.08 }, at);
+            tl.to(people[i], { y: -14, duration: 0.12, yoyo: true, repeat: 1, ease: "sine.out" }, at);
+          } else {
+            tl.set(people[i][1], { opacity: 0 }, 0);
+            tl.to(people[i][0], { opacity: 0.28, duration: 0.5 }, 3.8);
+          }
+        }
+        for (let n = 0; n <= share; n++) {
+          const digit = document.createElement("span");
+          digit.textContent = n;
+          number.appendChild(digit);
+          tl.set(digit, { opacity: 1 }, n ? 1.7 + (n - 1) * step : 1.5);
+          if (n < share) tl.set(digit, { opacity: 0 }, 1.7 + n * step);
+        }
+        if (share === 100) number.style.width = "1.9em";
+        tl.fromTo("#pdr-row", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.5);
+        show("#pdr-claim", 3.7);
+        show("#pdr-source", 4);
+
+        tl.to({}, { duration: 0.01 }, 6.49);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["people-dots-ratio"] = tl;
+      })();
+    </script>
+  </body>
+</html>

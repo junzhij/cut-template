@@ -1,0 +1,124 @@
+{
+  "name": "stylist-card",
+  "type": "hyperframes:block",
+  "title": "发型师名片",
+  "description": "发型师照片铺满画面，名字竖排从上落下，底部依次列出擅长项目。适合介绍理发师。",
+  "tags": [
+    "仅供参考",
+    "理发",
+    "美发",
+    "发型",
+    "竖屏",
+    "发型师",
+    "理发师",
+    "人物介绍",
+    "门店宣传",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 5.5,
+  "params": [
+    {
+      "key": "photo",
+      "label": "发型师照片",
+      "type": "text",
+      "default": "assets/stylist.webp"
+    },
+    {
+      "key": "name",
+      "label": "名字",
+      "type": "text",
+      "default": "你的名字"
+    },
+    {
+      "key": "role",
+      "label": "身份",
+      "type": "text",
+      "default": "主理人 / 发型师"
+    },
+    {
+      "key": "skill1",
+      "label": "擅长一",
+      "type": "text",
+      "default": "短发造型"
+    },
+    {
+      "key": "skill2",
+      "label": "擅长二",
+      "type": "text",
+      "default": "男士渐层"
+    },
+    {
+      "key": "skill3",
+      "label": "擅长三",
+      "type": "text",
+      "default": "自然卷打理"
+    },
+    {
+      "key": "quote",
+      "label": "一句话",
+      "type": "text",
+      "default": "先看你怎么生活，再决定怎么剪"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#e23a2f"
+    },
+    {
+      "key": "ground",
+      "label": "文字底色",
+      "type": "color",
+      "default": "#f7efe0"
+    },
+    {
+      "key": "ink",
+      "label": "文字色",
+      "type": "color",
+      "default": "#15171b"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "stylist-card.html",
+      "target": "compositions/stylist-card.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "assets/stylist.webp",
+      "target": "compositions/stylist-card/assets/stylist.webp",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/stylist-card/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

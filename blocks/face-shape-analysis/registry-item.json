@@ -1,0 +1,115 @@
+{
+  "name": "face-shape-analysis",
+  "type": "hyperframes:block",
+  "title": "脸型分析",
+  "description": "沿脸颊画出轮廓，用箭头标出宽窄和高低，再给出“别往上堆、宽度留两侧”这样的结论。适合发型师讲解脸型和发型怎么搭配。",
+  "tags": [
+    "仅供参考",
+    "理发",
+    "美发",
+    "发型",
+    "竖屏",
+    "发型讲解",
+    "脸型",
+    "透明叠加",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 7.5,
+  "params": [
+    {
+      "key": "headX",
+      "label": "眉心横向位置",
+      "type": "number",
+      "default": "540",
+      "min": 0,
+      "max": 1080,
+      "step": 1
+    },
+    {
+      "key": "headY",
+      "label": "眉心纵向位置",
+      "type": "number",
+      "default": "702",
+      "min": 0,
+      "max": 1920,
+      "step": 1
+    },
+    {
+      "key": "headWidth",
+      "label": "脸的宽度",
+      "type": "number",
+      "default": "438",
+      "min": 100,
+      "max": 1000,
+      "step": 1
+    },
+    {
+      "key": "finding",
+      "label": "脸型判断",
+      "type": "text",
+      "default": "脸型偏窄"
+    },
+    {
+      "key": "avoid",
+      "label": "要避免的",
+      "type": "text",
+      "default": "别再往上堆"
+    },
+    {
+      "key": "advice",
+      "label": "建议",
+      "type": "text",
+      "default": "宽度留在两侧"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#e8262b"
+    },
+    {
+      "key": "ground",
+      "label": "辅助线颜色",
+      "type": "color",
+      "default": "#fff6e0"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "face-shape-analysis.html",
+      "target": "compositions/face-shape-analysis.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/face-shape-analysis/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

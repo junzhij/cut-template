@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>falling-hair-title</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #fht-root {
+        --fht-own-ground: #eceae4;
+        --fht-own-ink: #1b181a;
+        --fht-own-accent: #d8392e;
+        --fht-ground: var(--fht-own-ground);
+        --fht-ink: var(--fht-own-ink);
+        --fht-accent: var(--fht-own-accent);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        color: var(--fht-ink);
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+        font-weight: 700;
+      }
+      #fht-root[data-palette$="-project"] {
+        --fht-ground: var(--ground, var(--fht-own-ground));
+        --fht-ink: var(--ink, var(--fht-own-ink));
+        --fht-accent: var(--accent, var(--fht-own-accent));
+      }
+      :where(#fht-root) * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      .fht-all {
+        position: absolute;
+        inset: 0;
+      }
+      #fht-root svg {
+        position: absolute;
+        overflow: visible;
+      }
+      #fht-root { background: var(--fht-ground); }
+      .fht-bit { fill: none; stroke: var(--fht-ink); stroke-width: 6px; stroke-linecap: round; }
+      .fht-line { position: absolute; left: 0; width: 1080px; text-align: center; line-height: 1.2; white-space: nowrap; font-size: 210px; }
+      #fht-line-1 { top: 660px; }
+      #fht-line-2 { top: 920px; }
+      .fht-line span { display: inline-block; }
+      #fht-brush { fill: #7a4b30; }
+      #fht-hairs { stroke: #2c2422; stroke-width: 9px; stroke-linecap: round; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="fht-root"
+      data-composition-id="falling-hair-title"
+      data-palette="palette-own"
+      data-start="0"
+      data-duration="6"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="3.8"
+    >
+      <section id="fht-scene" class="clip fht-all" data-start="0" data-duration="6" data-track-index="0">
+        <p id="fht-line-1" class="fht-line">剪掉的</p>
+        <p id="fht-line-2" class="fht-line">不只是头发</p>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true">
+          <path class="fht-bit" data-x="897" data-y="1059" data-t="0.00" data-r="174" d="M-21 0Q0 -14 21 0" /><path class="fht-bit" data-x="420" data-y="740" data-t="0.42" data-r="39" d="M-18 0Q0 6 18 0" /><path class="fht-bit" data-x="120" data-y="928" data-t="0.84" data-r="126" d="M-14 0Q0 2 14 0" /><path class="fht-bit" data-x="427" data-y="778" data-t="1.26" data-r="24" d="M-21 0Q0 -12 21 0" /><path class="fht-bit" data-x="146" data-y="927" data-t="1.68" data-r="42" d="M-15 0Q0 -4 15 0" /><path class="fht-bit" data-x="951" data-y="1103" data-t="0.40" data-r="82" d="M-22 0Q0 11 22 0" /><path class="fht-bit" data-x="602" data-y="1054" data-t="0.82" data-r="169" d="M-12 0Q0 14 12 0" /><path class="fht-bit" data-x="251" data-y="880" data-t="1.24" data-r="100" d="M-26 0Q0 -11 26 0" /><path class="fht-bit" data-x="566" data-y="947" data-t="1.65" data-r="113" d="M-31 0Q0 -10 31 0" /><path class="fht-bit" data-x="416" data-y="816" data-t="0.37" data-r="157" d="M-16 0Q0 -10 16 0" /><path class="fht-bit" data-x="828" data-y="1118" data-t="0.79" data-r="108" d="M-15 0Q0 6 15 0" /><path class="fht-bit" data-x="326" data-y="1022" data-t="1.21" data-r="8" d="M-27 0Q0 -14 27 0" /><path class="fht-bit" data-x="899" data-y="1112" data-t="1.63" data-r="74" d="M-18 0Q0 -14 18 0" /><path class="fht-bit" data-x="260" data-y="982" data-t="0.35" data-r="116" d="M-31 0Q0 -9 31 0" /><path class="fht-bit" data-x="189" data-y="723" data-t="0.77" data-r="0" d="M-18 0Q0 9 18 0" />
+          <path class="fht-bit" data-x="341" data-y="731" data-t="1.19" data-r="117" d="M-16 0Q0 9 16 0" /><path class="fht-bit" data-x="508" data-y="1036" data-t="1.61" data-r="79" d="M-11 0Q0 3 11 0" /><path class="fht-bit" data-x="911" data-y="715" data-t="0.33" data-r="149" d="M-18 0Q0 -12 18 0" /><path class="fht-bit" data-x="630" data-y="712" data-t="0.75" data-r="156" d="M-11 0Q0 9 11 0" /><path class="fht-bit" data-x="255" data-y="848" data-t="1.17" data-r="39" d="M-29 0Q0 10 29 0" /><path class="fht-bit" data-x="579" data-y="872" data-t="1.59" data-r="142" d="M-31 0Q0 1 31 0" /><path class="fht-bit" data-x="248" data-y="969" data-t="0.31" data-r="124" d="M-20 0Q0 11 20 0" /><path class="fht-bit" data-x="976" data-y="772" data-t="0.73" data-r="150" d="M-28 0Q0 -8 28 0" /><path class="fht-bit" data-x="613" data-y="1001" data-t="1.14" data-r="90" d="M-13 0Q0 0 13 0" /><path class="fht-bit" data-x="848" data-y="1061" data-t="1.56" data-r="83" d="M-17 0Q0 2 17 0" /><path class="fht-bit" data-x="664" data-y="750" data-t="0.28" data-r="146" d="M-29 0Q0 5 29 0" /><path class="fht-bit" data-x="188" data-y="1003" data-t="0.70" data-r="68" d="M-19 0Q0 -11 19 0" /><path class="fht-bit" data-x="393" data-y="866" data-t="1.12" data-r="103" d="M-19 0Q0 14 19 0" /><path class="fht-bit" data-x="877" data-y="827" data-t="1.54" data-r="164" d="M-15 0Q0 -2 15 0" /><path class="fht-bit" data-x="733" data-y="744" data-t="0.26" data-r="0" d="M-14 0Q0 -0 14 0" />
+          <path class="fht-bit" data-x="573" data-y="1078" data-t="0.68" data-r="166" d="M-15 0Q0 7 15 0" /><path class="fht-bit" data-x="976" data-y="959" data-t="1.10" data-r="131" d="M-13 0Q0 -2 13 0" /><path class="fht-bit" data-x="602" data-y="1002" data-t="1.52" data-r="120" d="M-14 0Q0 -11 14 0" /><path class="fht-bit" data-x="553" data-y="1070" data-t="0.24" data-r="168" d="M-12 0Q0 1 12 0" /><path class="fht-bit" data-x="524" data-y="946" data-t="0.66" data-r="142" d="M-27 0Q0 13 27 0" /><path class="fht-bit" data-x="962" data-y="941" data-t="1.08" data-r="70" d="M-16 0Q0 3 16 0" /><path class="fht-bit" data-x="117" data-y="1117" data-t="1.50" data-r="54" d="M-13 0Q0 -14 13 0" /><path class="fht-bit" data-x="752" data-y="1067" data-t="0.22" data-r="56" d="M-31 0Q0 -14 31 0" /><path class="fht-bit" data-x="180" data-y="1076" data-t="0.63" data-r="45" d="M-24 0Q0 6 24 0" /><path class="fht-bit" data-x="759" data-y="990" data-t="1.05" data-r="43" d="M-18 0Q0 -15 18 0" /><path class="fht-bit" data-x="225" data-y="987" data-t="1.47" data-r="131" d="M-16 0Q0 -5 16 0" /><path class="fht-bit" data-x="977" data-y="995" data-t="0.19" data-r="63" d="M-27 0Q0 -7 27 0" /><path class="fht-bit" data-x="520" data-y="1033" data-t="0.61" data-r="103" d="M-18 0Q0 -0 18 0" /><path class="fht-bit" data-x="594" data-y="802" data-t="1.03" data-r="106" d="M-27 0Q0 0 27 0" /><path class="fht-bit" data-x="809" data-y="755" data-t="1.45" data-r="25" d="M-25 0Q0 -9 25 0" />
+          <path class="fht-bit" data-x="986" data-y="752" data-t="0.17" data-r="53" d="M-16 0Q0 -6 16 0" /><path class="fht-bit" data-x="536" data-y="851" data-t="0.59" data-r="87" d="M-26 0Q0 -11 26 0" /><path class="fht-bit" data-x="189" data-y="788" data-t="1.01" data-r="18" d="M-16 0Q0 14 16 0" /><path class="fht-bit" data-x="350" data-y="1086" data-t="1.43" data-r="166" d="M-31 0Q0 -12 31 0" /><path class="fht-bit" data-x="593" data-y="1055" data-t="0.15" data-r="30" d="M-29 0Q0 -10 29 0" /><path class="fht-bit" data-x="169" data-y="898" data-t="0.57" data-r="148" d="M-19 0Q0 12 19 0" /><path class="fht-bit" data-x="929" data-y="1065" data-t="0.99" data-r="147" d="M-29 0Q0 9 29 0" /><path class="fht-bit" data-x="372" data-y="731" data-t="1.41" data-r="103" d="M-24 0Q0 -0 24 0" /><path class="fht-bit" data-x="113" data-y="867" data-t="0.12" data-r="43" d="M-31 0Q0 -11 31 0" /><path class="fht-bit" data-x="907" data-y="881" data-t="0.54" data-r="149" d="M-26 0Q0 6 26 0" /><path class="fht-bit" data-x="636" data-y="754" data-t="0.96" data-r="163" d="M-12 0Q0 5 12 0" /><path class="fht-bit" data-x="406" data-y="891" data-t="1.38" data-r="40" d="M-23 0Q0 -13 23 0" /><path class="fht-bit" data-x="589" data-y="1120" data-t="0.10" data-r="84" d="M-20 0Q0 11 20 0" /><path class="fht-bit" data-x="531" data-y="1130" data-t="0.52" data-r="58" d="M-20 0Q0 5 20 0" /><path class="fht-bit" data-x="535" data-y="787" data-t="0.94" data-r="40" d="M-14 0Q0 -4 14 0" />
+          <path class="fht-bit" data-x="772" data-y="881" data-t="1.36" data-r="133" d="M-26 0Q0 12 26 0" /><path class="fht-bit" data-x="887" data-y="933" data-t="0.08" data-r="37" d="M-16 0Q0 9 16 0" /><path class="fht-bit" data-x="170" data-y="1011" data-t="0.50" data-r="123" d="M-24 0Q0 15 24 0" /><path class="fht-bit" data-x="774" data-y="862" data-t="0.92" data-r="56" d="M-26 0Q0 1 26 0" /><path class="fht-bit" data-x="684" data-y="950" data-t="1.34" data-r="90" d="M-30 0Q0 -13 30 0" /><path class="fht-bit" data-x="583" data-y="812" data-t="0.06" data-r="81" d="M-31 0Q0 -4 31 0" /><path class="fht-bit" data-x="484" data-y="1052" data-t="0.48" data-r="108" d="M-17 0Q0 13 17 0" /><path class="fht-bit" data-x="144" data-y="896" data-t="0.90" data-r="159" d="M-16 0Q0 7 16 0" /><path class="fht-bit" data-x="863" data-y="700" data-t="1.31" data-r="2" d="M-16 0Q0 -9 16 0" /><path class="fht-bit" data-x="513" data-y="785" data-t="0.03" data-r="144" d="M-15 0Q0 -13 15 0" /><path class="fht-bit" data-x="639" data-y="1111" data-t="0.45" data-r="35" d="M-25 0Q0 -4 25 0" /><path class="fht-bit" data-x="625" data-y="766" data-t="0.87" data-r="46" d="M-14 0Q0 -9 14 0" /><path class="fht-bit" data-x="99" data-y="1048" data-t="1.29" data-r="50" d="M-28 0Q0 1 28 0" /><path class="fht-bit" data-x="224" data-y="827" data-t="0.01" data-r="158" d="M-24 0Q0 -9 24 0" /><path class="fht-bit" data-x="581" data-y="744" data-t="0.43" data-r="161" d="M-25 0Q0 -4 25 0" />
+          <path class="fht-bit" data-x="527" data-y="929" data-t="0.85" data-r="109" d="M-33 0Q0 15 33 0" /><path class="fht-bit" data-x="196" data-y="753" data-t="1.27" data-r="105" d="M-33 0Q0 15 33 0" /><path class="fht-bit" data-x="378" data-y="1091" data-t="1.69" data-r="121" d="M-30 0Q0 -7 30 0" /><path class="fht-bit" data-x="962" data-y="1016" data-t="0.41" data-r="141" d="M-20 0Q0 -11 20 0" /><path class="fht-bit" data-x="733" data-y="897" data-t="0.83" data-r="6" d="M-22 0Q0 -1 22 0" /><path class="fht-bit" data-x="521" data-y="729" data-t="1.25" data-r="114" d="M-23 0Q0 -7 23 0" /><path class="fht-bit" data-x="973" data-y="841" data-t="1.67" data-r="36" d="M-21 0Q0 14 21 0" /><path class="fht-bit" data-x="149" data-y="811" data-t="0.39" data-r="160" d="M-12 0Q0 4 12 0" /><path class="fht-bit" data-x="979" data-y="1126" data-t="0.80" data-r="8" d="M-32 0Q0 2 32 0" /><path class="fht-bit" data-x="558" data-y="847" data-t="1.22" data-r="23" d="M-30 0Q0 -14 30 0" /><path class="fht-bit" data-x="882" data-y="1069" data-t="1.64" data-r="110" d="M-21 0Q0 3 21 0" /><path class="fht-bit" data-x="959" data-y="1064" data-t="0.36" data-r="134" d="M-24 0Q0 3 24 0" /><path class="fht-bit" data-x="631" data-y="991" data-t="0.78" data-r="69" d="M-16 0Q0 -13 16 0" /><path class="fht-bit" data-x="668" data-y="1074" data-t="1.20" data-r="27" d="M-14 0Q0 -4 14 0" /><path class="fht-bit" data-x="293" data-y="859" data-t="1.62" data-r="112" d="M-20 0Q0 14 20 0" />
+          <path class="fht-bit" data-x="491" data-y="939" data-t="0.34" data-r="175" d="M-30 0Q0 -14 30 0" /><path class="fht-bit" data-x="274" data-y="783" data-t="0.76" data-r="166" d="M-23 0Q0 -11 23 0" /><path class="fht-bit" data-x="130" data-y="831" data-t="1.18" data-r="113" d="M-26 0Q0 14 26 0" /><path class="fht-bit" data-x="210" data-y="897" data-t="1.60" data-r="70" d="M-30 0Q0 1 30 0" /><path class="fht-bit" data-x="117" data-y="796" data-t="0.32" data-r="9" d="M-27 0Q0 -3 27 0" /><path class="fht-bit" data-x="678" data-y="1116" data-t="0.74" data-r="158" d="M-27 0Q0 2 27 0" /><path class="fht-bit" data-x="577" data-y="743" data-t="1.16" data-r="155" d="M-29 0Q0 14 29 0" /><path class="fht-bit" data-x="713" data-y="936" data-t="1.58" data-r="147" d="M-25 0Q0 -14 25 0" /><path class="fht-bit" data-x="460" data-y="969" data-t="0.29" data-r="55" d="M-20 0Q0 -4 20 0" /><path class="fht-bit" data-x="778" data-y="712" data-t="0.71" data-r="120" d="M-29 0Q0 -3 29 0" /><path class="fht-bit" data-x="498" data-y="772" data-t="1.13" data-r="44" d="M-32 0Q0 0 32 0" /><path class="fht-bit" data-x="442" data-y="807" data-t="1.55" data-r="60" d="M-18 0Q0 -3 18 0" /><path class="fht-bit" data-x="142" data-y="1023" data-t="0.27" data-r="57" d="M-19 0Q0 -13 19 0" /><path class="fht-bit" data-x="369" data-y="840" data-t="0.69" data-r="5" d="M-27 0Q0 -1 27 0" /><path class="fht-bit" data-x="195" data-y="1086" data-t="1.11" data-r="152" d="M-25 0Q0 5 25 0" />
+          <path class="fht-bit" data-x="821" data-y="991" data-t="1.53" data-r="119" d="M-16 0Q0 2 16 0" /><path class="fht-bit" data-x="886" data-y="742" data-t="0.25" data-r="109" d="M-28 0Q0 -11 28 0" /><path class="fht-bit" data-x="852" data-y="814" data-t="0.67" data-r="43" d="M-15 0Q0 -5 15 0" /><path class="fht-bit" data-x="869" data-y="796" data-t="1.09" data-r="160" d="M-25 0Q0 -8 25 0" /><path class="fht-bit" data-x="985" data-y="972" data-t="1.51" data-r="140" d="M-33 0Q0 9 33 0" /><path class="fht-bit" data-x="509" data-y="1129" data-t="0.23" data-r="106" d="M-18 0Q0 0 18 0" /><path class="fht-bit" data-x="176" data-y="969" data-t="0.65" data-r="112" d="M-19 0Q0 12 19 0" /><path class="fht-bit" data-x="772" data-y="776" data-t="1.07" data-r="32" d="M-11 0Q0 5 11 0" /><path class="fht-bit" data-x="280" data-y="987" data-t="1.48" data-r="134" d="M-30 0Q0 4 30 0" /><path class="fht-bit" data-x="283" data-y="1000" data-t="0.20" data-r="21" d="M-18 0Q0 2 18 0" /><path class="fht-bit" data-x="672" data-y="926" data-t="0.62" data-r="103" d="M-19 0Q0 13 19 0" /><path class="fht-bit" data-x="378" data-y="818" data-t="1.04" data-r="171" d="M-12 0Q0 -14 12 0" /><path class="fht-bit" data-x="647" data-y="972" data-t="1.46" data-r="132" d="M-31 0Q0 8 31 0" /><path class="fht-bit" data-x="460" data-y="1101" data-t="0.18" data-r="68" d="M-12 0Q0 -5 12 0" /><path class="fht-bit" data-x="590" data-y="848" data-t="0.60" data-r="145" d="M-20 0Q0 14 20 0" />
+          <path class="fht-bit" data-x="943" data-y="811" data-t="1.02" data-r="106" d="M-29 0Q0 7 29 0" /><path class="fht-bit" data-x="131" data-y="728" data-t="1.44" data-r="167" d="M-23 0Q0 -14 23 0" /><path class="fht-bit" data-x="679" data-y="827" data-t="0.16" data-r="30" d="M-23 0Q0 -2 23 0" /><path class="fht-bit" data-x="109" data-y="1011" data-t="0.58" data-r="17" d="M-12 0Q0 -12 12 0" /><path class="fht-bit" data-x="198" data-y="758" data-t="1.00" data-r="119" d="M-28 0Q0 -9 28 0" /><path class="fht-bit" data-x="107" data-y="837" data-t="1.42" data-r="63" d="M-21 0Q0 1 21 0" /><path class="fht-bit" data-x="241" data-y="740" data-t="0.14" data-r="99" d="M-13 0Q0 -2 13 0" /><path class="fht-bit" data-x="357" data-y="715" data-t="0.56" data-r="47" d="M-14 0Q0 7 14 0" /><path class="fht-bit" data-x="387" data-y="980" data-t="0.97" data-r="176" d="M-26 0Q0 -11 26 0" /><path class="fht-bit" data-x="567" data-y="824" data-t="1.39" data-r="140" d="M-14 0Q0 6 14 0" /><path class="fht-bit" data-x="801" data-y="948" data-t="0.11" data-r="90" d="M-25 0Q0 8 25 0" /><path class="fht-bit" data-x="270" data-y="949" data-t="0.53" data-r="79" d="M-30 0Q0 9 30 0" /><path class="fht-bit" data-x="713" data-y="895" data-t="0.95" data-r="92" d="M-25 0Q0 -11 25 0" /><path class="fht-bit" data-x="239" data-y="703" data-t="1.37" data-r="45" d="M-22 0Q0 8 22 0" /><path class="fht-bit" data-x="551" data-y="886" data-t="0.09" data-r="122" d="M-16 0Q0 4 16 0" />
+          <path class="fht-bit" data-x="246" data-y="799" data-t="0.51" data-r="27" d="M-33 0Q0 10 33 0" /><path class="fht-bit" data-x="872" data-y="745" data-t="0.93" data-r="51" d="M-18 0Q0 4 18 0" /><path class="fht-bit" data-x="502" data-y="1045" data-t="1.35" data-r="13" d="M-23 0Q0 -12 23 0" /><path class="fht-bit" data-x="478" data-y="963" data-t="0.07" data-r="76" d="M-33 0Q0 14 33 0" /><path class="fht-bit" data-x="190" data-y="739" data-t="0.49" data-r="80" d="M-29 0Q0 -13 29 0" /><path class="fht-bit" data-x="567" data-y="709" data-t="0.91" data-r="163" d="M-25 0Q0 -1 25 0" /><path class="fht-bit" data-x="959" data-y="814" data-t="1.33" data-r="41" d="M-17 0Q0 11 17 0" /><path class="fht-bit" data-x="570" data-y="746" data-t="0.05" data-r="39" d="M-23 0Q0 -6 23 0" /><path class="fht-bit" data-x="749" data-y="991" data-t="0.46" data-r="162" d="M-27 0Q0 -4 27 0" /><path class="fht-bit" data-x="412" data-y="744" data-t="0.88" data-r="107" d="M-25 0Q0 -11 25 0" /><path class="fht-bit" data-x="780" data-y="937" data-t="1.30" data-r="148" d="M-32 0Q0 7 32 0" /><path class="fht-bit" data-x="159" data-y="1043" data-t="0.02" data-r="162" d="M-13 0Q0 -12 13 0" /><path class="fht-bit" data-x="213" data-y="1078" data-t="0.44" data-r="105" d="M-16 0Q0 -4 16 0" /><path class="fht-bit" data-x="627" data-y="836" data-t="0.86" data-r="100" d="M-29 0Q0 -13 29 0" /><path class="fht-bit" data-x="639" data-y="973" data-t="1.28" data-r="155" d="M-31 0Q0 -9 31 0" />
+
+          <g id="fht-sweep"><path id="fht-hairs" d="M20 640L-130 634M28 657L-139 651.4M20 674L-148 668.8M28 691L-157 686.2M20 708L-166 703.6M28 725L-130 721M20 742L-139 738.4M28 759L-148 755.8M20 776L-157 773.2M28 793L-166 790.6M20 810L-130 808M28 827L-139 825.4M20 844L-148 842.8M28 861L-157 860.2M20 878L-166 877.5999999999999M28 895L-130 895M20 912L-139 912.4M28 929L-148 929.8M20 946L-157 947.2M28 963L-166 964.5999999999999M20 980L-130 982M28 997L-139 999.4M20 1014L-148 1016.8M28 1031L-157 1034.2M20 1048L-166 1051.6M28 1065L-130 1069M20 1082L-139 1086.4M28 1099L-148 1103.8M20 1116L-157 1121.1999999999998M28 1133L-166 1138.6M20 1150L-130 1156M28 1167L-139 1173.4M20 1184L-148 1190.8M28 1201L-157 1208.1999999999998" /><path id="fht-brush" d="M20 620H76Q96 620 96 640V1210Q96 1230 76 1230H20Z" /></g>
+        </svg>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const root = document.getElementById("fht-root");
+
+        // Shrinks one-line texts whose replacement is longer than its space; lines given together
+        // keep one size. Widths are estimated from the characters, so no font has to be loaded.
+        function fit(selector, width) {
+          const lines = Array.from(document.querySelectorAll(selector));
+          const sizes = lines.map(function (el) {
+            const ems = Array.from(el.textContent.trim()).reduce(function (sum, c) {
+              return sum + (c > "\u2e7f" ? 1 : /[A-Z@%&]/.test(c) ? 0.72 : c === " " ? 0.28 : 0.6);
+            }, 0);
+            const css = getComputedStyle(el);
+            const size = parseFloat(css.fontSize);
+            return Math.min(size, width / Math.max(ems * (1 + (parseFloat(css.letterSpacing) || 0) / size), 1));
+          });
+          lines.forEach(function (el) {
+            el.style.fontSize = Math.min.apply(null, sizes) + "px";
+          });
+        }
+
+        fit(".fht-line", 960);
+        root.querySelectorAll(".fht-line").forEach(function (line) {
+          const text = line.textContent.trim();
+          line.textContent = "";
+          Array.from(text).forEach(function (c) {
+            const span = document.createElement("span");
+            span.textContent = c === " " ? "\u00a0" : c;
+            line.appendChild(span);
+          });
+        });
+        // Every clipping has its own fixed spot and moment, so each playback is the same
+        root.querySelectorAll(".fht-bit").forEach(function (bit, i) {
+          const d = bit.dataset;
+          const at = Number(d.t);
+          const sway = i % 2 ? 46 : -46;
+          tl.fromTo(bit, { y: -60, rotation: Number(d.r) - 200, transformOrigin: "50% 50%" }, { y: Number(d.y), rotation: Number(d.r), transformOrigin: "50% 50%", duration: 1.25, ease: "sine.in" }, at);
+          tl.fromTo(bit, { x: Number(d.x) + sway }, { x: Number(d.x), duration: 1.25, ease: "sine.inOut" }, at);
+        });
+        // The words thicken out of the pile, letter by letter in a scattered order
+        const letters = Array.from(root.querySelectorAll(".fht-line span"));
+        letters.forEach(function (span, i) {
+          const at = 1.5 + ((i * 5) % letters.length) * (1.4 / letters.length);
+          tl.fromTo(span, { opacity: 0, filter: "blur(14px)", y: -24 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.55, ease: "power2.out" }, at);
+        });
+        tl.to(".fht-bit", { opacity: 0.0, duration: 0.5, stagger: 0.003 }, 2.9);
+        // One stroke of the neck brush takes everything away
+        tl.fromTo("#fht-sweep", { x: 1260 }, { x: -260, duration: 0.75, ease: "power2.inOut" }, 5);
+        tl.fromTo(".fht-line", { clipPath: "inset(0 0px 0 0)" }, { clipPath: "inset(0 1080px 0 0)", duration: 0.75, ease: "power2.inOut" }, 5);
+
+        tl.to({}, { duration: 0.01 }, 5.99);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["falling-hair-title"] = tl;
+      })();
+    </script>
+  </body>
+</html>

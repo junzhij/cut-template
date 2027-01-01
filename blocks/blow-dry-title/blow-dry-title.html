@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>blow-dry-title</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #bdt-root {
+        --bdt-own-ground: #f3c94f;
+        --bdt-own-ink: #211a12;
+        --bdt-own-accent: #d9412b;
+        --bdt-ground: var(--bdt-own-ground);
+        --bdt-ink: var(--bdt-own-ink);
+        --bdt-accent: var(--bdt-own-accent);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        color: var(--bdt-ink);
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+        font-weight: 700;
+      }
+      #bdt-root[data-palette$="-project"] {
+        --bdt-ground: var(--ground, var(--bdt-own-ground));
+        --bdt-ink: var(--ink, var(--bdt-own-ink));
+        --bdt-accent: var(--accent, var(--bdt-own-accent));
+      }
+      :where(#bdt-root) * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      .bdt-all {
+        position: absolute;
+        inset: 0;
+      }
+      #bdt-root svg {
+        position: absolute;
+        overflow: visible;
+      }
+      .bdt-pen {
+        fill: var(--bdt-accent);
+        stroke: rgba(20, 12, 12, 0.72);
+        stroke-width: 3px;
+        paint-order: stroke;
+      }
+      .bdt-pen.bdt-light {
+        fill: var(--bdt-ground);
+      }
+      #bdt-root { background: var(--bdt-ground); }
+      #bdt-title { position: absolute; left: 0; top: 760px; width: 1080px; text-align: center; font-size: 190px; line-height: 1.25; white-space: nowrap; }
+      #bdt-title span { display: inline-block; transform-origin: 50% 100%; }
+      #bdt-sub { position: absolute; left: 0; top: 1040px; width: 1080px; text-align: center; font-size: 84px; line-height: 1.3; white-space: nowrap; }
+      .bdt-wind { fill: none; stroke: #fff; stroke-width: 15px; stroke-linecap: round; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="bdt-root"
+      data-composition-id="blow-dry-title"
+      data-palette="palette-own"
+      data-start="0"
+      data-duration="5"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="3.8"
+    >
+      <section id="bdt-scene" class="clip bdt-all" data-start="0" data-duration="5" data-track-index="0">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true">
+          <path id="bdt-wind-1" class="bdt-wind" d="M430 430C520 380 480 480 600 430S780 380 900 430" />
+          <path id="bdt-wind-2" class="bdt-wind" d="M440 510C540 460 540 560 680 510S880 460 1030 510" />
+          <path id="bdt-wind-3" class="bdt-wind" d="M430 590C500 540 480 640 600 590S760 540 860 590" />
+          <g id="bdt-dryer"><path d="M-40 560L-6 830Q10 870 54 856L92 842Q116 830 108 800L70 560Z" fill="var(--bdt-ink)" /><path d="M-130 510A130 130 0 0 1 0 380H170L220 420V600L170 640H0A130 130 0 0 1 -130 510Z" fill="var(--bdt-accent)" /><path d="M220 440H262V580H220Z" fill="var(--bdt-ink)" /><circle cx="0" cy="510" r="62" fill="var(--bdt-ink)" /><path d="M-34 490H34M-40 510H40M-34 530H34" stroke="var(--bdt-accent)" stroke-width="9" /></g>
+        </svg>
+        <p id="bdt-title">三分钟吹蓬</p>
+        <p id="bdt-sub">不用卷发棒</p>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const root = document.getElementById("bdt-root");
+
+        // Shrinks one-line texts whose replacement is longer than its space; lines given together
+        // keep one size. Widths are estimated from the characters, so no font has to be loaded.
+        function fit(selector, width) {
+          const lines = Array.from(document.querySelectorAll(selector));
+          const sizes = lines.map(function (el) {
+            const ems = Array.from(el.textContent.trim()).reduce(function (sum, c) {
+              return sum + (c > "\u2e7f" ? 1 : /[A-Z@%&]/.test(c) ? 0.72 : c === " " ? 0.28 : 0.6);
+            }, 0);
+            const css = getComputedStyle(el);
+            const size = parseFloat(css.fontSize);
+            return Math.min(size, width / Math.max(ems * (1 + (parseFloat(css.letterSpacing) || 0) / size), 1));
+          });
+          lines.forEach(function (el) {
+            el.style.fontSize = Math.min.apply(null, sizes) + "px";
+          });
+        }
+
+        fit("#bdt-title", 980);
+        fit("#bdt-sub", 900);
+        const title = document.getElementById("bdt-title");
+        const letters = Array.from(title.textContent.trim());
+        title.textContent = "";
+        letters.forEach(function (c, i) {
+          const span = document.createElement("span");
+          span.textContent = c === " " ? "\u00a0" : c;
+          title.appendChild(span);
+          const at = 1.1 + i * (1.1 / letters.length);
+          // Limp and flat to begin with; the wind lifts each letter and it springs upright
+          tl.fromTo(span, { rotation: i % 2 ? 62 : -58, scaleY: 0.55, y: 26, opacity: 0 }, { opacity: 1, duration: 0.25 }, 0.15 + i * 0.05);
+          tl.to(span, { rotation: 0, scaleY: 1, y: 0, duration: 1.1, ease: "elastic.out(1, 0.42)" }, at);
+        });
+        tl.fromTo("#bdt-dryer", { x: -420, rotation: -16, svgOrigin: "20 600" }, { x: 150, rotation: 0, svgOrigin: "20 600", duration: 0.55, ease: "back.out(1.5)" }, 0.45);
+        tl.to("#bdt-dryer", { rotation: 9, svgOrigin: "20 600", duration: 0.55, repeat: 3, yoyo: true, ease: "sine.inOut" }, 1);
+        root.querySelectorAll(".bdt-wind").forEach(function (wind, i) {
+          const length = Math.ceil(wind.getTotalLength());
+          wind.setAttribute("stroke-dasharray", length * 0.55 + " " + length * 1.6);
+          // Two gusts run through the same line
+          tl.fromTo(wind, { strokeDashoffset: length * 0.55 + 12 }, { strokeDashoffset: -length - 12, duration: 0.85, ease: "sine.inOut" }, 0.95 + i * 0.1);
+          tl.fromTo(wind, { strokeDashoffset: length * 0.55 + 12 }, { strokeDashoffset: -length - 12, duration: 0.85, ease: "sine.inOut", immediateRender: false }, 1.9 + i * 0.1);
+        });
+        tl.to("#bdt-dryer", { x: -640, duration: 0.45, ease: "power3.in" }, 3.2);
+        tl.fromTo("#bdt-sub", { opacity: 0, x: -90, skewX: -14 }, { opacity: 1, x: 0, skewX: 0, duration: 0.5, ease: "power4.out" }, 2.6);
+
+        tl.to({}, { duration: 0.01 }, 4.99);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["blow-dry-title"] = tl;
+      })();
+    </script>
+  </body>
+</html>

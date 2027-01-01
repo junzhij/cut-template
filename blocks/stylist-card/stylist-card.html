@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>stylist-card</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #syc-root {
+        --syc-own-ground: #f7efe0;
+        --syc-own-ink: #15171b;
+        --syc-own-accent: #e23a2f;
+        --syc-ground: var(--syc-own-ground);
+        --syc-ink: var(--syc-own-ink);
+        --syc-accent: var(--syc-own-accent);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        color: var(--syc-ink);
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+        font-weight: 700;
+      }
+      #syc-root[data-palette$="-project"] {
+        --syc-ground: var(--ground, var(--syc-own-ground));
+        --syc-ink: var(--ink, var(--syc-own-ink));
+        --syc-accent: var(--accent, var(--syc-own-accent));
+      }
+      :where(#syc-root) * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      .syc-all {
+        position: absolute;
+        inset: 0;
+      }
+      #syc-root { background: var(--syc-ink); }
+      #syc-photo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #syc-name { position: absolute; right: 60px; top: 160px; width: 210px; padding: 36px 0 40px; background: var(--syc-ground); display: flex; flex-direction: column; align-items: center; font-size: 150px; line-height: 1.12; }
+      #syc-name span { display: block; }
+      #syc-foot { position: absolute; left: 60px; top: 1130px; width: 960px; padding: 44px 48px 48px; background: var(--syc-ground); }
+      #syc-role { font-size: 48px; line-height: 1.3; color: var(--syc-accent); white-space: nowrap; }
+      #syc-skills { display: flex; flex-wrap: wrap; gap: 4px 46px; margin-top: 10px; }
+      #syc-skills b { font-size: 72px; line-height: 1.35; white-space: nowrap; }
+      #syc-quote { margin-top: 20px; font-size: 46px; font-weight: 400; line-height: 1.4; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="syc-root"
+      data-composition-id="stylist-card"
+      data-palette="palette-own"
+      data-start="0"
+      data-duration="5.5"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="4"
+    >
+      <section id="syc-scene" class="clip syc-all" data-start="0" data-duration="5.5" data-track-index="0">
+        <img id="syc-photo" src="assets/stylist.webp" alt="" />
+        <p id="syc-name">你的名字</p>
+        <div id="syc-foot">
+          <p id="syc-role">主理人 / 发型师</p>
+          <div id="syc-skills"><b>短发造型</b><b>男士渐层</b><b>自然卷打理</b></div>
+          <p id="syc-quote">先看你怎么生活，再决定怎么剪</p>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const root = document.getElementById("syc-root");
+
+        // Shrinks one-line texts whose replacement is longer than its space; lines given together
+        // keep one size. Widths are estimated from the characters, so no font has to be loaded.
+        function fit(selector, width) {
+          const lines = Array.from(document.querySelectorAll(selector));
+          const sizes = lines.map(function (el) {
+            const ems = Array.from(el.textContent.trim()).reduce(function (sum, c) {
+              return sum + (c > "\u2e7f" ? 1 : /[A-Z@%&]/.test(c) ? 0.72 : c === " " ? 0.28 : 0.6);
+            }, 0);
+            const css = getComputedStyle(el);
+            const size = parseFloat(css.fontSize);
+            return Math.min(size, width / Math.max(ems * (1 + (parseFloat(css.letterSpacing) || 0) / size), 1));
+          });
+          lines.forEach(function (el) {
+            el.style.fontSize = Math.min.apply(null, sizes) + "px";
+          });
+        }
+        function show(selector, at, extra) {
+          tl.fromTo(
+            selector,
+            { opacity: 0, y: 36 },
+            Object.assign({ opacity: 1, y: 0, duration: 0.5, ease: "power4.out" }, extra),
+            at,
+          );
+        }
+
+        const name = document.getElementById("syc-name");
+        const letters = Array.from(name.textContent.trim());
+        name.textContent = "";
+        letters.forEach(function (c) {
+          const span = document.createElement("span");
+          span.textContent = c;
+          name.appendChild(span);
+        });
+        name.style.fontSize = Math.min(150, 820 / letters.length) + "px";
+        fit("#syc-skills b", 430);
+        fit("#syc-quote", 860);
+        tl.fromTo("#syc-photo", { scale: 1.14 }, { scale: 1, duration: 5.4, ease: "power2.out" }, 0);
+        tl.fromTo("#syc-name", { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.7, ease: "expo.out" }, 0.4);
+        tl.fromTo("#syc-name span", { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out", stagger: 0.08 }, 0.55);
+        tl.fromTo("#syc-foot", { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 0.6, ease: "expo.out" }, 1.2);
+        show("#syc-role", 1.45);
+        show("#syc-skills b", 1.65, { stagger: 0.16 });
+        show("#syc-quote", 2.3);
+
+        tl.to({}, { duration: 0.01 }, 5.49);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["stylist-card"] = tl;
+      })();
+    </script>
+  </body>
+</html>

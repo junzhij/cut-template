@@ -9,14 +9,81 @@
 | [数据论证](blocks/data-argument) | 16:9，10 秒 | 大数字、柱状图、重点标注、结论 |
 | [人物定格登场](blocks/person-freeze-intro) | 9:16，2.6 秒 | 人物停在一帧，墙变品牌色，人带白边站出来报身份；自带通用人物占位 |
 
-前三个模板是示例内容加纯动画，质感还没有打磨，都带「仅供参考」标签：借鉴节奏、构图和做法，用自己的实拍素材重做。「人物定格登场」用实拍试过，换上自己的两张图就能直接用。
+「人物定格登场」用实拍试过，换上自己的两张图就能直接用，不属于「仅供参考」。
 
-| 做法 | 需要 | 内容 |
+### 理发工作室
+
+这一组仅供参考：纯动画示例，没有实拍画面，适合借鉴节奏和编排，不建议原样用作成片。30 个模板都是 9:16（1080×1920）。画面下方留出字幕位置；讲解类模板背景透明，叠在实拍视频上使用。
+
+| 模板 | 时长 | 内容 |
 | --- | --- | --- |
-| [字幕穿过人物](recipes/text-behind-person) | 人物实拍、抠像 | 大字从人物身后平移经过，中段变慢 |
-| [人物定格抠像登场](recipes/freeze-cutout-intro) | 人物实拍、抠像 | 停在最好的一帧，墙变品牌色，人物带白边站出来报身份，再接回原视频 |
+| [发型走向手绘线](blocks/hair-flow-lines) | 7 秒 | 画面压暗后，用红色和米白色的手绘线画出两侧头发的走向，并配上两句讲解 |
+| [脸型分析](blocks/face-shape-analysis) | 7.5 秒 | 沿脸颊画出轮廓，用箭头标出宽窄和高低，再给出“别往上堆、宽度留两侧”这样的结论 |
+| [问题圈画](blocks/hair-problem-marks) | 7.5 秒 | 用红圈、括号线和编号依次指出现在这个发型的三个问题 |
+| [修剪长度标线](blocks/hair-length-lines) | 6.5 秒 | 剪刀沿虚线走过，标出头顶、刘海和两侧分别留到哪里 |
+| [细节放大镜](blocks/hair-detail-zoom) | 5 秒 | 从头发上的一个小圈拉出圆形放大镜，展示纹理、层次或发色的细节照片 |
+| [换什么发型](blocks/hairstyle-picks) | 6 秒 | 四张参考发型从四角飞入围住人物，中间打出问题，最后选中其中一张 |
+| [参考图飞入](blocks/reference-card) | 4.5 秒 | 一张参考图从过曝模糊中显影，红圈标出重点，箭头指向它，配一句“像这样” |
+| [染发色卡](blocks/hair-color-swatches) | 6.5 秒 | 一把发束色卡像扇子一样展开，选中的颜色抽出来，并说明漂发次数和掉色后的样子 |
+| [前后对比滑动](blocks/before-after-slider) | 6.5 秒 | 分界线从左扫到右再回到中间，同一个位置对比剪前和剪后 |
+| [变身卡点闪白](blocks/makeover-flash) | 4.5 秒 | 取景框收紧，节拍三连闪，快门闪白后换成改造后的画面，打出结果标题 |
+| [剪刀剪开转场](blocks/scissors-cut) | 3 秒 | 一张纸盖住画面，剪刀沿中线剪开，两半落下，露出下一个镜头 |
+| [人物两侧大字](blocks/side-keywords) | 7.5 秒 | 三组花字连用：大字从人物身后弹到两边、竖排词贴在一侧、黄色标题压在头顶 |
+| [弹幕和内心独白](blocks/inner-voice) | 6.5 秒 | 几条弹幕从右往左滚过，随后画面压暗，括号里冒出一句内心独白 |
+| [发质血条](blocks/hair-meter) | 6 秒 | 游戏血条的样子，用像素心一格格显示发量、受损程度和打理难度，最后给一句结论 |
+| [价目表](blocks/salon-price-menu) | 7 秒 | 深色价目板，虚线把项目连到价格，逐行出现，最后用手绘红圈圈出主推项目 |
+| [服务流程和用时](blocks/salon-service-steps) | 7.5 秒 | 理发店灯柱条纹从上往下生长，经过每一步，显示名称和分钟数，最后给出总时长 |
+| [发型师名片](blocks/stylist-card) | 5.5 秒 | 发型师照片铺满画面，名字竖排从上落下，底部依次列出擅长项目 |
+| [顾客评价](blocks/client-review) | 6 秒 | 五颗星依次点亮，顾客原话逐行出现，关键一句用荧光笔划过 |
+| [限时优惠券](blocks/salon-coupon) | 6 秒 | 优惠券滑入，剪刀沿虚线剪下票根，票根掉落，露出领取方式 |
+| [回家打理三步](blocks/hair-care-tips) | 9 秒 | 吹风机、发蜡、梳子三个线条图标依次一笔画成，配上大编号和做法 |
+| [发型维持周期](blocks/haircut-cycle) | 6.5 秒 | 五束头发按周数越长越长，碰到“该修了”的红线，提醒什么时候回来补剪 |
+| [适合谁、不适合谁](blocks/hairstyle-fit-list) | 7 秒 | 画面上下分成两半，上面逐条打勾列出适合的人，下面逐条打叉列出不适合的人 |
+| [到店信息和预约](blocks/salon-visit-info) | 6.5 秒 | 街道线条画成一张小地图，定位针落下，随后列出地址、营业时间和预约方式 |
+| [工作室片尾](blocks/salon-logo-outro) | 4.5 秒 | 店名被一刀剪开错位，再合回原处，灯柱条纹从下方划过，留下一句口号 |
+| [头部分区俯视图](blocks/head-section-map) | 8 秒 | 从头顶往下看，分区线把头发分成四块并依次上色，说明每一块怎么处理 |
+| [推子号数渐层尺](blocks/fade-guard-scale) | 7 秒 | 侧面头像上，推子从脖子往上走，留下由短到长的渐层，每一段标出留发长度 |
+| [碎发落成标题](blocks/falling-hair-title) | 6 秒 | 剪下的碎发从上方飘落，越积越多，聚成一句两行标题，最后被刷子扫掉 |
+| [吹风机吹开标题](blocks/blow-dry-title) | 5 秒 | 吹风机从左侧进来，热风扫过，东倒西歪的字被依次吹直立正，变成标题 |
+| [擦镜子揭晓](blocks/mirror-wipe-reveal) | 5.5 秒 | 镜面蒙着水汽，手擦过三下，露出改造后的样子，水珠顺着镜子流下 |
+| [理发椅转身揭晓](blocks/chair-spin-reveal) | 5.5 秒 | 理发椅越转越快，再慢慢停下，转过来时照片已经从剪前换成剪后 |
 
-「做法」是写给 Agent 的文字步骤，用于光靠代码说不清的效果，没有可以直接插入的画面。
+### 各行业通用
+
+同样仅供参考。都是 9:16（1080×1920）。「电梯到层转场」背景透明，叠在两个镜头的剪辑点上。
+
+| 模板 | 时长 | 内容 |
+| --- | --- | --- |
+| [搜索框提问](blocks/search-box-question) | 6 秒 | 搜索框里逐字打出问题，联想词一条条掉下来，最后选中今天要讲的那一条 |
+| [划掉常识](blocks/myth-strike) | 6 秒 | 一句大家相信的话被粗笔划掉、往下沉，新的说法重重落在上面 |
+| [跟读高亮](blocks/read-along-highlight) | 8 秒 | 整段话先以淡色铺满画面，读到哪个字哪个字亮起，重点一行换成强调色并放大 |
+| [小人点阵比例](blocks/people-dots-ratio) | 6.5 秒 | 一百个小人排成方阵，其中一部分依次变色跳起，大数字同步数上去 |
+| [硬币堆高比花费](blocks/coin-stack-compare) | 6.5 秒 | 硬币一枚枚落下，左右两摞越堆越高，最后量出差价 |
+| [天平称重二选一](blocks/balance-scale-choice) | 8 秒 | 两边轮流放上理由，天平来回倾斜，最后停在更重的一边 |
+| [地铁线路图讲流程](blocks/metro-line-steps) | 8.5 秒 | 步骤变成地铁站点，列车沿线路开过去，每到一站亮起名称和说明 |
+| [分层拆解](blocks/layer-explode) | 7.5 秒 | 一件物品沿垂直方向拆成四层悬浮，逐层标出名称，最后重新合上 |
+| [聊天记录放大一句](blocks/chat-proof) | 7.5 秒 | 聊天消息逐条弹出，讲到关键一句时其余变淡，这一句放大到画面中间 |
+| [小票算账](blocks/receipt-math) | 7 秒 | 小票从出纸口往上逐行打印，合计被划掉，盖上到手价 |
+| [电梯到层转场](blocks/elevator-floors) | 3.6 秒 | 电梯门合上，楼层数字跳动，到站后门打开就是下一个画面 |
+| [二选一投票片尾](blocks/vote-split-ending) | 6 秒 | 画面斜着分成两半，两个选项互相推挤，最后停在中间，请观众在评论区选一边 |
+
+### 来自 HeyGen
+
+仅供参考。改编自 [HeyGen HyperFrames](https://github.com/heygen-com/hyperframes) 0.10.85（Apache-2.0），改成了 9:16 竖屏、中文和可改参数。动作本身来自 HeyGen，版权说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+| 模板 | 时长 | 原组件 |
+| --- | --- | --- |
+| [幕布揭晓（HeyGen）](blocks/heygen-curtain-reveal) | 4 秒 | curtain-reveal |
+| [撕纸换画面（HeyGen）](blocks/heygen-torn-paper-rip) | 2.4 秒 | torn-paper-rip |
+| [墨迹晕开店名（HeyGen）](blocks/heygen-ink-bleed-reveal) | 4.5 秒 | ink-bleed-reveal |
+| [网点换画面（HeyGen）](blocks/heygen-halftone-dissolve) | 3.2 秒 | halftone-dissolve |
+| [碎纸拼贴揭晓（HeyGen）](blocks/heygen-paper-collage-reveal) | 3.6 秒 | paper-collage-reveal |
+| [灯光扫过亮相（HeyGen）](blocks/heygen-light-sweep-pass) | 4.5 秒 | light-sweep-pass |
+| [焦点切换对比（HeyGen）](blocks/heygen-focus-rack) | 4 秒 | focus-rack |
+| [圆形镜头揭晓（HeyGen）](blocks/heygen-iris-reveal) | 3 秒 | iris-reveal |
+| [照片叠牌轮播（HeyGen）](blocks/heygen-spring-stack-shuffle) | 5.5 秒 | spring-stack-shuffle |
+| [甩镜转场（HeyGen）](blocks/heygen-whip-pan-cut) | 1.6 秒 | whip-pan-cut |
+| [一字换一词（HeyGen）](blocks/heygen-kinetic-type-swap) | 4.5 秒 | kinetic-type-swap |
 
 ## 使用
 
@@ -43,7 +110,7 @@
 - 每个参数的默认值在页面里只能出现一次，Cut 的参数面板靠它找到要改的位置。
 - 横屏和竖屏做成两个模板，模板之间不互相依赖。
 
-`product-launch-hero` 的截图和 `talking-head-pack` 的人物都是为本仓库画的示例，源文件在 `scripts/art/`，用 `npm run previews -- --art` 重新生成。`person-freeze-intro` 的通用人物也是画出来的，不是真人，源文件是 `scripts/art/mannequin.html`。
+`product-launch-hero` 的截图和 `talking-head-pack` 的人物都是为本仓库画的示例，源文件在 `scripts/art/`，用 `npm run previews -- --art` 重新生成。理发模板里的人物也是画出来的示例，不是真人，用 `npm run previews -- --salon` 重新生成；换成自己店里的照片再发布。`person-freeze-intro` 的通用人物也是画出来的，源文件是 `scripts/art/mannequin.html`。
 
 ### 「仅供参考」标签
 

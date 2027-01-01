@@ -1,0 +1,115 @@
+{
+  "name": "hair-length-lines",
+  "type": "hyperframes:block",
+  "title": "修剪长度标线",
+  "description": "剪刀沿虚线走过，标出头顶、刘海和两侧分别留到哪里。适合讲解修剪长度、给发型师看的沟通图。",
+  "tags": [
+    "仅供参考",
+    "理发",
+    "美发",
+    "发型",
+    "竖屏",
+    "发型讲解",
+    "修剪",
+    "透明叠加",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 6.5,
+  "params": [
+    {
+      "key": "headX",
+      "label": "眉心横向位置",
+      "type": "number",
+      "default": "540",
+      "min": 0,
+      "max": 1080,
+      "step": 1
+    },
+    {
+      "key": "headY",
+      "label": "眉心纵向位置",
+      "type": "number",
+      "default": "702",
+      "min": 0,
+      "max": 1920,
+      "step": 1
+    },
+    {
+      "key": "headWidth",
+      "label": "脸的宽度",
+      "type": "number",
+      "default": "438",
+      "min": 100,
+      "max": 1000,
+      "step": 1
+    },
+    {
+      "key": "top",
+      "label": "头顶说明",
+      "type": "text",
+      "default": "头顶留 6 厘米"
+    },
+    {
+      "key": "front",
+      "label": "刘海说明",
+      "type": "text",
+      "default": "刘海到眉峰"
+    },
+    {
+      "key": "side",
+      "label": "两侧说明",
+      "type": "text",
+      "default": "两侧推到耳上"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#e8262b"
+    },
+    {
+      "key": "ground",
+      "label": "虚线颜色",
+      "type": "color",
+      "default": "#fff6e0"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "hair-length-lines.html",
+      "target": "compositions/hair-length-lines.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/hair-length-lines/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "name": "metro-line-steps",
+  "type": "hyperframes:block",
+  "title": "地铁线路图讲流程",
+  "description": "步骤变成地铁站点，列车沿线路开过去，每到一站亮起名称和说明。适合讲流程、合作步骤和计划路线。",
+  "tags": [
+    "仅供参考",
+    "通用",
+    "竖屏",
+    "流程",
+    "步骤",
+    "教程",
+    "路线",
+    "计划",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 8.5,
+  "params": [
+    {
+      "key": "title",
+      "label": "标题",
+      "type": "text",
+      "default": "四站就到"
+    },
+    {
+      "key": "step1",
+      "label": "第一站",
+      "type": "text",
+      "default": "告诉我们需求"
+    },
+    {
+      "key": "note1",
+      "label": "第一站说明",
+      "type": "text",
+      "default": "说清楚用在哪里"
+    },
+    {
+      "key": "step2",
+      "label": "第二站",
+      "type": "text",
+      "default": "当天给方案"
+    },
+    {
+      "key": "note2",
+      "label": "第二站说明",
+      "type": "text",
+      "default": "附报价和工期"
+    },
+    {
+      "key": "step3",
+      "label": "第三站",
+      "type": "text",
+      "default": "确认后开工"
+    },
+    {
+      "key": "note3",
+      "label": "第三站说明",
+      "type": "text",
+      "default": "每天发进度"
+    },
+    {
+      "key": "step4",
+      "label": "第四站",
+      "type": "text",
+      "default": "验收交付"
+    },
+    {
+      "key": "note4",
+      "label": "第四站说明",
+      "type": "text",
+      "default": "不满意就改"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#0a7d5a"
+    },
+    {
+      "key": "ground",
+      "label": "背景色",
+      "type": "color",
+      "default": "#f5f5f0"
+    },
+    {
+      "key": "ink",
+      "label": "文字色",
+      "type": "color",
+      "default": "#1a1c20"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "metro-line-steps.html",
+      "target": "compositions/metro-line-steps.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/metro-line-steps/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "name": "hair-problem-marks",
+  "type": "hyperframes:block",
+  "title": "问题圈画",
+  "description": "用红圈、括号线和编号依次指出现在这个发型的三个问题。适合理发改造视频的开头分析。",
+  "tags": [
+    "仅供参考",
+    "理发",
+    "美发",
+    "发型",
+    "竖屏",
+    "发型讲解",
+    "手绘标注",
+    "透明叠加",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 7.5,
+  "params": [
+    {
+      "key": "headX",
+      "label": "眉心横向位置",
+      "type": "number",
+      "default": "540",
+      "min": 0,
+      "max": 1080,
+      "step": 1
+    },
+    {
+      "key": "headY",
+      "label": "眉心纵向位置",
+      "type": "number",
+      "default": "702",
+      "min": 0,
+      "max": 1920,
+      "step": 1
+    },
+    {
+      "key": "headWidth",
+      "label": "脸的宽度",
+      "type": "number",
+      "default": "438",
+      "min": 100,
+      "max": 1000,
+      "step": 1
+    },
+    {
+      "key": "problem1",
+      "label": "问题一",
+      "type": "text",
+      "default": "刘海盖住眉眼"
+    },
+    {
+      "key": "problem2",
+      "label": "问题二",
+      "type": "text",
+      "default": "两侧太厚"
+    },
+    {
+      "key": "problem3",
+      "label": "问题三",
+      "type": "text",
+      "default": "头顶没有高度"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#e8262b"
+    },
+    {
+      "key": "ground",
+      "label": "辅助线颜色",
+      "type": "color",
+      "default": "#fff6e0"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "hair-problem-marks.html",
+      "target": "compositions/hair-problem-marks.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/hair-problem-marks/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

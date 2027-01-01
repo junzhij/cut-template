@@ -1,0 +1,72 @@
+{
+  "name": "heygen-light-sweep-pass",
+  "type": "hyperframes:block",
+  "title": "灯光扫过亮相（HeyGen）",
+  "description": "暗下来的画面里，一道光斜着扫过，照片随之提亮，标题出现。适合产品和作品亮相。改编自 HeyGen HyperFrames 的 light-sweep-pass。",
+  "tags": [
+    "仅供参考",
+    "HeyGen",
+    "HyperFrames",
+    "通用",
+    "竖屏",
+    "产品",
+    "灯光",
+    "亮相",
+    "质感"
+  ],
+  "author": "HeyGen",
+  "license": "Apache-2.0",
+  "source": {
+    "name": "HeyGen HyperFrames",
+    "item": "light-sweep-pass",
+    "version": "0.10.85",
+    "url": "https://github.com/heygen-com/hyperframes/tree/v0.10.85/registry/components/light-sweep-pass",
+    "adaptedBy": "junzhij"
+  },
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 4.5,
+  "params": [
+    {
+      "key": "photo",
+      "label": "照片",
+      "type": "text",
+      "default": "assets/photo.webp"
+    },
+    {
+      "key": "text",
+      "label": "标题",
+      "type": "text",
+      "default": "细节自己会说话"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#ffc46b"
+    }
+  ],
+  "files": [
+    {
+      "path": "heygen-light-sweep-pass.html",
+      "target": "compositions/heygen-light-sweep-pass.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "assets/photo.webp",
+      "target": "compositions/heygen-light-sweep-pass/assets/photo.webp",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/heygen-light-sweep-pass/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

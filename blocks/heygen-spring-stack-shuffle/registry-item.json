@@ -1,0 +1,106 @@
+{
+  "name": "heygen-spring-stack-shuffle",
+  "type": "hyperframes:block",
+  "title": "照片叠牌轮播（HeyGen）",
+  "description": "四张照片叠成一摞，后面的依次甩到最前面，像洗牌。适合作品集、发型图册和案例展示。改编自 HeyGen HyperFrames 的 spring-stack-shuffle。",
+  "tags": [
+    "仅供参考",
+    "HeyGen",
+    "HyperFrames",
+    "理发",
+    "通用",
+    "竖屏",
+    "作品集",
+    "照片",
+    "案例",
+    "轮播"
+  ],
+  "author": "HeyGen",
+  "license": "Apache-2.0",
+  "source": {
+    "name": "HeyGen HyperFrames",
+    "item": "spring-stack-shuffle",
+    "version": "0.10.85",
+    "url": "https://github.com/heygen-com/hyperframes/tree/v0.10.85/registry/components/spring-stack-shuffle",
+    "adaptedBy": "junzhij"
+  },
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 5.5,
+  "params": [
+    {
+      "key": "photo1",
+      "label": "照片一",
+      "type": "text",
+      "default": "assets/work-1.webp"
+    },
+    {
+      "key": "photo2",
+      "label": "照片二",
+      "type": "text",
+      "default": "assets/work-2.webp"
+    },
+    {
+      "key": "photo3",
+      "label": "照片三",
+      "type": "text",
+      "default": "assets/work-3.webp"
+    },
+    {
+      "key": "photo4",
+      "label": "照片四",
+      "type": "text",
+      "default": "assets/work-4.webp"
+    },
+    {
+      "key": "text",
+      "label": "标题",
+      "type": "text",
+      "default": "最近剪的几个头"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#ff9f1c"
+    }
+  ],
+  "files": [
+    {
+      "path": "heygen-spring-stack-shuffle.html",
+      "target": "compositions/heygen-spring-stack-shuffle.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "assets/work-1.webp",
+      "target": "compositions/heygen-spring-stack-shuffle/assets/work-1.webp",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "assets/work-2.webp",
+      "target": "compositions/heygen-spring-stack-shuffle/assets/work-2.webp",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "assets/work-3.webp",
+      "target": "compositions/heygen-spring-stack-shuffle/assets/work-3.webp",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "assets/work-4.webp",
+      "target": "compositions/heygen-spring-stack-shuffle/assets/work-4.webp",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/heygen-spring-stack-shuffle/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

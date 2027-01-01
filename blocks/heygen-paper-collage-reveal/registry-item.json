@@ -1,0 +1,66 @@
+{
+  "name": "heygen-paper-collage-reveal",
+  "type": "hyperframes:block",
+  "title": "碎纸拼贴揭晓（HeyGen）",
+  "description": "六块手撕纸片盖住画面，一块块飞走，露出照片和标题。适合手账风开场、揭晓和作品展示。改编自 HeyGen HyperFrames 的 paper-collage-reveal。",
+  "tags": [
+    "仅供参考",
+    "HeyGen",
+    "HyperFrames",
+    "通用",
+    "竖屏",
+    "揭晓",
+    "拼贴",
+    "手账",
+    "开场"
+  ],
+  "author": "HeyGen",
+  "license": "Apache-2.0",
+  "source": {
+    "name": "HeyGen HyperFrames",
+    "item": "paper-collage-reveal",
+    "version": "0.10.85",
+    "url": "https://github.com/heygen-com/hyperframes/tree/v0.10.85/registry/components/paper-collage-reveal",
+    "adaptedBy": "junzhij"
+  },
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 3.6,
+  "params": [
+    {
+      "key": "photo",
+      "label": "照片",
+      "type": "text",
+      "default": "assets/photo.webp"
+    },
+    {
+      "key": "text",
+      "label": "标题",
+      "type": "text",
+      "default": "今天想通一件事"
+    }
+  ],
+  "files": [
+    {
+      "path": "heygen-paper-collage-reveal.html",
+      "target": "compositions/heygen-paper-collage-reveal.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "assets/photo.webp",
+      "target": "compositions/heygen-paper-collage-reveal/assets/photo.webp",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/heygen-paper-collage-reveal/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

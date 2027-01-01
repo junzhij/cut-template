@@ -1,0 +1,136 @@
+{
+  "name": "receipt-math",
+  "type": "hyperframes:block",
+  "title": "小票算账",
+  "description": "小票从出纸口往上逐行打印，合计被划掉，盖上到手价。适合讲套餐划算在哪里、费用明细和活动优惠。",
+  "tags": [
+    "仅供参考",
+    "通用",
+    "竖屏",
+    "促销",
+    "价格",
+    "小票",
+    "优惠",
+    "套餐",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 7,
+  "params": [
+    {
+      "key": "title",
+      "label": "标题",
+      "type": "text",
+      "default": "一起买省多少"
+    },
+    {
+      "key": "item1",
+      "label": "第一项",
+      "type": "text",
+      "default": "单买主机"
+    },
+    {
+      "key": "price1",
+      "label": "第一项价格",
+      "type": "text",
+      "default": "¥899"
+    },
+    {
+      "key": "item2",
+      "label": "第二项",
+      "type": "text",
+      "default": "单买配件"
+    },
+    {
+      "key": "price2",
+      "label": "第二项价格",
+      "type": "text",
+      "default": "¥299"
+    },
+    {
+      "key": "item3",
+      "label": "第三项",
+      "type": "text",
+      "default": "上门安装"
+    },
+    {
+      "key": "price3",
+      "label": "第三项价格",
+      "type": "text",
+      "default": "¥150"
+    },
+    {
+      "key": "total",
+      "label": "原价合计",
+      "type": "text",
+      "default": "¥1348"
+    },
+    {
+      "key": "final",
+      "label": "到手价",
+      "type": "text",
+      "default": "¥999"
+    },
+    {
+      "key": "saved",
+      "label": "印章文字",
+      "type": "text",
+      "default": "省 ¥349"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#e63946"
+    },
+    {
+      "key": "ground",
+      "label": "背景色",
+      "type": "color",
+      "default": "#2b59c3"
+    },
+    {
+      "key": "ink",
+      "label": "小票文字色",
+      "type": "color",
+      "default": "#1a1d24"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "receipt-math.html",
+      "target": "compositions/receipt-math.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/receipt-math/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}
