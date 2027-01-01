@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>hairstyle-fit-list</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #hfi-root {
+        --hfi-own-ground: #f6f1e4;
+        --hfi-own-ink: #1b2228;
+        --hfi-own-accent: #e5432f;
+        --hfi-ground: var(--hfi-own-ground);
+        --hfi-ink: var(--hfi-own-ink);
+        --hfi-accent: var(--hfi-own-accent);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        color: var(--hfi-ink);
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+        font-weight: 700;
+      }
+      #hfi-root[data-palette$="-project"] {
+        --hfi-ground: var(--ground, var(--hfi-own-ground));
+        --hfi-ink: var(--ink, var(--hfi-own-ink));
+        --hfi-accent: var(--accent, var(--hfi-own-accent));
+      }
+      :where(#hfi-root) * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      .hfi-all {
+        position: absolute;
+        inset: 0;
+      }
+      #hfi-root svg {
+        position: absolute;
+        overflow: visible;
+      }
+      #hfi-root { background: var(--hfi-ground); }
+      .hfi-half { position: absolute; left: 0; width: 1080px; height: 960px; padding: 190px 80px 0; }
+      #hfi-half-1 { top: 0; color: var(--hfi-ink); background: var(--hfi-ground); }
+      #hfi-half-2 { top: 960px; padding-top: 70px; color: var(--hfi-ground); background: var(--hfi-ink); }
+      .hfi-head { font-size: 150px; line-height: 1.2; white-space: nowrap; }
+      .hfi-row { position: relative; display: flex; align-items: center; gap: 30px; height: 128px; }
+      .hfi-row svg { position: relative !important; flex: none; fill: none; stroke: currentColor; stroke-width: 13px; stroke-linecap: round; stroke-linejoin: round; }
+      #hfi-half-2 svg { stroke: var(--hfi-accent); }
+      .hfi-row b { font-size: 76px; line-height: 1.2; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="hfi-root"
+      data-composition-id="hairstyle-fit-list"
+      data-palette="palette-own"
+      data-start="0"
+      data-duration="7"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="6"
+    >
+      <section id="hfi-scene" class="clip hfi-all" data-start="0" data-duration="7" data-track-index="0">
+        <div id="hfi-half-1" class="hfi-half">
+          <p id="hfi-head-1" class="hfi-head">适合剪</p>
+          <div id="hfi-yes-1" class="hfi-row"><svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><path id="hfi-yes-1-mark" d="M12 42L30 60L66 18" /></svg><b>发量偏多</b></div>
+          <div id="hfi-yes-2" class="hfi-row"><svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><path id="hfi-yes-2-mark" d="M12 42L30 60L66 18" /></svg><b>脸型偏长</b></div>
+          <div id="hfi-yes-3" class="hfi-row"><svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><path id="hfi-yes-3-mark" d="M12 42L30 60L66 18" /></svg><b>早上没时间吹</b></div>
+        </div>
+        <div id="hfi-half-2" class="hfi-half">
+          <p id="hfi-head-2" class="hfi-head">先别剪</p>
+          <div id="hfi-no-1" class="hfi-row"><svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><path id="hfi-no-1-mark" d="M16 16L60 60M60 16L16 60" /></svg><b>发质很软很塌</b></div>
+          <div id="hfi-no-2" class="hfi-row"><svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><path id="hfi-no-2-mark" d="M16 16L60 60M60 16L16 60" /></svg><b>想留长的人</b></div>
+          <div id="hfi-no-3" class="hfi-row"><svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><path id="hfi-no-3-mark" d="M16 16L60 60M60 16L16 60" /></svg><b>额头介意露出来</b></div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const root = document.getElementById("hfi-root");
+
+        // Shrinks one-line texts whose replacement is longer than its space; lines given together
+        // keep one size. Widths are estimated from the characters, so no font has to be loaded.
+        function fit(selector, width) {
+          const lines = Array.from(document.querySelectorAll(selector));
+          const sizes = lines.map(function (el) {
+            const ems = Array.from(el.textContent.trim()).reduce(function (sum, c) {
+              return sum + (c > "\u2e7f" ? 1 : /[A-Z@%&]/.test(c) ? 0.72 : c === " " ? 0.28 : 0.6);
+            }, 0);
+            const css = getComputedStyle(el);
+            const size = parseFloat(css.fontSize);
+            return Math.min(size, width / Math.max(ems * (1 + (parseFloat(css.letterSpacing) || 0) / size), 1));
+          });
+          lines.forEach(function (el) {
+            el.style.fontSize = Math.min.apply(null, sizes) + "px";
+          });
+        }
+        function show(selector, at, extra) {
+          tl.fromTo(
+            selector,
+            { opacity: 0, y: 36 },
+            Object.assign({ opacity: 1, y: 0, duration: 0.5, ease: "power4.out" }, extra),
+            at,
+          );
+        }
+
+        fit(".hfi-head", 900);
+        fit(".hfi-row b", 810);
+        function list(kind, at) {
+          [1, 2, 3].forEach(function (n, i) {
+            const t = at + i * 0.55;
+            const mark = document.getElementById("hfi-" + kind + "-" + n + "-mark");
+            const length = Math.ceil(mark.getTotalLength());
+            // A cross is one path with two strokes, so each stroke gets half of the length
+            const dash = kind === "no" ? length / 2 : length;
+            mark.setAttribute("stroke-dasharray", dash + " " + (dash + 30));
+            tl.fromTo(mark, { strokeDashoffset: dash + 15 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, t);
+            tl.fromTo("#hfi-" + kind + "-" + n + " b", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power4.out" }, t + 0.1);
+          });
+        }
+        show("#hfi-head-1", 0.15);
+        list("yes", 0.6);
+        tl.fromTo("#hfi-half-2", { y: 970 }, { y: 0, duration: 0.6, ease: "expo.out" }, 2.6);
+        show("#hfi-head-2", 2.85);
+        list("no", 3.3);
+
+        tl.to({}, { duration: 0.01 }, 6.99);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["hairstyle-fit-list"] = tl;
+      })();
+    </script>
+  </body>
+</html>

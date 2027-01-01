@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>side-keywords</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #skw-root {
+        --skw-own-ground: #fff6e0;
+        --skw-own-ink: #17130f;
+        --skw-own-accent: #ffe14a;
+        --skw-ground: var(--skw-own-ground);
+        --skw-ink: var(--skw-own-ink);
+        --skw-accent: var(--skw-own-accent);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        color: #fff;
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+        font-weight: 700;
+      }
+      #skw-root[data-palette$="-project"] {
+        --skw-accent: var(--accent, var(--skw-own-accent));
+      }
+      :where(#skw-root) * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      .skw-all {
+        position: absolute;
+        inset: 0;
+      }
+      .skw-big { position: absolute; font-size: 300px; line-height: 1; white-space: nowrap; -webkit-text-stroke: 5px #fff; text-shadow: 0 16px 34px rgba(0, 0, 0, 0.42); }
+      #skw-left { left: 30px; top: 830px; }
+      #skw-right { right: 30px; top: 830px; }
+      #skw-side { position: absolute; left: 70px; top: 330px; display: flex; flex-direction: column; font-size: 190px; line-height: 1.08; }
+      #skw-side span { display: block; text-align: center; -webkit-text-stroke: 4px #fff; text-shadow: 0 12px 28px rgba(0, 0, 0, 0.42); }
+      #skw-title { position: absolute; left: 0; top: 190px; width: 1080px; text-align: center; font-size: 180px; line-height: 1.15; white-space: nowrap; color: var(--skw-accent); -webkit-text-stroke: 20px rgba(20, 14, 14, 0.9); paint-order: stroke fill; }
+      #skw-title span { display: inline-block; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="skw-root"
+      data-composition-id="side-keywords"
+      data-palette="palette-own"
+      data-start="0"
+      data-duration="7.5"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="1.6"
+    >
+      <section id="skw-scene" class="clip skw-all" data-start="0" data-duration="7.5" data-track-index="0">
+        <p id="skw-left" class="skw-big">蓬</p>
+        <p id="skw-right" class="skw-big">松</p>
+        <p id="skw-side">显脸小</p>
+        <p id="skw-title">三天不塌</p>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const root = document.getElementById("skw-root");
+
+        // Shrinks one-line texts whose replacement is longer than its space; lines given together
+        // keep one size. Widths are estimated from the characters, so no font has to be loaded.
+        function fit(selector, width) {
+          const lines = Array.from(document.querySelectorAll(selector));
+          const sizes = lines.map(function (el) {
+            const ems = Array.from(el.textContent.trim()).reduce(function (sum, c) {
+              return sum + (c > "\u2e7f" ? 1 : /[A-Z@%&]/.test(c) ? 0.72 : c === " " ? 0.28 : 0.6);
+            }, 0);
+            const css = getComputedStyle(el);
+            const size = parseFloat(css.fontSize);
+            return Math.min(size, width / Math.max(ems * (1 + (parseFloat(css.letterSpacing) || 0) / size), 1));
+          });
+          lines.forEach(function (el) {
+            el.style.fontSize = Math.min.apply(null, sizes) + "px";
+          });
+        }
+
+        fit(".skw-big", 300);
+        fit("#skw-title", 960);
+        function split(id) {
+          const el = document.getElementById(id);
+          const text = el.textContent.trim();
+          el.textContent = "";
+          Array.from(text).forEach(function (c) {
+            const span = document.createElement("span");
+            span.textContent = c === " " ? "\u00a0" : c;
+            el.appendChild(span);
+          });
+          return el.children.length;
+        }
+        const rows = split("skw-side");
+        document.getElementById("skw-side").style.fontSize = Math.min(190, 860 / rows) + "px";
+        split("skw-title");
+        // Out from behind the head, past the spot, and back
+        tl.fromTo("#skw-left", { x: 360, scale: 0.3, rotation: 14, opacity: 0 }, { x: 0, scale: 1, rotation: -5, opacity: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.2);
+        tl.fromTo("#skw-right", { x: -360, scale: 0.3, rotation: -14, opacity: 0 }, { x: 0, scale: 1, rotation: 5, opacity: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.27);
+        tl.to("#skw-left", { x: 360, scale: 0.3, opacity: 0, duration: 0.22, ease: "power3.in" }, 2.2);
+        tl.to("#skw-right", { x: -360, scale: 0.3, opacity: 0, duration: 0.22, ease: "power3.in" }, 2.2);
+        tl.fromTo("#skw-side span", { opacity: 0, scale: 2.1 }, { opacity: 1, scale: 1, duration: 0.24, ease: "power4.out", stagger: 0.13 }, 2.7);
+        tl.to("#skw-side", { opacity: 0, x: -60, duration: 0.2, ease: "power2.in" }, 4.7);
+        tl.fromTo("#skw-title span", { opacity: 0, y: 90, rotation: 12 }, { opacity: 1, y: 0, rotation: 0, duration: 0.42, ease: "back.out(2.2)", stagger: 0.07 }, 5.1);
+        tl.to("#skw-title", { opacity: 0, duration: 0.2 }, 7.25);
+
+        tl.to({}, { duration: 0.01 }, 7.49);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["side-keywords"] = tl;
+      })();
+    </script>
+  </body>
+</html>

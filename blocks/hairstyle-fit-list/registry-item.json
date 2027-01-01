@@ -1,0 +1,124 @@
+{
+  "name": "hairstyle-fit-list",
+  "type": "hyperframes:block",
+  "title": "适合谁、不适合谁",
+  "description": "画面上下分成两半，上面逐条打勾列出适合的人，下面逐条打叉列出不适合的人。适合帮观众判断要不要剪。",
+  "tags": [
+    "理发",
+    "美发",
+    "发型",
+    "竖屏",
+    "适合人群",
+    "清单",
+    "避坑",
+    "门店宣传",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 7,
+  "params": [
+    {
+      "key": "head1",
+      "label": "上半标题",
+      "type": "text",
+      "default": "适合剪"
+    },
+    {
+      "key": "yes1",
+      "label": "适合一",
+      "type": "text",
+      "default": "发量偏多"
+    },
+    {
+      "key": "yes2",
+      "label": "适合二",
+      "type": "text",
+      "default": "脸型偏长"
+    },
+    {
+      "key": "yes3",
+      "label": "适合三",
+      "type": "text",
+      "default": "早上没时间吹"
+    },
+    {
+      "key": "head2",
+      "label": "下半标题",
+      "type": "text",
+      "default": "先别剪"
+    },
+    {
+      "key": "no1",
+      "label": "不适合一",
+      "type": "text",
+      "default": "发质很软很塌"
+    },
+    {
+      "key": "no2",
+      "label": "不适合二",
+      "type": "text",
+      "default": "想留长的人"
+    },
+    {
+      "key": "no3",
+      "label": "不适合三",
+      "type": "text",
+      "default": "额头介意露出来"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#e5432f"
+    },
+    {
+      "key": "ground",
+      "label": "上半背景",
+      "type": "color",
+      "default": "#f6f1e4"
+    },
+    {
+      "key": "ink",
+      "label": "下半背景和文字",
+      "type": "color",
+      "default": "#1b2228"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "hairstyle-fit-list.html",
+      "target": "compositions/hairstyle-fit-list.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/hairstyle-fit-list/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

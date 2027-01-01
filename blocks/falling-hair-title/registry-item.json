@@ -1,0 +1,82 @@
+{
+  "name": "falling-hair-title",
+  "type": "hyperframes:block",
+  "title": "碎发落成标题",
+  "description": "剪下的碎发从上方飘落，越积越多，聚成一句两行标题，最后被刷子扫掉。适合理发视频开场和转折。",
+  "tags": [
+    "理发",
+    "美发",
+    "发型",
+    "竖屏",
+    "标题",
+    "开场",
+    "花字",
+    "碎发",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 6,
+  "params": [
+    {
+      "key": "line1",
+      "label": "第一行",
+      "type": "text",
+      "default": "剪掉的"
+    },
+    {
+      "key": "line2",
+      "label": "第二行",
+      "type": "text",
+      "default": "不只是头发"
+    },
+    {
+      "key": "ground",
+      "label": "背景色",
+      "type": "color",
+      "default": "#eceae4"
+    },
+    {
+      "key": "ink",
+      "label": "头发和文字",
+      "type": "color",
+      "default": "#1b181a"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "falling-hair-title.html",
+      "target": "compositions/falling-hair-title.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/falling-hair-title/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

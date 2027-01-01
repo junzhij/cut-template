@@ -1,0 +1,86 @@
+{
+  "name": "reference-card",
+  "type": "hyperframes:block",
+  "title": "参考图飞入",
+  "description": "一张参考图从过曝模糊中显影，红圈标出重点，箭头指向它，配一句“像这样”。适合口播提到某个发型时给出参考图。",
+  "tags": [
+    "理发",
+    "美发",
+    "发型",
+    "竖屏",
+    "发型讲解",
+    "参考图",
+    "透明叠加",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 4.5,
+  "params": [
+    {
+      "key": "photo",
+      "label": "参考图",
+      "type": "text",
+      "default": "assets/reference.webp"
+    },
+    {
+      "key": "caption",
+      "label": "说明",
+      "type": "text",
+      "default": "（像这样）"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#e8262b"
+    },
+    {
+      "key": "ground",
+      "label": "箭头颜色",
+      "type": "color",
+      "default": "#fff6e0"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "reference-card.html",
+      "target": "compositions/reference-card.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "assets/reference.webp",
+      "target": "compositions/reference-card/assets/reference.webp",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/reference-card/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

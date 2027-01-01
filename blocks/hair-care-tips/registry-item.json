@@ -1,0 +1,119 @@
+{
+  "name": "hair-care-tips",
+  "type": "hyperframes:block",
+  "title": "回家打理三步",
+  "description": "吹风机、发蜡、梳子三个线条图标依次一笔画成，配上大编号和做法。适合护发和造型教学。",
+  "tags": [
+    "理发",
+    "美发",
+    "发型",
+    "竖屏",
+    "护发",
+    "教程",
+    "打理",
+    "造型",
+    "门店宣传",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 9,
+  "params": [
+    {
+      "key": "title",
+      "label": "标题",
+      "type": "text",
+      "default": "回家自己怎么弄"
+    },
+    {
+      "key": "tip1",
+      "label": "第一步",
+      "type": "text",
+      "default": "吹到八成干"
+    },
+    {
+      "key": "how1",
+      "label": "第一步做法",
+      "type": "text",
+      "default": "先吹发根，再吹发尾"
+    },
+    {
+      "key": "tip2",
+      "label": "第二步",
+      "type": "text",
+      "default": "取一点发蜡"
+    },
+    {
+      "key": "how2",
+      "label": "第二步做法",
+      "type": "text",
+      "default": "黄豆大小，搓到发热"
+    },
+    {
+      "key": "tip3",
+      "label": "第三步",
+      "type": "text",
+      "default": "从后往前抓"
+    },
+    {
+      "key": "how3",
+      "label": "第三步做法",
+      "type": "text",
+      "default": "最后再整理刘海"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#e0452f"
+    },
+    {
+      "key": "ground",
+      "label": "背景色",
+      "type": "color",
+      "default": "#dfe8dd"
+    },
+    {
+      "key": "ink",
+      "label": "文字和线条",
+      "type": "color",
+      "default": "#18261f"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "hair-care-tips.html",
+      "target": "compositions/hair-care-tips.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/hair-care-tips/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

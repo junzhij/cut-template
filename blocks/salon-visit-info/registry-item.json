@@ -1,0 +1,101 @@
+{
+  "name": "salon-visit-info",
+  "type": "hyperframes:block",
+  "title": "到店信息和预约",
+  "description": "街道线条画成一张小地图，定位针落下，随后列出地址、营业时间和预约方式。适合理发店引导到店和预约。",
+  "tags": [
+    "理发",
+    "美发",
+    "发型",
+    "竖屏",
+    "地址",
+    "预约",
+    "到店",
+    "地图",
+    "门店宣传",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 6.5,
+  "params": [
+    {
+      "key": "shop",
+      "label": "店名",
+      "type": "text",
+      "default": "你的店名"
+    },
+    {
+      "key": "address",
+      "label": "地址",
+      "type": "text",
+      "default": "路名和门牌号写在这里"
+    },
+    {
+      "key": "hours",
+      "label": "营业时间",
+      "type": "text",
+      "default": "每天 10:00 到 21:00"
+    },
+    {
+      "key": "action",
+      "label": "预约方式",
+      "type": "text",
+      "default": "评论区留言约时间"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#e23b30"
+    },
+    {
+      "key": "ground",
+      "label": "背景色",
+      "type": "color",
+      "default": "#e9edf1"
+    },
+    {
+      "key": "ink",
+      "label": "文字色",
+      "type": "color",
+      "default": "#16202b"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "salon-visit-info.html",
+      "target": "compositions/salon-visit-info.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/salon-visit-info/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

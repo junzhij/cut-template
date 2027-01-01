@@ -1,0 +1,149 @@
+{
+  "name": "head-section-map",
+  "type": "hyperframes:block",
+  "title": "头部分区俯视图",
+  "description": "从头顶往下看，分区线把头发分成四块并依次上色，说明每一块怎么处理。适合讲解剪法和烫染分区。",
+  "tags": [
+    "理发",
+    "美发",
+    "发型",
+    "竖屏",
+    "分区",
+    "剪法",
+    "烫染",
+    "发型讲解",
+    "教学",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 8,
+  "params": [
+    {
+      "key": "title",
+      "label": "标题",
+      "type": "text",
+      "default": "每个区剪法不一样"
+    },
+    {
+      "key": "zone1",
+      "label": "分区一",
+      "type": "text",
+      "default": "刘海区"
+    },
+    {
+      "key": "note1",
+      "label": "分区一做法",
+      "type": "text",
+      "default": "修到眉峰"
+    },
+    {
+      "key": "color1",
+      "label": "分区一颜色",
+      "type": "color",
+      "default": "#e05a3c"
+    },
+    {
+      "key": "zone2",
+      "label": "分区二",
+      "type": "text",
+      "default": "顶区"
+    },
+    {
+      "key": "note2",
+      "label": "分区二做法",
+      "type": "text",
+      "default": "留长做纹理"
+    },
+    {
+      "key": "color2",
+      "label": "分区二颜色",
+      "type": "color",
+      "default": "#e9a93a"
+    },
+    {
+      "key": "zone3",
+      "label": "分区三",
+      "type": "text",
+      "default": "两侧"
+    },
+    {
+      "key": "note3",
+      "label": "分区三做法",
+      "type": "text",
+      "default": "推短贴头皮"
+    },
+    {
+      "key": "color3",
+      "label": "分区三颜色",
+      "type": "color",
+      "default": "#3f8f86"
+    },
+    {
+      "key": "zone4",
+      "label": "分区四",
+      "type": "text",
+      "default": "后枕区"
+    },
+    {
+      "key": "note4",
+      "label": "分区四做法",
+      "type": "text",
+      "default": "做出弧度"
+    },
+    {
+      "key": "color4",
+      "label": "分区四颜色",
+      "type": "color",
+      "default": "#4b66a8"
+    },
+    {
+      "key": "ground",
+      "label": "背景色",
+      "type": "color",
+      "default": "#f4efe6"
+    },
+    {
+      "key": "ink",
+      "label": "头发和文字",
+      "type": "color",
+      "default": "#211b1a"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "head-section-map.html",
+      "target": "compositions/head-section-map.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/head-section-map/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

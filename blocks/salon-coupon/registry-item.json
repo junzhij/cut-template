@@ -1,0 +1,113 @@
+{
+  "name": "salon-coupon",
+  "type": "hyperframes:block",
+  "title": "限时优惠券",
+  "description": "优惠券滑入，剪刀沿虚线剪下票根，票根掉落，露出领取方式。适合理发店新客活动和促销。",
+  "tags": [
+    "理发",
+    "美发",
+    "发型",
+    "竖屏",
+    "优惠",
+    "优惠券",
+    "活动",
+    "促销",
+    "门店宣传",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 6,
+  "params": [
+    {
+      "key": "head",
+      "label": "活动名称",
+      "type": "text",
+      "default": "新客首剪"
+    },
+    {
+      "key": "price",
+      "label": "优惠价",
+      "type": "text",
+      "default": "¥68"
+    },
+    {
+      "key": "was",
+      "label": "原价说明",
+      "type": "text",
+      "default": "原价 ¥128"
+    },
+    {
+      "key": "until",
+      "label": "截止时间",
+      "type": "text",
+      "default": "截止日期写在这里"
+    },
+    {
+      "key": "stub",
+      "label": "票根文字",
+      "type": "text",
+      "default": "剪下这一角"
+    },
+    {
+      "key": "how",
+      "label": "领取方式",
+      "type": "text",
+      "default": "到店出示这条视频"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#d93226"
+    },
+    {
+      "key": "ground",
+      "label": "券面颜色",
+      "type": "color",
+      "default": "#fbf1dc"
+    },
+    {
+      "key": "ink",
+      "label": "文字颜色",
+      "type": "color",
+      "default": "#1d1715"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "salon-coupon.html",
+      "target": "compositions/salon-coupon.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/salon-coupon/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

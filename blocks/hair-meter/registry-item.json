@@ -1,0 +1,184 @@
+{
+  "name": "hair-meter",
+  "type": "hyperframes:block",
+  "title": "发质血条",
+  "description": "游戏血条的样子，用像素心一格格显示发量、受损程度和打理难度，最后给一句结论。适合讲发量、受损程度和打理难度。",
+  "tags": [
+    "理发",
+    "美发",
+    "发型",
+    "竖屏",
+    "血条",
+    "发质",
+    "像素",
+    "透明叠加",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 6,
+  "params": [
+    {
+      "key": "name1",
+      "label": "第一项",
+      "type": "text",
+      "default": "发量"
+    },
+    {
+      "key": "level1",
+      "label": "第一项格数",
+      "type": "select",
+      "default": "first-4",
+      "options": [
+        {
+          "label": "0 格",
+          "value": "first-0"
+        },
+        {
+          "label": "1 格",
+          "value": "first-1"
+        },
+        {
+          "label": "2 格",
+          "value": "first-2"
+        },
+        {
+          "label": "3 格",
+          "value": "first-3"
+        },
+        {
+          "label": "4 格",
+          "value": "first-4"
+        },
+        {
+          "label": "5 格",
+          "value": "first-5"
+        }
+      ]
+    },
+    {
+      "key": "name2",
+      "label": "第二项",
+      "type": "text",
+      "default": "受损"
+    },
+    {
+      "key": "level2",
+      "label": "第二项格数",
+      "type": "select",
+      "default": "second-2",
+      "options": [
+        {
+          "label": "0 格",
+          "value": "second-0"
+        },
+        {
+          "label": "1 格",
+          "value": "second-1"
+        },
+        {
+          "label": "2 格",
+          "value": "second-2"
+        },
+        {
+          "label": "3 格",
+          "value": "second-3"
+        },
+        {
+          "label": "4 格",
+          "value": "second-4"
+        },
+        {
+          "label": "5 格",
+          "value": "second-5"
+        }
+      ]
+    },
+    {
+      "key": "name3",
+      "label": "第三项",
+      "type": "text",
+      "default": "打理难度"
+    },
+    {
+      "key": "level3",
+      "label": "第三项格数",
+      "type": "select",
+      "default": "third-1",
+      "options": [
+        {
+          "label": "0 格",
+          "value": "third-0"
+        },
+        {
+          "label": "1 格",
+          "value": "third-1"
+        },
+        {
+          "label": "2 格",
+          "value": "third-2"
+        },
+        {
+          "label": "3 格",
+          "value": "third-3"
+        },
+        {
+          "label": "4 格",
+          "value": "third-4"
+        },
+        {
+          "label": "5 格",
+          "value": "third-5"
+        }
+      ]
+    },
+    {
+      "key": "result",
+      "label": "结论",
+      "type": "text",
+      "default": "适合烫，早上抓两下就行"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#e8262b"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "hair-meter.html",
+      "target": "compositions/hair-meter.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/hair-meter/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

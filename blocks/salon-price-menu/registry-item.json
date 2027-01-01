@@ -1,0 +1,147 @@
+{
+  "name": "salon-price-menu",
+  "type": "hyperframes:block",
+  "title": "价目表",
+  "description": "深色价目板，虚线把项目连到价格，逐行出现，最后用手绘红圈圈出主推项目。适合理发店报价。",
+  "tags": [
+    "理发",
+    "美发",
+    "发型",
+    "竖屏",
+    "价目表",
+    "价格",
+    "门店宣传",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 7,
+  "params": [
+    {
+      "key": "title",
+      "label": "标题",
+      "type": "text",
+      "default": "价目表"
+    },
+    {
+      "key": "item1",
+      "label": "项目一",
+      "type": "text",
+      "default": "男士剪发"
+    },
+    {
+      "key": "price1",
+      "label": "价格一",
+      "type": "text",
+      "default": "¥88"
+    },
+    {
+      "key": "item2",
+      "label": "项目二",
+      "type": "text",
+      "default": "女士剪发"
+    },
+    {
+      "key": "price2",
+      "label": "价格二",
+      "type": "text",
+      "default": "¥128"
+    },
+    {
+      "key": "item3",
+      "label": "项目三",
+      "type": "text",
+      "default": "烫发"
+    },
+    {
+      "key": "price3",
+      "label": "价格三",
+      "type": "text",
+      "default": "¥398 起"
+    },
+    {
+      "key": "item4",
+      "label": "项目四",
+      "type": "text",
+      "default": "染发"
+    },
+    {
+      "key": "price4",
+      "label": "价格四",
+      "type": "text",
+      "default": "¥458 起"
+    },
+    {
+      "key": "item5",
+      "label": "项目五",
+      "type": "text",
+      "default": "头皮护理"
+    },
+    {
+      "key": "price5",
+      "label": "价格五",
+      "type": "text",
+      "default": "¥168"
+    },
+    {
+      "key": "note",
+      "label": "底部说明",
+      "type": "text",
+      "default": "洗剪吹都包含在内"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#ef3e36"
+    },
+    {
+      "key": "ground",
+      "label": "背景色",
+      "type": "color",
+      "default": "#17181c"
+    },
+    {
+      "key": "ink",
+      "label": "文字色",
+      "type": "color",
+      "default": "#f4ecdc"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "salon-price-menu.html",
+      "target": "compositions/salon-price-menu.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/salon-price-menu/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

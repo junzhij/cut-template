@@ -1,0 +1,148 @@
+{
+  "name": "salon-service-steps",
+  "type": "hyperframes:block",
+  "title": "服务流程和用时",
+  "description": "理发店灯柱条纹从上往下生长，经过每一步，显示名称和分钟数，最后给出总时长。适合给第一次到店的顾客看。",
+  "tags": [
+    "理发",
+    "美发",
+    "发型",
+    "竖屏",
+    "流程",
+    "用时",
+    "门店宣传",
+    "灯柱",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 7.5,
+  "params": [
+    {
+      "key": "title",
+      "label": "标题",
+      "type": "text",
+      "default": "第一次来会经历什么"
+    },
+    {
+      "key": "step1",
+      "label": "步骤一",
+      "type": "text",
+      "default": "聊清楚想要什么"
+    },
+    {
+      "key": "time1",
+      "label": "用时一",
+      "type": "text",
+      "default": "10 分钟"
+    },
+    {
+      "key": "step2",
+      "label": "步骤二",
+      "type": "text",
+      "default": "洗头和按摩"
+    },
+    {
+      "key": "time2",
+      "label": "用时二",
+      "type": "text",
+      "default": "8 分钟"
+    },
+    {
+      "key": "step3",
+      "label": "步骤三",
+      "type": "text",
+      "default": "修剪"
+    },
+    {
+      "key": "time3",
+      "label": "用时三",
+      "type": "text",
+      "default": "25 分钟"
+    },
+    {
+      "key": "step4",
+      "label": "步骤四",
+      "type": "text",
+      "default": "吹干定型"
+    },
+    {
+      "key": "time4",
+      "label": "用时四",
+      "type": "text",
+      "default": "12 分钟"
+    },
+    {
+      "key": "step5",
+      "label": "步骤五",
+      "type": "text",
+      "default": "教你在家打理"
+    },
+    {
+      "key": "time5",
+      "label": "用时五",
+      "type": "text",
+      "default": "5 分钟"
+    },
+    {
+      "key": "total",
+      "label": "总时长",
+      "type": "text",
+      "default": "一共约 1 小时"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#d8342c"
+    },
+    {
+      "key": "ground",
+      "label": "背景色",
+      "type": "color",
+      "default": "#eef1ee"
+    },
+    {
+      "key": "ink",
+      "label": "文字色",
+      "type": "color",
+      "default": "#1a2430"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "salon-service-steps.html",
+      "target": "compositions/salon-service-steps.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/salon-service-steps/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

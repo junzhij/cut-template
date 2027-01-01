@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>before-after-slider</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #bas-root {
+        --bas-own-ground: #fffdf7;
+        --bas-own-ink: #17130f;
+        --bas-own-accent: #e8262b;
+        --bas-ground: var(--bas-own-ground);
+        --bas-ink: var(--bas-own-ink);
+        --bas-accent: var(--bas-own-accent);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        color: var(--bas-ink);
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+        font-weight: 700;
+      }
+      #bas-root[data-palette$="-project"] {
+        --bas-ground: var(--ground, var(--bas-own-ground));
+        --bas-ink: var(--ink, var(--bas-own-ink));
+        --bas-accent: var(--accent, var(--bas-own-accent));
+      }
+      :where(#bas-root) * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      .bas-all {
+        position: absolute;
+        inset: 0;
+      }
+      #bas-root svg {
+        position: absolute;
+        overflow: visible;
+      }
+      .bas-pic { position: absolute; inset: 0; overflow: hidden; }
+      .bas-pic img { width: 1080px; height: 1920px; object-fit: cover; display: block; }
+      #bas-line { position: absolute; top: 0; left: -7px; width: 14px; height: 1920px; background: var(--bas-ground); box-shadow: 0 0 40px rgba(0, 0, 0, 0.45); }
+      #bas-knob { position: absolute; left: -63px; top: 1230px; width: 140px; height: 140px; border-radius: 50%; background: var(--bas-ground); }
+      #bas-knob svg { left: 0; top: 0; }
+      #bas-knob path { fill: none; stroke: var(--bas-accent); stroke-width: 12px; stroke-linecap: round; stroke-linejoin: round; }
+      .bas-name { position: absolute; top: 210px; font-size: 120px; line-height: 1.2; color: #fff; white-space: nowrap; text-shadow: 0 6px 30px rgba(0, 0, 0, 0.55); }
+      #bas-name-1 { left: 80px; }
+      #bas-name-2 { right: 80px; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="bas-root"
+      data-composition-id="before-after-slider"
+      data-palette="palette-own"
+      data-start="0"
+      data-duration="6.5"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="5"
+    >
+      <section id="bas-scene" class="clip bas-all" data-start="0" data-duration="6.5" data-track-index="0">
+        <div class="bas-pic"><img id="bas-img-1" src="assets/before.webp" alt="" /></div>
+        <div id="bas-top" class="bas-pic"><img id="bas-img-2" src="assets/after.webp" alt="" /></div>
+        <p id="bas-name-1" class="bas-name">剪前</p>
+        <p id="bas-name-2" class="bas-name">剪后</p>
+        <div id="bas-line"><div id="bas-knob"><svg width="140" height="140" viewBox="0 0 140 140" aria-hidden="true"><path d="M50 46L26 70L50 94M90 46L114 70L90 94" /></svg></div></div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const root = document.getElementById("bas-root");
+
+        // Shrinks one-line texts whose replacement is longer than its space; lines given together
+        // keep one size. Widths are estimated from the characters, so no font has to be loaded.
+        function fit(selector, width) {
+          const lines = Array.from(document.querySelectorAll(selector));
+          const sizes = lines.map(function (el) {
+            const ems = Array.from(el.textContent.trim()).reduce(function (sum, c) {
+              return sum + (c > "\u2e7f" ? 1 : /[A-Z@%&]/.test(c) ? 0.72 : c === " " ? 0.28 : 0.6);
+            }, 0);
+            const css = getComputedStyle(el);
+            const size = parseFloat(css.fontSize);
+            return Math.min(size, width / Math.max(ems * (1 + (parseFloat(css.letterSpacing) || 0) / size), 1));
+          });
+          lines.forEach(function (el) {
+            el.style.fontSize = Math.min.apply(null, sizes) + "px";
+          });
+        }
+
+        fit(".bas-name", 430);
+        // One number drives the line and the picture's edge, so they never part
+        function slide(from, to, at, duration, ease) {
+          tl.fromTo("#bas-line", { x: from }, { x: to, duration: duration, ease: ease, immediateRender: at < 1 }, at);
+          tl.fromTo("#bas-top", { clipPath: "inset(0px 0px 0px " + from + "px)" }, { clipPath: "inset(0px 0px 0px " + to + "px)", duration: duration, ease: ease, immediateRender: at < 1 }, at);
+        }
+        tl.fromTo("#bas-name-1", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 0.2);
+        slide(1090, 0, 0.9, 1.5, "power3.inOut");
+        tl.to("#bas-name-1", { opacity: 0, duration: 0.25 }, 1.9);
+        tl.fromTo("#bas-name-2", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 1.5);
+        slide(0, 820, 2.9, 0.9, "power2.inOut");
+        slide(820, 540, 3.8, 0.8, "power2.inOut");
+        tl.to("#bas-name-1", { opacity: 1, duration: 0.3 }, 3.3);
+        tl.fromTo(["#bas-img-1", "#bas-img-2"], { scale: 1 }, { scale: 1.05, duration: 6.4, ease: "none" }, 0);
+
+        tl.to({}, { duration: 0.01 }, 6.49);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["before-after-slider"] = tl;
+      })();
+    </script>
+  </body>
+</html>

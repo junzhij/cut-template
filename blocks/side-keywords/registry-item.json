@@ -1,0 +1,88 @@
+{
+  "name": "side-keywords",
+  "type": "hyperframes:block",
+  "title": "人物两侧大字",
+  "description": "三组花字连用：大字从人物身后弹到两边、竖排词贴在一侧、黄色标题压在头顶。适合穿搭、理发等口播强调关键词。",
+  "tags": [
+    "理发",
+    "美发",
+    "发型",
+    "竖屏",
+    "花字",
+    "关键词",
+    "口播",
+    "透明叠加",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 7.5,
+  "params": [
+    {
+      "key": "left1",
+      "label": "第一组左字",
+      "type": "text",
+      "default": "蓬"
+    },
+    {
+      "key": "right1",
+      "label": "第一组右字",
+      "type": "text",
+      "default": "松"
+    },
+    {
+      "key": "side",
+      "label": "第二组竖排词",
+      "type": "text",
+      "default": "显脸小"
+    },
+    {
+      "key": "title",
+      "label": "第三组标题",
+      "type": "text",
+      "default": "三天不塌"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#ffe14a"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "side-keywords.html",
+      "target": "compositions/side-keywords.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/side-keywords/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

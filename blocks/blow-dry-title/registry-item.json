@@ -1,0 +1,89 @@
+{
+  "name": "blow-dry-title",
+  "type": "hyperframes:block",
+  "title": "吹风机吹开标题",
+  "description": "吹风机从左侧进来，热风扫过，东倒西歪的字被依次吹直立正，变成标题。适合造型教学的标题。",
+  "tags": [
+    "理发",
+    "美发",
+    "发型",
+    "竖屏",
+    "标题",
+    "吹风",
+    "造型",
+    "教程",
+    "花字",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 5,
+  "params": [
+    {
+      "key": "title",
+      "label": "标题",
+      "type": "text",
+      "default": "三分钟吹蓬"
+    },
+    {
+      "key": "sub",
+      "label": "副标题",
+      "type": "text",
+      "default": "不用卷发棒"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#d9412b"
+    },
+    {
+      "key": "ground",
+      "label": "背景色",
+      "type": "color",
+      "default": "#f3c94f"
+    },
+    {
+      "key": "ink",
+      "label": "文字色",
+      "type": "color",
+      "default": "#211a12"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "blow-dry-title.html",
+      "target": "compositions/blow-dry-title.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/blow-dry-title/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

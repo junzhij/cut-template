@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>hair-color-swatches</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #hcs-root {
+        --hcs-own-ground: #f3ead9;
+        --hcs-own-ink: #1d1715;
+        --hcs-own-accent: #c8362d;
+        --hcs-ground: var(--hcs-own-ground);
+        --hcs-ink: var(--hcs-own-ink);
+        --hcs-accent: var(--hcs-own-accent);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        color: var(--hcs-ink);
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+        font-weight: 700;
+      }
+      #hcs-root[data-palette$="-project"] {
+        --hcs-ground: var(--ground, var(--hcs-own-ground));
+        --hcs-ink: var(--ink, var(--hcs-own-ink));
+        --hcs-accent: var(--accent, var(--hcs-own-accent));
+      }
+      :where(#hcs-root) * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      .hcs-all {
+        position: absolute;
+        inset: 0;
+      }
+      #hcs-root svg {
+        position: absolute;
+        overflow: visible;
+      }
+      .hcs-pen {
+        fill: var(--hcs-accent);
+        stroke: rgba(20, 12, 12, 0.72);
+        stroke-width: 3px;
+        paint-order: stroke;
+      }
+      .hcs-pen.hcs-light {
+        fill: var(--hcs-ground);
+      }
+      #hcs-root { background: var(--hcs-ground); }
+      #hcs-title {
+        position: absolute;
+        left: 80px;
+        top: 190px;
+        font-size: 116px;
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+      #hcs-lock-1 { --hcs-hair: #2a211f; }
+      #hcs-lock-2 { --hcs-hair: #6b4430; }
+      #hcs-lock-3 { --hcs-hair: #b98d5a; }
+      #hcs-lock-4 { --hcs-hair: #e3c58c; }
+      #hcs-lock-5 { --hcs-hair: #a9a4b4; }
+      .hcs-lock { fill: var(--hcs-hair); }
+      .hcs-strand { fill: none; stroke: #fff; stroke-width: 5px; opacity: 0.28; }
+      .hcs-strand.hcs-deep { stroke: #000; opacity: 0.2; }
+      #hcs-info {
+        position: absolute;
+        left: 80px;
+        top: 1400px;
+        width: 920px;
+      }
+      #hcs-pick { font-size: 132px; line-height: 1.15; white-space: nowrap; }
+      .hcs-fact {
+        display: inline-block;
+        margin: 26px 48px 0 0;
+        font-size: 50px;
+        line-height: 1.3;
+        white-space: nowrap;
+        border-bottom: 8px solid var(--hcs-accent);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="hcs-root"
+      data-composition-id="hair-color-swatches"
+      data-palette="palette-own"
+      data-start="0"
+      data-duration="6.5"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="4.6"
+    >
+      <section id="hcs-scene" class="clip hcs-all" data-start="0" data-duration="6.5" data-track-index="0">
+        <p id="hcs-title">这次染哪一个</p>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true">
+          <g transform="translate(540 1250)">
+            <g id="hcs-lock-1"><path class="hcs-lock" d="M-40 0C-70 -120 -112 -240 -92 -380C-76 -490 -116 -560 -92 -720C-84 -672 -70 -650 -58 -640C-60 -700 -46 -760 -22 -806C-18 -750 -6 -716 8 -700C14 -742 34 -776 62 -796C56 -748 64 -710 76 -684C88 -700 98 -716 106 -742C124 -580 76 -500 96 -380C112 -240 72 -120 40 0Z" /><path class="hcs-strand" d="M-22 -40C-40 -200 -74 -280 -56 -420C-44 -520 -74 -580 -40 -730" /><path class="hcs-strand" d="M8 -40C10 -200 -14 -300 6 -430C22 -540 -2 -600 22 -690" /><path class="hcs-strand hcs-deep" d="M-8 -40C-16 -200 -44 -290 -26 -430C-12 -540 -40 -600 -10 -710" /><path class="hcs-strand hcs-deep" d="M26 -40C44 -200 34 -300 50 -400C64 -500 34 -600 54 -740" /><path class="hcs-strand" d="M32 -40C66 -180 62 -290 74 -390C84 -490 62 -560 88 -680" /></g>
+            <g id="hcs-lock-2"><path class="hcs-lock" d="M-40 0C-70 -120 -112 -240 -92 -380C-76 -490 -116 -560 -92 -720C-84 -672 -70 -650 -58 -640C-60 -700 -46 -760 -22 -806C-18 -750 -6 -716 8 -700C14 -742 34 -776 62 -796C56 -748 64 -710 76 -684C88 -700 98 -716 106 -742C124 -580 76 -500 96 -380C112 -240 72 -120 40 0Z" /><path class="hcs-strand" d="M-22 -40C-40 -200 -74 -280 -56 -420C-44 -520 -74 -580 -40 -730" /><path class="hcs-strand" d="M8 -40C10 -200 -14 -300 6 -430C22 -540 -2 -600 22 -690" /><path class="hcs-strand hcs-deep" d="M-8 -40C-16 -200 -44 -290 -26 -430C-12 -540 -40 -600 -10 -710" /><path class="hcs-strand hcs-deep" d="M26 -40C44 -200 34 -300 50 -400C64 -500 34 -600 54 -740" /><path class="hcs-strand" d="M32 -40C66 -180 62 -290 74 -390C84 -490 62 -560 88 -680" /></g>
+            <g id="hcs-lock-3"><path class="hcs-lock" d="M-40 0C-70 -120 -112 -240 -92 -380C-76 -490 -116 -560 -92 -720C-84 -672 -70 -650 -58 -640C-60 -700 -46 -760 -22 -806C-18 -750 -6 -716 8 -700C14 -742 34 -776 62 -796C56 -748 64 -710 76 -684C88 -700 98 -716 106 -742C124 -580 76 -500 96 -380C112 -240 72 -120 40 0Z" /><path class="hcs-strand" d="M-22 -40C-40 -200 -74 -280 -56 -420C-44 -520 -74 -580 -40 -730" /><path class="hcs-strand" d="M8 -40C10 -200 -14 -300 6 -430C22 -540 -2 -600 22 -690" /><path class="hcs-strand hcs-deep" d="M-8 -40C-16 -200 -44 -290 -26 -430C-12 -540 -40 -600 -10 -710" /><path class="hcs-strand hcs-deep" d="M26 -40C44 -200 34 -300 50 -400C64 -500 34 -600 54 -740" /><path class="hcs-strand" d="M32 -40C66 -180 62 -290 74 -390C84 -490 62 -560 88 -680" /></g>
+            <g id="hcs-lock-5"><path class="hcs-lock" d="M-40 0C-70 -120 -112 -240 -92 -380C-76 -490 -116 -560 -92 -720C-84 -672 -70 -650 -58 -640C-60 -700 -46 -760 -22 -806C-18 -750 -6 -716 8 -700C14 -742 34 -776 62 -796C56 -748 64 -710 76 -684C88 -700 98 -716 106 -742C124 -580 76 -500 96 -380C112 -240 72 -120 40 0Z" /><path class="hcs-strand" d="M-22 -40C-40 -200 -74 -280 -56 -420C-44 -520 -74 -580 -40 -730" /><path class="hcs-strand" d="M8 -40C10 -200 -14 -300 6 -430C22 -540 -2 -600 22 -690" /><path class="hcs-strand hcs-deep" d="M-8 -40C-16 -200 -44 -290 -26 -430C-12 -540 -40 -600 -10 -710" /><path class="hcs-strand hcs-deep" d="M26 -40C44 -200 34 -300 50 -400C64 -500 34 -600 54 -740" /><path class="hcs-strand" d="M32 -40C66 -180 62 -290 74 -390C84 -490 62 -560 88 -680" /></g>
+            <g id="hcs-lock-4"><path class="hcs-lock" d="M-40 0C-70 -120 -112 -240 -92 -380C-76 -490 -116 -560 -92 -720C-84 -672 -70 -650 -58 -640C-60 -700 -46 -760 -22 -806C-18 -750 -6 -716 8 -700C14 -742 34 -776 62 -796C56 -748 64 -710 76 -684C88 -700 98 -716 106 -742C124 -580 76 -500 96 -380C112 -240 72 -120 40 0Z" /><path class="hcs-strand" d="M-22 -40C-40 -200 -74 -280 -56 -420C-44 -520 -74 -580 -40 -730" /><path class="hcs-strand" d="M8 -40C10 -200 -14 -300 6 -430C22 -540 -2 -600 22 -690" /><path class="hcs-strand hcs-deep" d="M-8 -40C-16 -200 -44 -290 -26 -430C-12 -540 -40 -600 -10 -710" /><path class="hcs-strand hcs-deep" d="M26 -40C44 -200 34 -300 50 -400C64 -500 34 -600 54 -740" /><path class="hcs-strand" d="M32 -40C66 -180 62 -290 74 -390C84 -490 62 -560 88 -680" /></g>
+            <g id="hcs-clasp"><rect x="-62" y="-50" width="124" height="120" rx="22" fill="var(--hcs-ink)" /><circle cy="10" r="20" fill="var(--hcs-ground)" /></g>
+          </g>
+        </svg>
+        <div id="hcs-info">
+          <p id="hcs-pick">奶茶浅金</p>
+          <p class="hcs-fact">需要漂 1 次</p>
+          <p class="hcs-fact">掉色后偏米金</p>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const root = document.getElementById("hcs-root");
+
+        // Shrinks one-line texts whose replacement is longer than its space; lines given together
+        // keep one size. Widths are estimated from the characters, so no font has to be loaded.
+        function fit(selector, width) {
+          const lines = Array.from(document.querySelectorAll(selector));
+          const sizes = lines.map(function (el) {
+            const ems = Array.from(el.textContent.trim()).reduce(function (sum, c) {
+              return sum + (c > "\u2e7f" ? 1 : /[A-Z@%&]/.test(c) ? 0.72 : c === " " ? 0.28 : 0.6);
+            }, 0);
+            const css = getComputedStyle(el);
+            const size = parseFloat(css.fontSize);
+            return Math.min(size, width / Math.max(ems * (1 + (parseFloat(css.letterSpacing) || 0) / size), 1));
+          });
+          lines.forEach(function (el) {
+            el.style.fontSize = Math.min.apply(null, sizes) + "px";
+          });
+        }
+        function show(selector, at, extra) {
+          tl.fromTo(
+            selector,
+            { opacity: 0, y: 36 },
+            Object.assign({ opacity: 1, y: 0, duration: 0.5, ease: "power4.out" }, extra),
+            at,
+          );
+        }
+
+        fit("#hcs-title", 920);
+        fit("#hcs-pick", 920);
+        fit(".hcs-fact", 420);
+        show("#hcs-title", 0.15);
+        tl.fromTo("#hcs-clasp", { scale: 0, svgOrigin: "0 10" }, { scale: 1, svgOrigin: "0 10", duration: 0.4, ease: "back.out(1.7)" }, 0.3);
+        [-52, -26, 0, 26, 52].forEach(function (angle, i) {
+          const id = "#hcs-lock-" + (i + 1);
+          tl.fromTo(id, { scale: 0, rotation: 0, svgOrigin: "0 0" }, { scale: 1, svgOrigin: "0 0", duration: 0.45, ease: "power4.out" }, 0.45);
+          tl.to(id, { rotation: angle, svgOrigin: "0 0", duration: 0.9, ease: "back.out(1.3)" }, 0.85 + i * 0.04);
+          // The chosen lock comes upright, the others fold back behind it
+          tl.to(id, i === 3 ? { rotation: 0, scale: 1.04, svgOrigin: "0 0", duration: 0.8, ease: "expo.inOut" } : { rotation: angle * 1.3 - (i === 2 ? 15 : 0) + (i === 4 ? 4 : 0), scale: 0.78, svgOrigin: "0 0", duration: 0.8, ease: "expo.inOut" }, 2.6);
+        });
+        tl.fromTo("#hcs-pick", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "expo.out" }, 3.2);
+        show(".hcs-fact", 3.5, { stagger: 0.14 });
+
+        tl.to({}, { duration: 0.01 }, 6.49);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["hair-color-swatches"] = tl;
+      })();
+    </script>
+  </body>
+</html>

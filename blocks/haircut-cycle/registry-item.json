@@ -1,0 +1,124 @@
+{
+  "name": "haircut-cycle",
+  "type": "hyperframes:block",
+  "title": "发型维持周期",
+  "description": "五束头发按周数越长越长，碰到“该修了”的红线，提醒什么时候回来补剪。适合提醒顾客什么时候回店修剪或补色。",
+  "tags": [
+    "理发",
+    "美发",
+    "发型",
+    "竖屏",
+    "补剪",
+    "复购",
+    "周期",
+    "门店宣传",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 6.5,
+  "params": [
+    {
+      "key": "title",
+      "label": "标题",
+      "type": "text",
+      "default": "多久该修一次"
+    },
+    {
+      "key": "week1",
+      "label": "时间一",
+      "type": "text",
+      "default": "刚剪完"
+    },
+    {
+      "key": "week2",
+      "label": "时间二",
+      "type": "text",
+      "default": "第 2 周"
+    },
+    {
+      "key": "week3",
+      "label": "时间三",
+      "type": "text",
+      "default": "第 4 周"
+    },
+    {
+      "key": "week4",
+      "label": "时间四",
+      "type": "text",
+      "default": "第 6 周"
+    },
+    {
+      "key": "week5",
+      "label": "时间五",
+      "type": "text",
+      "default": "第 8 周"
+    },
+    {
+      "key": "limit",
+      "label": "红线说明",
+      "type": "text",
+      "default": "该修了"
+    },
+    {
+      "key": "tip",
+      "label": "结论",
+      "type": "text",
+      "default": "短发 4 到 6 周回来一次"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#d5322b"
+    },
+    {
+      "key": "ground",
+      "label": "背景色",
+      "type": "color",
+      "default": "#f2e6d6"
+    },
+    {
+      "key": "ink",
+      "label": "头发和文字",
+      "type": "color",
+      "default": "#2a1a14"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "haircut-cycle.html",
+      "target": "compositions/haircut-cycle.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/haircut-cycle/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

@@ -13,6 +13,126 @@
     {
       "name": "data-argument",
       "type": "hyperframes:block"
+    },
+    {
+      "name": "hair-flow-lines",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "face-shape-analysis",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "hair-problem-marks",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "hair-length-lines",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "hair-detail-zoom",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "hairstyle-picks",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "reference-card",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "hair-color-swatches",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "before-after-slider",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "makeover-flash",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "scissors-cut",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "side-keywords",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "inner-voice",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "hair-meter",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "salon-price-menu",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "salon-service-steps",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "stylist-card",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "client-review",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "salon-coupon",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "hair-care-tips",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "haircut-cycle",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "hairstyle-fit-list",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "salon-visit-info",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "salon-logo-outro",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "head-section-map",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "fade-guard-scale",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "falling-hair-title",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "blow-dry-title",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "mirror-wipe-reveal",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "chair-spin-reveal",
+      "type": "hyperframes:block"
     }
   ]
 }

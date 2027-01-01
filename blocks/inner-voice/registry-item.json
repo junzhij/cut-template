@@ -1,0 +1,94 @@
+{
+  "name": "inner-voice",
+  "type": "hyperframes:block",
+  "title": "弹幕和内心独白",
+  "description": "几条弹幕从右往左滚过，随后画面压暗，括号里冒出一句内心独白。适合剧情和笑点。",
+  "tags": [
+    "理发",
+    "美发",
+    "发型",
+    "竖屏",
+    "弹幕",
+    "内心独白",
+    "剧情",
+    "透明叠加",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 6.5,
+  "params": [
+    {
+      "key": "chat1",
+      "label": "弹幕一",
+      "type": "text",
+      "default": "这真的是同一个人？"
+    },
+    {
+      "key": "chat2",
+      "label": "弹幕二",
+      "type": "text",
+      "default": "求发型师联系方式"
+    },
+    {
+      "key": "chat3",
+      "label": "弹幕三",
+      "type": "text",
+      "default": "我也想剪"
+    },
+    {
+      "key": "chat4",
+      "label": "弹幕四（高亮）",
+      "type": "text",
+      "default": "理发师手别抖"
+    },
+    {
+      "key": "voice",
+      "label": "内心独白",
+      "type": "text",
+      "default": "我只说修一点点"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#ffe14a"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "inner-voice.html",
+      "target": "compositions/inner-voice.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/inner-voice/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

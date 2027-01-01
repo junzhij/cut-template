@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>mirror-wipe-reveal</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #mwr-root {
+        --mwr-own-ground: #f4f7f8;
+        --mwr-own-ink: #14191d;
+        --mwr-own-accent: #14191e;
+        --mwr-ground: var(--mwr-own-ground);
+        --mwr-ink: var(--mwr-own-ink);
+        --mwr-accent: var(--mwr-own-accent);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        color: var(--mwr-ink);
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+        font-weight: 700;
+      }
+      #mwr-root[data-palette$="-project"] {
+        --mwr-ground: var(--ground, var(--mwr-own-ground));
+        --mwr-ink: var(--ink, var(--mwr-own-ink));
+        --mwr-accent: var(--accent, var(--mwr-own-accent));
+      }
+      :where(#mwr-root) * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      .mwr-all {
+        position: absolute;
+        inset: 0;
+      }
+      #mwr-root svg {
+        position: absolute;
+        overflow: visible;
+      }
+      #mwr-fog { position: absolute; left: -40px; top: -40px; width: 1160px; height: 2000px; object-fit: cover; filter: blur(34px) brightness(1.15) saturate(0.55); }
+      #mwr-steam { background: rgba(214, 224, 228, 0.62); }
+      #mwr-wipe { fill: none; stroke: #fff; stroke-width: 520px; stroke-linecap: round; stroke-linejoin: round; }
+      .mwr-drop { fill: none; stroke: #fff; stroke-width: 17px; stroke-linecap: round; opacity: 0; }
+      #mwr-tease { position: absolute; left: 0; top: 820px; width: 1080px; text-align: center; font-size: 120px; line-height: 1.25; white-space: nowrap; color: rgba(46, 60, 68, 0.82); }
+      #mwr-title { position: absolute; left: 0; top: 1190px; width: 1080px; text-align: center; font-size: 200px; line-height: 1.2; white-space: nowrap; color: var(--mwr-ground); text-shadow: 0 8px 36px rgba(0, 0, 0, 0.5); }
+    </style>
+  </head>
+  <body>
+    <div
+      id="mwr-root"
+      data-composition-id="mirror-wipe-reveal"
+      data-palette="palette-own"
+      data-start="0"
+      data-duration="5.5"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="3.9"
+    >
+      <section id="mwr-scene" class="clip mwr-all" data-start="0" data-duration="5.5" data-track-index="0">
+        <img id="mwr-fog" src="assets/after.webp" alt="" />
+        <div id="mwr-steam" class="mwr-all"></div>
+        <p id="mwr-tease">猜猜剪成什么样</p>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true">
+          <defs><mask id="mwr-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920"><path id="mwr-wipe" d="M-320 250C200 190 800 230 1400 300C1750 420 1700 600 1400 650C800 710 300 640 -320 700C-700 800 -700 980 -320 1040C300 1110 800 1000 1420 1060" /><path id="mwr-drop-1" class="mwr-drop" d="M210 1290V1690" /><path id="mwr-drop-2" class="mwr-drop" d="M560 1330V1560" /><path id="mwr-drop-3" class="mwr-drop" d="M870 1270V1780" /></mask></defs>
+          <image id="mwr-clear" width="1080" height="1920" preserveAspectRatio="xMidYMid slice" mask="url(#mwr-mask)" />
+        </svg>
+        <p id="mwr-title">清爽了</p>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const root = document.getElementById("mwr-root");
+
+        // Shrinks one-line texts whose replacement is longer than its space; lines given together
+        // keep one size. Widths are estimated from the characters, so no font has to be loaded.
+        function fit(selector, width) {
+          const lines = Array.from(document.querySelectorAll(selector));
+          const sizes = lines.map(function (el) {
+            const ems = Array.from(el.textContent.trim()).reduce(function (sum, c) {
+              return sum + (c > "\u2e7f" ? 1 : /[A-Z@%&]/.test(c) ? 0.72 : c === " " ? 0.28 : 0.6);
+            }, 0);
+            const css = getComputedStyle(el);
+            const size = parseFloat(css.fontSize);
+            return Math.min(size, width / Math.max(ems * (1 + (parseFloat(css.letterSpacing) || 0) / size), 1));
+          });
+          lines.forEach(function (el) {
+            el.style.fontSize = Math.min.apply(null, sizes) + "px";
+          });
+        }
+
+        fit("#mwr-tease", 940);
+        fit("#mwr-title", 940);
+        // The sharp picture is the same file as the fogged one, so one parameter changes both
+        document.getElementById("mwr-clear").setAttribute("href", document.getElementById("mwr-fog").getAttribute("src"));
+        const wipe = document.getElementById("mwr-wipe");
+        const length = Math.ceil(wipe.getTotalLength());
+        wipe.setAttribute("stroke-dasharray", length + " " + (length + 1200));
+        tl.fromTo("#mwr-tease", { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "power2.out" }, 0.2);
+        tl.fromTo(wipe, { strokeDashoffset: length + 560 }, { strokeDashoffset: 0, duration: 1.7, ease: "sine.inOut" }, 1.4);
+        tl.to("#mwr-tease", { opacity: 0, duration: 0.3 }, 2.1);
+        [1, 2, 3].forEach(function (n, i) {
+          const drop = document.getElementById("mwr-drop-" + n);
+          const run = drop.getTotalLength();
+          drop.setAttribute("stroke-dasharray", run + " " + (run + 60));
+          tl.fromTo(drop, { strokeDashoffset: run + 20, opacity: 0 }, { opacity: 1, duration: 0.1 }, 2.9 + i * 0.25);
+          tl.to(drop, { strokeDashoffset: 0, duration: 1.5 + i * 0.2, ease: "power1.in" }, 2.95 + i * 0.25);
+        });
+        tl.fromTo("#mwr-title", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "power4.out" }, 3.2);
+
+        tl.to({}, { duration: 0.01 }, 5.49);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["mirror-wipe-reveal"] = tl;
+      })();
+    </script>
+  </body>
+</html>

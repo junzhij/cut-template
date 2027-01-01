@@ -1,0 +1,131 @@
+{
+  "name": "hairstyle-picks",
+  "type": "hyperframes:block",
+  "title": "换什么发型",
+  "description": "四张参考发型从四角飞入围住人物，中间打出问题，最后选中其中一张。适合理发视频开场提问。",
+  "tags": [
+    "理发",
+    "美发",
+    "发型",
+    "竖屏",
+    "发型讲解",
+    "参考图",
+    "透明叠加",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 6,
+  "params": [
+    {
+      "key": "title",
+      "label": "标题",
+      "type": "text",
+      "default": "换什么发型"
+    },
+    {
+      "key": "sub",
+      "label": "副标题",
+      "type": "text",
+      "default": "WHICH CUT SUITS YOU"
+    },
+    {
+      "key": "photo1",
+      "label": "左上照片",
+      "type": "text",
+      "default": "assets/style-1.webp"
+    },
+    {
+      "key": "photo2",
+      "label": "右上照片",
+      "type": "text",
+      "default": "assets/style-2.webp"
+    },
+    {
+      "key": "photo3",
+      "label": "左下照片",
+      "type": "text",
+      "default": "assets/style-3.webp"
+    },
+    {
+      "key": "photo4",
+      "label": "右下照片（选中）",
+      "type": "text",
+      "default": "assets/style-4.webp"
+    },
+    {
+      "key": "result",
+      "label": "选中后的文字",
+      "type": "text",
+      "default": "就选这个"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#e8262b"
+    },
+    {
+      "key": "ground",
+      "label": "相框颜色",
+      "type": "color",
+      "default": "#fff6e0"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "hairstyle-picks.html",
+      "target": "compositions/hairstyle-picks.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "assets/style-1.webp",
+      "target": "compositions/hairstyle-picks/assets/style-1.webp",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "assets/style-2.webp",
+      "target": "compositions/hairstyle-picks/assets/style-2.webp",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "assets/style-3.webp",
+      "target": "compositions/hairstyle-picks/assets/style-3.webp",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "assets/style-4.webp",
+      "target": "compositions/hairstyle-picks/assets/style-4.webp",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/hairstyle-picks/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

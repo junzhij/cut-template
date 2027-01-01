@@ -1,0 +1,108 @@
+{
+  "name": "hair-flow-lines",
+  "type": "hyperframes:block",
+  "title": "发型走向手绘线",
+  "description": "画面压暗后，用红色和米白色的手绘线画出两侧头发的走向，并配上两句讲解。适合理发店讲解发型设计。",
+  "tags": [
+    "理发",
+    "美发",
+    "发型",
+    "竖屏",
+    "发型讲解",
+    "手绘标注",
+    "透明叠加",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 7,
+  "params": [
+    {
+      "key": "headX",
+      "label": "眉心横向位置",
+      "type": "number",
+      "default": "540",
+      "min": 0,
+      "max": 1080,
+      "step": 1
+    },
+    {
+      "key": "headY",
+      "label": "眉心纵向位置",
+      "type": "number",
+      "default": "702",
+      "min": 0,
+      "max": 1920,
+      "step": 1
+    },
+    {
+      "key": "headWidth",
+      "label": "脸的宽度",
+      "type": "number",
+      "default": "438",
+      "min": 100,
+      "max": 1000,
+      "step": 1
+    },
+    {
+      "key": "label1",
+      "label": "第一侧说明",
+      "type": "text",
+      "default": "向后舒展"
+    },
+    {
+      "key": "label2",
+      "label": "第二侧说明",
+      "type": "text",
+      "default": "发尾收回来"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#e8262b"
+    },
+    {
+      "key": "ground",
+      "label": "辅助线颜色",
+      "type": "color",
+      "default": "#fff6e0"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "hair-flow-lines.html",
+      "target": "compositions/hair-flow-lines.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/hair-flow-lines/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

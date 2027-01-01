@@ -1,5 +1,6 @@
 // Renders preview/poster.webp and preview/preview.mp4 for every template, or for the names given.
-// Needs `npm install` and ffmpeg. `--art` also redraws the sample picture and footage.
+// Needs `npm install` and ffmpeg. `--art` also redraws the sample pictures and footage,
+// `--salon` only the salon templates' pictures.
 import { execFileSync, spawn } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -65,6 +66,10 @@ async function record(page, duration, output, seek, extra) {
 
 const H264 = ["-c:v", "libx264", "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart"];
 
+async function drawSalon() {
+  for (const [file, query, width, height] of SALON) await salon(query, width, height, join(ROOT, "blocks", file));
+}
+
 async function drawArt() {
   const shot = await open("scripts/art/screenshot.html", 1280, 800, 1.5);
   const png = join(tmpdir(), "cut-template-shot.png");
@@ -83,6 +88,51 @@ async function drawArt() {
     ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-shortest", ...H264, "-crf", "27", "-g", "30", "-c:a", "aac", "-b:a", "32k"],
   );
   await speaker.context().close();
+}
+
+// The salon templates' sample pictures: [file, query of salon.html, width, height]
+const SALON = [
+  ["mirror-wipe-reveal/assets/after.webp", "hair=quiff&tone=blond&shirt=knit&wall=dark&x=540&y=702&s=1.25", 1080, 1920],
+  ["chair-spin-reveal/assets/before.webp", "hair=bowl&tone=black&shirt=tank&wall=grey&x=324&y=330&s=0.85", 648, 808],
+  ["chair-spin-reveal/assets/after.webp", "hair=quiff&tone=blond&shirt=knit&wall=warm&x=324&y=350&s=0.85", 648, 808],
+  ["stylist-card/assets/stylist.webp", "hair=crop&tone=black&shirt=olive&wall=green&x=430&y=640&s=1.1&smile=1", 1080, 1920],
+  ["before-after-slider/assets/before.webp", "hair=bowl&tone=black&shirt=tank&wall=grey&x=540&y=702&s=1.25", 1080, 1920],
+  ["before-after-slider/assets/after.webp", "hair=quiff&tone=blond&shirt=knit&wall=dark&x=540&y=702&s=1.25", 1080, 1920],
+  ["hair-detail-zoom/assets/detail.webp", "hair=quiff&tone=blond&shirt=knit&wall=dark&x=330&y=900&s=3", 800, 800],
+  ["hairstyle-picks/assets/style-1.webp", "hair=curtain&tone=brown&shirt=denim&wall=warm&x=300&y=330&s=0.95", 600, 800],
+  ["hairstyle-picks/assets/style-2.webp", "hair=crop&tone=ash&shirt=rust&wall=blue&x=300&y=330&s=0.95", 600, 800],
+  ["hairstyle-picks/assets/style-3.webp", "hair=curly&tone=copper&shirt=olive&wall=green&x=300&y=350&s=0.95", 600, 800],
+  ["hairstyle-picks/assets/style-4.webp", "hair=quiff&tone=blond&shirt=knit&wall=dark&x=290&y=380&s=0.95", 600, 800],
+  ["reference-card/assets/reference.webp", "hair=quiff&tone=brown&shirt=denim&wall=warm&x=370&y=480&s=1.15", 760, 1013],
+];
+// A transparent template is previewed over a drawn client: the picture, and the one that
+// replaces it at `cut` seconds
+const BEFORE = "hair=bowl&tone=black&shirt=tank&wall=grey&x=540&y=702&s=1.25";
+const CURTAIN = "hair=curtain&tone=black&shirt=tank&wall=grey&x=540&y=702&s=1.25";
+const AFTER = "hair=quiff&tone=blond&shirt=knit&wall=dark&x=540&y=702&s=1.25";
+const BACKDROPS = {
+  "hair-flow-lines": [CURTAIN],
+  "face-shape-analysis": [CURTAIN],
+  "hair-problem-marks": [BEFORE],
+  "hair-length-lines": [BEFORE],
+  "hair-detail-zoom": ["hair=quiff&tone=blond&shirt=knit&wall=dark&x=540&y=620&s=1"],
+  "hairstyle-picks": ["hair=bowl&tone=black&shirt=tank&wall=grey&x=540&y=640&s=0.9"],
+  "reference-card": [BEFORE],
+  "makeover-flash": [BEFORE, AFTER, 1.6],
+  "scissors-cut": [BEFORE, AFTER, 1],
+  "side-keywords": ["hair=curly&tone=brown&shirt=rust&wall=blue&x=540&y=690&s=0.95"],
+  "inner-voice": [BEFORE],
+  "hair-meter": [CURTAIN],
+  "client-review": ["hair=bob&tone=brown&shirt=denim&wall=warm&x=540&y=620&s=1&smile=1"],
+};
+
+async function salon(query, width, height, output) {
+  const page = await open("scripts/art/salon.html?" + query, width, height, 1);
+  const png = `${output}.png`;
+  await page.screenshot({ path: png });
+  ffmpeg("-i", png, "-quality", "84", output);
+  rmSync(png);
+  await page.context().close();
 }
 
 async function renderTemplate(name) {
@@ -105,10 +155,35 @@ async function renderTemplate(name) {
   }
   const stills = readdirSync(frames).sort();
 
+  const backdrop = BACKDROPS[name];
+  if (backdrop) {
+    const pictures = [];
+    for (const query of backdrop.slice(0, 2)) {
+      const file = join(tmpdir(), `cut-template-${process.pid}.webp`);
+      await salon(query, width, height, file);
+      pictures.push(`data:image/webp;base64,${readFileSync(file, "base64")}`);
+      rmSync(file);
+    }
+    await page.evaluate(async ({ pictures, name }) => {
+      for (const src of pictures.reverse()) {
+        const img = document.createElement("img");
+        img.src = src;
+        img.className = "preview-backdrop";
+        img.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1";
+        await img.decode();
+        const root = document.querySelector(`[data-composition-id="${name}"]`);
+        root.style.isolation = "isolate";
+        root.prepend(img);
+      }
+    }, { pictures, name });
+  }
+
   const seek = async (time, frame) => {
     const still = video ? readFileSync(join(frames, stills[Math.min(frame, stills.length - 1)]), "base64") : null;
     await page.evaluate(
-      async ({ time, still, name }) => {
+      async ({ time, still, name, cut }) => {
+        const [, second] = document.querySelectorAll(".preview-backdrop");
+        if (second) second.style.visibility = time >= cut ? "visible" : "hidden";
         const img = still && document.querySelector("img.clip");
         if (img) {
           img.src = `data:image/jpeg;base64,${still}`;
@@ -121,7 +196,7 @@ async function renderTemplate(name) {
           clip.style.visibility = shown ? "visible" : "hidden";
         }
       },
-      { time, still, name },
+      { time, still, name, cut: backdrop?.[2] ?? 0 },
     );
   };
 
@@ -137,6 +212,7 @@ async function renderTemplate(name) {
 
 try {
   if (args.includes("--art")) await drawArt();
+  if (args.includes("--art") || args.includes("--salon")) await drawSalon();
   const all = JSON.parse(readFileSync(join(ROOT, "registry.json"), "utf8")).items.map((item) => item.name);
   for (const name of names.length > 0 ? names : all) {
     await renderTemplate(name);
