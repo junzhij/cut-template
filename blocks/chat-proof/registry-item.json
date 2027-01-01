@@ -1,0 +1,111 @@
+{
+  "name": "chat-proof",
+  "type": "hyperframes:block",
+  "title": "聊天记录放大一句",
+  "description": "聊天消息逐条弹出，讲到关键一句时其余变淡，这一句放大到画面中间。适合展示客户反馈、对话剧情和咨询过程。",
+  "tags": [
+    "通用",
+    "竖屏",
+    "聊天",
+    "客户反馈",
+    "口碑",
+    "对话",
+    "剧情",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 7.5,
+  "params": [
+    {
+      "key": "name",
+      "label": "对方称呼",
+      "type": "text",
+      "default": "一位顾客"
+    },
+    {
+      "key": "msg1",
+      "label": "对方第一句",
+      "type": "text",
+      "default": "在吗，东西收到了"
+    },
+    {
+      "key": "msg2",
+      "label": "我方回复",
+      "type": "text",
+      "default": "有问题随时说"
+    },
+    {
+      "key": "msg3",
+      "label": "对方第二句",
+      "type": "text",
+      "default": "本来只想试试"
+    },
+    {
+      "key": "key",
+      "label": "关键一句",
+      "type": "text",
+      "default": "现在全家都在用"
+    },
+    {
+      "key": "note",
+      "label": "底部说明",
+      "type": "text",
+      "default": "已征得本人同意"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#9be36b"
+    },
+    {
+      "key": "ground",
+      "label": "背景色",
+      "type": "color",
+      "default": "#dfe9e2"
+    },
+    {
+      "key": "ink",
+      "label": "文字色",
+      "type": "color",
+      "default": "#17251d"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "chat-proof.html",
+      "target": "compositions/chat-proof.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/chat-proof/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "name": "vote-split-ending",
+  "type": "hyperframes:block",
+  "title": "二选一投票片尾",
+  "description": "画面斜着分成两半，两个选项互相推挤，最后停在中间，请观众在评论区选一边。适合片尾互动和引导评论。",
+  "tags": [
+    "通用",
+    "竖屏",
+    "片尾",
+    "互动",
+    "投票",
+    "评论",
+    "二选一",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 6,
+  "params": [
+    {
+      "key": "question",
+      "label": "问题",
+      "type": "text",
+      "default": "你站哪一边"
+    },
+    {
+      "key": "a",
+      "label": "选项一",
+      "type": "text",
+      "default": "早起派"
+    },
+    {
+      "key": "b",
+      "label": "选项二",
+      "type": "text",
+      "default": "熬夜派"
+    },
+    {
+      "key": "codeA",
+      "label": "选项一怎么留言",
+      "type": "text",
+      "default": "评论区扣 1"
+    },
+    {
+      "key": "codeB",
+      "label": "选项二怎么留言",
+      "type": "text",
+      "default": "评论区扣 2"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#ff4f79"
+    },
+    {
+      "key": "ground",
+      "label": "上半颜色",
+      "type": "color",
+      "default": "#ffd23f"
+    },
+    {
+      "key": "ink",
+      "label": "深色文字",
+      "type": "color",
+      "default": "#1d1836"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "vote-split-ending.html",
+      "target": "compositions/vote-split-ending.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/vote-split-ending/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

@@ -120,6 +120,7 @@ const BACKDROPS = {
   "reference-card": [BEFORE],
   "makeover-flash": [BEFORE, AFTER, 1.6],
   "scissors-cut": [BEFORE, AFTER, 1],
+  "elevator-floors": ["hair=curly&tone=brown&shirt=rust&wall=blue&x=540&y=690&s=0.95", "hair=bob&tone=brown&shirt=denim&wall=warm&x=540&y=690&s=1&smile=1", 1.4],
   "side-keywords": ["hair=curly&tone=brown&shirt=rust&wall=blue&x=540&y=690&s=0.95"],
   "inner-voice": [BEFORE],
   "hair-meter": [CURTAIN],

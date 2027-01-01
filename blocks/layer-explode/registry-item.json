@@ -1,0 +1,135 @@
+{
+  "name": "layer-explode",
+  "type": "hyperframes:block",
+  "title": "分层拆解",
+  "description": "一件物品沿垂直方向拆成四层悬浮，逐层标出名称，最后重新合上。适合讲产品结构、用料和服务包含哪些内容。",
+  "tags": [
+    "通用",
+    "竖屏",
+    "产品",
+    "结构",
+    "用料",
+    "拆解",
+    "材质",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 7.5,
+  "params": [
+    {
+      "key": "title",
+      "label": "标题",
+      "type": "text",
+      "default": "里面有什么"
+    },
+    {
+      "key": "layer1",
+      "label": "第一层",
+      "type": "text",
+      "default": "亲肤面料"
+    },
+    {
+      "key": "color1",
+      "label": "第一层颜色",
+      "type": "color",
+      "default": "#f2b8a2"
+    },
+    {
+      "key": "layer2",
+      "label": "第二层",
+      "type": "text",
+      "default": "透气棉层"
+    },
+    {
+      "key": "color2",
+      "label": "第二层颜色",
+      "type": "color",
+      "default": "#f7e3b0"
+    },
+    {
+      "key": "layer3",
+      "label": "第三层",
+      "type": "text",
+      "default": "承托弹簧"
+    },
+    {
+      "key": "color3",
+      "label": "第三层颜色",
+      "type": "color",
+      "default": "#8fb8ad"
+    },
+    {
+      "key": "layer4",
+      "label": "第四层",
+      "type": "text",
+      "default": "防滑底布"
+    },
+    {
+      "key": "color4",
+      "label": "第四层颜色",
+      "type": "color",
+      "default": "#4a5f7a"
+    },
+    {
+      "key": "end",
+      "label": "合上后的话",
+      "type": "text",
+      "default": "四层一起托住你"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#d1495b"
+    },
+    {
+      "key": "ground",
+      "label": "背景色",
+      "type": "color",
+      "default": "#ece7dd"
+    },
+    {
+      "key": "ink",
+      "label": "文字色",
+      "type": "color",
+      "default": "#22262b"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "layer-explode.html",
+      "target": "compositions/layer-explode.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/layer-explode/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

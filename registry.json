@@ -133,6 +133,54 @@
     {
       "name": "chair-spin-reveal",
       "type": "hyperframes:block"
+    },
+    {
+      "name": "search-box-question",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "myth-strike",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "read-along-highlight",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "people-dots-ratio",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "coin-stack-compare",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "balance-scale-choice",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "metro-line-steps",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "layer-explode",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "chat-proof",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "receipt-math",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "elevator-floors",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "vote-split-ending",
+      "type": "hyperframes:block"
     }
   ]
 }

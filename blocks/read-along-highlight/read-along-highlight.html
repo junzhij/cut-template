@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>read-along-highlight</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #rah-root {
+        --rah-own-ground: #14213d;
+        --rah-own-ink: #f6f3ea;
+        --rah-own-accent: #ffb627;
+        --rah-ground: var(--rah-own-ground);
+        --rah-ink: var(--rah-own-ink);
+        --rah-accent: var(--rah-own-accent);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        color: var(--rah-ink);
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+        font-weight: 700;
+      }
+      #rah-root[data-palette$="-project"] {
+        --rah-ground: var(--ground, var(--rah-own-ground));
+        --rah-ink: var(--ink, var(--rah-own-ink));
+        --rah-accent: var(--accent, var(--rah-own-accent));
+      }
+      :where(#rah-root) * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      .rah-all {
+        position: absolute;
+        inset: 0;
+      }
+      #rah-root { background: var(--rah-ground); }
+      #rah-words { position: absolute; left: 80px; top: 450px; width: 920px; }
+      .rah-line { font-size: 140px; line-height: 1.5; white-space: nowrap; transform-origin: 0 50%; }
+      .rah-line span { opacity: 0.2; }
+      #rah-line-3 { color: var(--rah-accent); }
+    </style>
+  </head>
+  <body>
+    <div
+      id="rah-root"
+      data-composition-id="read-along-highlight"
+      data-palette="palette-own"
+      data-start="0"
+      data-duration="8"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="7"
+    >
+      <section id="rah-scene" class="clip rah-all" data-start="0" data-duration="8" data-track-index="0">
+        <div id="rah-words">
+          <p id="rah-line-1" class="rah-line">不是你不努力</p>
+          <p id="rah-line-2" class="rah-line">是你每天都在</p>
+          <p id="rah-line-3" class="rah-line">重新开始</p>
+          <p id="rah-line-4" class="rah-line">先把昨天的做完</p>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const root = document.getElementById("rah-root");
+
+        // Shrinks one-line texts whose replacement is longer than its space; lines given together
+        // keep one size. Widths are estimated from the characters, so no font has to be loaded.
+        function fit(selector, width) {
+          const lines = Array.from(document.querySelectorAll(selector));
+          const sizes = lines.map(function (el) {
+            const ems = Array.from(el.textContent.trim()).reduce(function (sum, c) {
+              return sum + (c > "\u2e7f" ? 1 : /[A-Z@%&]/.test(c) ? 0.72 : c === " " ? 0.28 : 0.6);
+            }, 0);
+            const css = getComputedStyle(el);
+            const size = parseFloat(css.fontSize);
+            return Math.min(size, width / Math.max(ems * (1 + (parseFloat(css.letterSpacing) || 0) / size), 1));
+          });
+          lines.forEach(function (el) {
+            el.style.fontSize = Math.min.apply(null, sizes) + "px";
+          });
+        }
+
+        fit("#rah-line-1, #rah-line-2, #rah-line-4", 920);
+        fit("#rah-line-3", 760);
+        tl.fromTo("#rah-words", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0);
+        // Every line gets time in proportion to its length, with a breath between lines
+        const lines = Array.from(root.querySelectorAll(".rah-line"));
+        const total = lines.reduce(function (sum, line) { return sum + Array.from(line.textContent.trim()).length; }, 0);
+        const beat = 4.8 / total;
+        let at = 0.6;
+        lines.forEach(function (line, n) {
+          const chars = Array.from(line.textContent.trim());
+          line.textContent = "";
+          if (n === 2) tl.to(line, { scale: 1.2, duration: 0.5, ease: "back.out(2)" }, at);
+          chars.forEach(function (c) {
+            const span = document.createElement("span");
+            span.textContent = c === " " ? "\u00a0" : c;
+            line.appendChild(span);
+            tl.to(span, { opacity: 1, duration: 0.16, ease: "power1.out" }, at);
+            at += beat;
+          });
+          at += 0.3;
+        });
+
+        tl.to({}, { duration: 0.01 }, 7.99);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["read-along-highlight"] = tl;
+      })();
+    </script>
+  </body>
+</html>

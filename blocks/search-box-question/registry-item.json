@@ -1,0 +1,111 @@
+{
+  "name": "search-box-question",
+  "type": "hyperframes:block",
+  "title": "搜索框提问",
+  "description": "搜索框里逐字打出问题，联想词一条条掉下来，最后选中今天要讲的那一条。适合口播开场和回答观众常问的事。",
+  "tags": [
+    "通用",
+    "竖屏",
+    "开场",
+    "提问",
+    "搜索",
+    "口播",
+    "知识",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 6,
+  "params": [
+    {
+      "key": "query",
+      "label": "输入的文字",
+      "type": "text",
+      "default": "为什么"
+    },
+    {
+      "key": "hint1",
+      "label": "联想词一，接在问题后面",
+      "type": "text",
+      "default": "总是睡不够"
+    },
+    {
+      "key": "hint2",
+      "label": "联想词二（被选中），接在问题后面",
+      "type": "text",
+      "default": "越睡越累"
+    },
+    {
+      "key": "hint3",
+      "label": "联想词三，接在问题后面",
+      "type": "text",
+      "default": "周末反而更困"
+    },
+    {
+      "key": "hint4",
+      "label": "联想词四，接在问题后面",
+      "type": "text",
+      "default": "午睡起来头疼"
+    },
+    {
+      "key": "answer",
+      "label": "选中后的一句话",
+      "type": "text",
+      "default": "今天把它讲清楚"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#ffcf3f"
+    },
+    {
+      "key": "ground",
+      "label": "背景色",
+      "type": "color",
+      "default": "#dfe8f5"
+    },
+    {
+      "key": "ink",
+      "label": "文字色",
+      "type": "color",
+      "default": "#16203a"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "search-box-question.html",
+      "target": "compositions/search-box-question.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/search-box-question/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "name": "myth-strike",
+  "type": "hyperframes:block",
+  "title": "划掉常识",
+  "description": "一句大家相信的话被粗笔划掉、往下沉，新的说法重重落在上面。适合纠正误区、观点口播的开场。",
+  "tags": [
+    "通用",
+    "竖屏",
+    "开场",
+    "观点",
+    "误区",
+    "花字",
+    "知识",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 6,
+  "params": [
+    {
+      "key": "lead",
+      "label": "引子",
+      "type": "text",
+      "default": "很多人以为"
+    },
+    {
+      "key": "myth",
+      "label": "旧说法",
+      "type": "text",
+      "default": "贵的就是好的"
+    },
+    {
+      "key": "truth",
+      "label": "新说法",
+      "type": "text",
+      "default": "合适才是好的"
+    },
+    {
+      "key": "note",
+      "label": "补一句理由",
+      "type": "text",
+      "default": "先想清楚拿来做什么"
+    },
+    {
+      "key": "accent",
+      "label": "强调色",
+      "type": "color",
+      "default": "#fff1d6"
+    },
+    {
+      "key": "ground",
+      "label": "背景色",
+      "type": "color",
+      "default": "#f0553a"
+    },
+    {
+      "key": "ink",
+      "label": "文字色",
+      "type": "color",
+      "default": "#1c0f0c"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "myth-strike.html",
+      "target": "compositions/myth-strike.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/myth-strike/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}
