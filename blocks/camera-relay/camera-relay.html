@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>camera-relay</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #crl-root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      .crl-cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+      .crl-cam > * { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    </style>
+  </head>
+  <body>
+    <!-- data-head: where the head is in the first and the last of the take's 24 frames, as
+         "middle of the head x, top of the hair y, width of the hair" in 1080 x 1920 -->
+    <div
+      id="crl-root"
+      data-composition-id="camera-relay"
+      data-start="0"
+      data-duration="3.2"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="1.1"
+    >
+      <div class="crl-cam" data-head="505,482,306/526,434,344"><video class="clip" src="assets/take-1.mp4" data-start="0" data-duration="0.8" data-track-index="0" muted playsinline></video></div>
+      <div class="crl-cam" data-head="580,466,336/577,380,404"><video class="clip" src="assets/take-2.mp4" data-start="0.8" data-duration="0.8" data-track-index="0" muted playsinline></video></div>
+      <div class="crl-cam" data-head="474,350,414/483,426,350"><video class="clip" src="assets/take-3.mp4" data-start="1.6" data-duration="0.8" data-track-index="0" muted playsinline></video></div>
+      <div class="crl-cam" data-head="519,392,358/520,482,308"><video class="clip" src="assets/take-4.mp4" data-start="2.4" data-duration="0.8" data-track-index="0" muted playsinline></video></div>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const W = 1080, H = 1920, LEN = 0.8;
+        const LEAVE = 0.27, ARRIVE = 0.33; // seconds the frame needs to reach the meeting point and to leave it
+        const cams = Array.from(document.querySelectorAll(".crl-cam"));
+        const heads = cams.map((el) =>
+          el.dataset.head.split("/").map((part) => {
+            const [x, y, w] = part.split(",").map(Number);
+            return { x, y, w };
+          }));
+
+        // At every cut both takes move to the same head: halfway between where the two heads are
+        function plan(base) {
+          const rest = { scale: base, x: (W / 2) * (1 - base), y: (H / 2) * (1 - base) };
+          const seen = (h) => ({ x: h.x * base + rest.x, y: h.y * base + rest.y, w: h.w * base });
+          const onto = (h, m) => ({ scale: m.w / h.w, x: m.x - (m.w / h.w) * h.x, y: m.y - (m.w / h.w) * h.y });
+          const cuts = heads.slice(1).map((next, i) => {
+            const a = seen(heads[i][1]), b = seen(next[0]);
+            const meet = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, w: (a.w + b.w) / 2 };
+            return { out: onto(heads[i][1], meet), in: onto(next[0], meet) };
+          });
+          return { rest, cuts };
+        }
+        const covers = (t) => t.x <= 0 && t.y <= 0 && t.scale * W + t.x >= W && t.scale * H + t.y >= H;
+        // The smallest enlargement that never shows an edge; takes that differ too much stop at 1.5
+        let base = 1.06;
+        while (base < 1.5 && !plan(base).cuts.every((c) => covers(c.out) && covers(c.in))) base += 0.01;
+        const { rest, cuts } = plan(base);
+
+        cams.forEach((cam, i) => {
+          const start = i * LEN;
+          if (i > 0) tl.fromTo(cam, cuts[i - 1].in, { ...rest, duration: ARRIVE, ease: "power2.out" }, start);
+          else tl.set(cam, rest, 0);
+          if (i < cuts.length) tl.fromTo(cam, rest, { ...cuts[i].out, duration: LEAVE, ease: "power1.in", immediateRender: false }, start + LEN - LEAVE);
+        });
+        tl.set({}, {}, cams.length * LEN);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["camera-relay"] = tl;
+      })();
+    </script>
+  </body>
+</html>
