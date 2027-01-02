@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>hair-flow</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #hfw-root {
+        --hfw-own-accent: #f0a347;
+        --hfw-accent: var(--hfw-own-accent);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0e0c0b;
+        color: #f7f1e6;
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+      }
+      #hfw-root[data-palette$="-project"] { --hfw-accent: var(--accent, var(--hfw-own-accent)); }
+      :where(#hfw-root) * { box-sizing: border-box; margin: 0; }
+      #hfw-root video, #hfw-lines { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #hfw-shade { position: absolute; left: 0; right: 0; bottom: 0; height: 760px; background: linear-gradient(rgba(14, 12, 11, 0), rgba(14, 12, 11, 0.94) 46%); }
+      #hfw-lines path { fill: none; stroke: #f7f1e6; stroke-width: 3; }
+      #hfw-lines .dot { fill: #f7f1e6; }
+      #hfw-lines .ring { fill: none; stroke: var(--hfw-accent); stroke-width: 4; }
+      .hfw-tag { position: absolute; left: 0; top: 0; height: 84px; padding: 0 32px; border-radius: 42px; border: 2px solid rgba(247, 241, 230, 0.5); background: rgba(20, 17, 15, 0.86); font-size: 46px; font-weight: 700; line-height: 80px; white-space: nowrap; visibility: hidden; }
+      .hfw-step { position: absolute; left: 64px; right: 64px; top: 1440px; white-space: nowrap; visibility: hidden; }
+      .hfw-step h2 { width: max-content; font-size: 128px; font-weight: 900; line-height: 1.24; letter-spacing: 0.01em; }
+      .hfw-step p { width: max-content; margin-top: 6px; font-size: 50px; font-weight: 500; line-height: 1.4; color: rgba(247, 241, 230, 0.86); }
+      .hfw-clip { overflow: hidden; }
+      #hfw-bar { height: 18px; margin-top: 26px; border-radius: 9px; background: linear-gradient(90deg, #1f83cf, #a9cfd2 32%, #f2cf85 62%, #f0603a); transform-origin: 0 50%; }
+      #hfw-ends { display: flex; justify-content: space-between; margin-top: 14px; font-size: 48px; font-weight: 500; }
+    </style>
+  </head>
+  <body>
+    <!-- data-track: where the dot sits on the picture every 0.1 s from data-at on, as x,y in 1080 x 1920 -->
+    <div
+      id="hfw-root"
+      data-composition-id="hair-flow"
+      data-palette="palette-own"
+      data-start="0"
+      data-duration="9.5"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="4.3"
+    >
+      <video class="clip" src="assets/take.mp4" data-start="0" data-duration="9.5" data-track-index="0" muted playsinline></video>
+      <div id="hfw-shade"></div>
+      <svg id="hfw-lines" viewBox="0 0 1080 1920"></svg>
+      <p class="hfw-tag" data-at="0.3" data-reach="-400"
+        data-track="577,798 575,805 573,814 570,824 566,834 562,844 557,854 552,863 546,869 540,874 534,875 524,873 508,868 488,858 464,845 437,828 409,807">发旋</p>
+      <p class="hfw-tag" data-at="3.2" data-reach="-190"
+        data-track="857,492 861,498 858,501 851,501 841,499 831,495 822,490 814,485 807,478 801,471 796,464 790,458 785,451 780,445 774,440 768,436 760,433">往前落</p>
+      <p class="hfw-tag" data-at="3.2" data-reach="330"
+        data-track="491,869 445,845 403,822 367,799 339,778 317,761 302,747 292,735 284,724 277,714 272,705 267,697 263,689 259,682 255,676 251,671 247,667">往后收</p>
+      <p class="hfw-tag" data-at="5.6" data-reach="250"
+        data-track="837,725 825,729 809,733 790,736 769,739 749,741 732,742 715,743 698,744 681,745 663,746 646,747 629,747 614,748 600,748 589,748 580,748 575,748 573,748 579,748">最短</p>
+      <p class="hfw-tag" data-at="5.6" data-reach="-250"
+        data-track="566,559 520,559 475,559 434,559 398,559 369,558 346,557 328,557 310,556 294,555 280,554 267,553 256,552 247,551 239,551 234,550 230,549 228,549 227,549 229,549">最长</p>
+      <div class="hfw-step" data-from="0.25" data-to="1.9"><div class="hfw-clip"><h2>先找头顶的旋</h2></div><p>头发都从这里长出去</p></div>
+      <div class="hfw-step" data-from="2.05" data-to="4.85"><div class="hfw-clip"><h2>再看走向</h2></div><p>顺着它剪，头发自己会归位</p></div>
+      <div class="hfw-step" data-from="5.2" data-to="7.6">
+        <div class="hfw-clip"><h2>长短分布</h2></div>
+        <div id="hfw-bar"></div>
+        <div id="hfw-ends"><span>1 cm</span><span>8 cm</span></div>
+      </div>
+      <div class="hfw-step" data-from="8.1"><div class="hfw-clip"><h2>顺着发流剪</h2></div><p>洗完吹干就有型</p></div>
+    </div>
+
+    <script>
+      (function () {
+        const END = 9.5, WIDE = 952;
+        const tl = gsap.timeline({ paused: true });
+        const svg = document.getElementById("hfw-lines");
+        const tags = document.querySelectorAll(".hfw-tag");
+        svg.innerHTML = '<g><path /><circle class="ring" /><circle class="dot" /></g>'.repeat(tags.length);
+        const fit = (el, size) => {
+          el.style.fontSize = size + "px";
+          const wide = el.scrollWidth;
+          if (wide > WIDE) el.style.fontSize = Math.floor((size * WIDE) / wide) + "px";
+        };
+
+        document.querySelectorAll(".hfw-step").forEach((step) => {
+          const from = Number(step.dataset.from), to = Number(step.dataset.to), heading = step.querySelector("h2"), line = step.querySelector("p");
+          fit(heading, 128);
+          tl.set(step, { visibility: "visible" }, from);
+          tl.fromTo(heading, { yPercent: 105 }, { yPercent: 0, duration: 0.65, ease: "expo.out" }, from);
+          if (line) {
+            fit(line, 50);
+            tl.fromTo(line, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, from + 0.22);
+          }
+          if (to) tl.to(step, { autoAlpha: 0, y: -20, duration: 0.2, ease: "power2.in" }, to - 0.2);
+        });
+        tl.fromTo("#hfw-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power3.inOut" }, 5.3);
+        tl.fromTo("#hfw-ends span", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", stagger: 0.35 }, 5.5);
+
+        // A dot that stays on the hair, a line that grows out of it, a tag at the end of the line
+        tags.forEach((tag, n) => {
+          const at = Number(tag.dataset.at), reach = Number(tag.dataset.reach), track = tag.dataset.track.trim().split(/\s+/).map((p) => p.split(",").map(Number));
+          const span = (track.length - 1) / 10, wide = tag.offsetWidth, begin = at + [0.35, 0.15, 0.4, 0.5, 0.25][n];
+          const group = svg.children[n], [path, ring, dot] = group.children;
+          const state = {
+            now: at, run: 0, size: 0,
+            set t(t) { this.now = t; this.paint(); }, get t() { return this.now; },
+            set grow(v) { this.run = v; this.paint(); }, get grow() { return this.run; },
+            set r(v) { this.size = v; this.paint(); }, get r() { return this.size; },
+            paint() {
+              const k = gsap.utils.clamp(0, track.length - 1.001, (this.now - at) * 10), i = Math.floor(k);
+              const [x, y] = [0, 1].map((axis) => track[i][axis] + (track[i + 1][axis] - track[i][axis]) * (k - i));
+              for (const c of [ring, dot]) { c.setAttribute("cx", x); c.setAttribute("cy", y); }
+              dot.setAttribute("r", Math.max(this.size, 0));
+              path.setAttribute("d", `M${x} ${y}v${reach * this.run}`);
+              const left = gsap.utils.clamp(40, 1040 - wide, x - wide / 2);
+              tag.style.transform = `translate(${left}px, ${y + reach - (reach < 0 ? 84 : 0)}px)`;
+            },
+          };
+          state.paint();
+          tl.fromTo(state, { t: at }, { t: at + span, duration: span, ease: "none", immediateRender: false }, at);
+          tl.fromTo(group, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.1 }, begin);
+          tl.fromTo(state, { r: 0 }, { r: 13, duration: 0.35, ease: "back.out(2.4)", immediateRender: false }, begin);
+          tl.fromTo(ring, { attr: { r: 14 }, opacity: 1 }, { attr: { r: 62 }, opacity: 0, duration: 0.9, ease: "power2.out" }, begin + 0.1);
+          tl.fromTo(state, { grow: 0 }, { grow: 1, duration: 0.4, ease: "power2.inOut", immediateRender: false }, begin + 0.1);
+          tl.fromTo(tag, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25, ease: "power2.out" }, begin + 0.4);
+          tl.to([group, tag], { autoAlpha: 0, duration: 0.2, ease: "none" }, at + span - 0.2);
+        });
+        tl.set({}, {}, END);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["hair-flow"] = tl;
+      })();
+    </script>
+  </body>
+</html>

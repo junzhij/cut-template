@@ -1,0 +1,154 @@
+{
+  "name": "hair-flow",
+  "type": "hyperframes:block",
+  "title": "发流走向解析",
+  "description": "从发旋画出一条条发流线，镜头从头顶绕到正面，再用颜色显示哪里长、哪里短，最后回到成品发型。深色影棚质感，文字都能改。",
+  "tags": [
+    "发型",
+    "解析",
+    "发流",
+    "发旋",
+    "长短",
+    "讲解",
+    "3D",
+    "竖屏",
+    "理发",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 9.5,
+  "params": [
+    {
+      "key": "crown",
+      "label": "发旋标签",
+      "type": "text",
+      "default": "发旋"
+    },
+    {
+      "key": "front",
+      "label": "前面标签",
+      "type": "text",
+      "default": "往前落"
+    },
+    {
+      "key": "side",
+      "label": "侧面标签",
+      "type": "text",
+      "default": "往后收"
+    },
+    {
+      "key": "short",
+      "label": "最短处标签",
+      "type": "text",
+      "default": "最短"
+    },
+    {
+      "key": "long",
+      "label": "最长处标签",
+      "type": "text",
+      "default": "最长"
+    },
+    {
+      "key": "step1",
+      "label": "第一步标题",
+      "type": "text",
+      "default": "先找头顶的旋"
+    },
+    {
+      "key": "note1",
+      "label": "第一步说明",
+      "type": "text",
+      "default": "头发都从这里长出去"
+    },
+    {
+      "key": "step2",
+      "label": "第二步标题",
+      "type": "text",
+      "default": "再看走向"
+    },
+    {
+      "key": "note2",
+      "label": "第二步说明",
+      "type": "text",
+      "default": "顺着它剪，头发自己会归位"
+    },
+    {
+      "key": "step3",
+      "label": "第三步标题",
+      "type": "text",
+      "default": "长短分布"
+    },
+    {
+      "key": "least",
+      "label": "色条短端",
+      "type": "text",
+      "default": "1 cm"
+    },
+    {
+      "key": "most",
+      "label": "色条长端",
+      "type": "text",
+      "default": "8 cm"
+    },
+    {
+      "key": "step4",
+      "label": "结尾标题",
+      "type": "text",
+      "default": "顺着发流剪"
+    },
+    {
+      "key": "note4",
+      "label": "结尾说明",
+      "type": "text",
+      "default": "洗完吹干就有型"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    },
+    {
+      "key": "accent",
+      "label": "标记圆环颜色",
+      "type": "color",
+      "default": "#f0a347"
+    }
+  ],
+  "files": [
+    {
+      "path": "hair-flow.html",
+      "target": "compositions/hair-flow.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "assets/take.mp4",
+      "target": "compositions/hair-flow/assets/take.mp4",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/hair-flow/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

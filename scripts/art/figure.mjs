@@ -22,21 +22,36 @@ export const at = (keys, t) => {
 
 // Draws frame after frame into <folder>/000.png and on; frames that are already there are kept,
 // so a stopped run goes on where it was. optionsAt(seconds) gives the options of draw().
+// scene is the page that draws. part [i, n] draws only every n-th frame, so that n runs share the work.
 // cutout leaves the wall out and keeps the ground transparent.
-export async function film({ out, width, step = 1, frames, optionsAt, cutout = false }) {
+export async function film({ out, width, step = 1, frames, optionsAt, cutout = false, scene = "mannequin.html", part: [turn, turns] = [0, 1] }) {
   mkdirSync(out, { recursive: true });
   const browser = await chromium.launch({
     args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
   });
   const page = await browser.newPage({ viewport: { width, height: (width * 16) / 9 } });
   page.setDefaultTimeout(0);
-  await page.goto(`${new URL("mannequin.html", import.meta.url)}?w=${width}${cutout ? "&layer=cutout" : ""}`);
+  await page.goto(`${new URL(scene, import.meta.url)}?w=${width}${cutout ? "&layer=cutout" : ""}`);
   await page.addStyleTag({ content: `#c{width:${width}px!important}` });
   for (let frame = 0; frame < frames; frame += step) {
     const path = `${out}/${String(frame).padStart(3, "0")}.png`;
-    if (existsSync(path)) continue;
+    if (existsSync(path) || (frame / step) % turns !== turn) continue;
     await page.evaluate((options) => window.draw(options), optionsAt(frame / 30));
     await page.screenshot({ path, omitBackground: cutout });
   }
   await browser.close();
+}
+
+// Where points of the scene are on a 1080 x 1920 picture at the given seconds
+export async function track(scene, seconds, optionsAt) {
+  const browser = await chromium.launch({
+    args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
+  });
+  const page = await browser.newPage();
+  page.setDefaultTimeout(0);
+  await page.goto(`${new URL(scene, import.meta.url)}?w=360`);
+  const places = [];
+  for (const t of seconds) places.push(await page.evaluate((options) => window.draw(options), { ...optionsAt(t), still: true }));
+  await browser.close();
+  return places;
 }

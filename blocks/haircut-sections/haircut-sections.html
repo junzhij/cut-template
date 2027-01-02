@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>haircut-sections</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #hcs-root {
+        --hcs-own-ink: #2a2420;
+        --hcs-ink: var(--hcs-own-ink);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #d9d0c2;
+        color: var(--hcs-ink);
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+      }
+      #hcs-root[data-palette$="-project"] { --hcs-ink: var(--fg, var(--hcs-own-ink)); }
+      :where(#hcs-root) * { box-sizing: border-box; margin: 0; }
+      #hcs-root video, #hcs-lines { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #hcs-shade { position: absolute; left: 0; right: 0; bottom: 0; height: 640px; background: linear-gradient(rgba(208, 199, 184, 0), rgb(208, 199, 184) 30%); opacity: 0; }
+      #hcs-lines path { fill: none; stroke: var(--tone); stroke-width: 4; }
+      #hcs-lines circle { fill: #fff; stroke: var(--tone); stroke-width: 7; }
+      .hcs-title, .hcs-part { position: absolute; left: 64px; right: 64px; white-space: nowrap; visibility: hidden; }
+      .hcs-title { top: 1452px; }
+      .hcs-title h1 { display: flex; overflow: hidden; font-size: 176px; font-weight: 900; line-height: 1.22; letter-spacing: 0.02em; }
+      .hcs-title h1 span { display: block; white-space: pre; }
+      .hcs-title p { width: max-content; font-size: 50px; font-weight: 500; line-height: 1.4; }
+      .hcs-part { top: 1470px; }
+      .hcs-rule { height: 4px; background: var(--tone); transform-origin: 0 50%; }
+      .hcs-part[data-from="right"] .hcs-rule { transform-origin: 100% 50%; }
+      .hcs-row { display: flex; align-items: baseline; justify-content: space-between; margin-top: 22px; overflow: hidden; }
+      .hcs-row h2 { font-size: 112px; font-weight: 900; line-height: 1.25; }
+      .hcs-row b { font-size: 112px; font-weight: 300; line-height: 1.25; font-variant-numeric: tabular-nums; }
+      .hcs-part p { width: max-content; margin-top: 2px; font-size: 50px; font-weight: 500; line-height: 1.4; }
+    </style>
+  </head>
+  <body>
+    <!-- data-track: where the dot sits on the picture every 0.1 s from data-at on, as x,y in 1080 x 1920 -->
+    <div
+      id="hcs-root"
+      data-composition-id="haircut-sections"
+      data-palette="palette-own"
+      data-start="0"
+      data-duration="11.5"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="3.4"
+    >
+      <video class="clip" src="assets/take.mp4" data-start="0" data-duration="11.5" data-track-index="0" muted playsinline></video>
+      <div id="hcs-shade"></div>
+      <svg id="hcs-lines" viewBox="0 0 1080 1920"></svg>
+      <div class="hcs-title"><h1>短碎盖</h1><p>分四个区剪，先看清楚每一块</p></div>
+      <div class="hcs-part" data-from="left" data-at="2.5" style="--tone: #d9482b"
+        data-track="335,470 319,469 301,467 289,465 282,465 276,465 271,464 265,463 260,463 255,462 250,461 245,460 239,460 233,459 226,459 218,459 210,459 203,461">
+        <div class="hcs-rule"></div>
+        <div class="hcs-row"><h2>刘海</h2><b>8 cm</b></div>
+        <p>点剪，剪出碎感</p>
+      </div>
+      <div class="hcs-part" data-from="right" data-at="4.2" style="--tone: #b98412"
+        data-track="563,153 562,143 560,136 558,141 555,155 553,166 552,168 551,168 551,169 551,169 550,169 550,168 550,168 549,167 549,166 548,165 548,164 547,166">
+        <div class="hcs-rule"></div>
+        <div class="hcs-row"><h2>顶区</h2><b>6 cm</b></div>
+        <p>滑剪去量，吹起来更蓬</p>
+      </div>
+      <div class="hcs-part" data-from="down" data-at="5.9" style="--tone: #2f7f9f"
+        data-track="767,843 754,833 725,798 682,747 638,698 603,665 587,661 576,660 567,660 560,659 554,659 549,659 544,658 538,658 530,658 521,658 510,657 496,657">
+        <div class="hcs-rule"></div>
+        <div class="hcs-row"><h2>两侧</h2><b>1.2 cm</b></div>
+        <p>推子搭梳子，往上收干净</p>
+      </div>
+      <div class="hcs-part" data-from="down" data-at="7.6" style="--tone: #5c8a3c"
+        data-track="1099,604 1110,608 1102,617 1035,630 913,644 788,653 721,657 705,657 692,657 682,657 674,657 668,657 662,657 655,657 647,656 637,656 624,656 605,655">
+        <div class="hcs-rule"></div>
+        <div class="hcs-row"><h2>后脑</h2><b>3 cm</b></div>
+        <p>顺着枕骨留出弧度</p>
+      </div>
+      <div class="hcs-title" id="hcs-end"><h1></h1><p>四块合在一起，就是这一款</p></div>
+    </div>
+
+    <script>
+      (function () {
+        const END = 11.5, WIDE = 952, SPAN = 1.7; // seconds each section is talked about
+        const tl = gsap.timeline({ paused: true });
+        const svg = document.getElementById("hcs-lines");
+        const parts = document.querySelectorAll(".hcs-part");
+        svg.innerHTML = "<g><path /><circle /></g>".repeat(parts.length);
+        const fit = (el, size, room) => {
+          el.style.fontSize = size + "px";
+          const wide = el.scrollWidth;
+          if (wide > room) el.style.fontSize = Math.floor((size * room) / wide) + "px";
+        };
+
+        // The name of the cut, before it comes apart and after it is whole again
+        const [open, close] = document.querySelectorAll(".hcs-title");
+        const name = open.querySelector("h1").textContent;
+        [[open, 0.3, 1.65], [close, 10.25, 0]].forEach(([box, from, to]) => {
+          const heading = box.querySelector("h1"), line = box.querySelector("p");
+          const letters = Array.from(name).map((letter) => Object.assign(document.createElement("span"), { textContent: letter }));
+          heading.style.fontSize = Math.min(176, 900 / Math.max(letters.length, 1)) + "px";
+          heading.replaceChildren(...letters);
+          fit(line, 50, WIDE);
+          tl.set(box, { visibility: "visible" }, from);
+          tl.fromTo(letters, { yPercent: 110 }, { yPercent: 0, duration: 0.7, ease: "expo.out", stagger: 0.07 }, from);
+          tl.fromTo(line, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, from + 0.3);
+          if (to) tl.to(box, { autoAlpha: 0, y: -24, duration: 0.3, ease: "power2.in" }, to);
+        });
+
+        // The foot of the stand fades out under the big words
+        tl.fromTo("#hcs-shade", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.2);
+        tl.to("#hcs-shade", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 1.6);
+        tl.to("#hcs-shade", { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 10);
+
+        // One section after another: the dot lands, the line runs down to the rule, the words come up
+        parts.forEach((part, n) => {
+          const at = Number(part.dataset.at), from = part.dataset.from, track = part.dataset.track.trim().split(/\s+/).map((p) => p.split(",").map(Number));
+          const group = svg.children[n], [path, dot] = group.children;
+          group.style.setProperty("--tone", part.style.getPropertyValue("--tone"));
+          const where = (t) => {
+            const k = gsap.utils.clamp(0, track.length - 1.001, (t - at) * 10), i = Math.floor(k);
+            return [0, 1].map((axis) => track[i][axis] + (track[i + 1][axis] - track[i][axis]) * (k - i));
+          };
+          const state = {
+            now: at, run: 0, size: 0,
+            set t(t) { this.now = t; this.paint(); }, get t() { return this.now; },
+            set grow(v) { this.run = v; this.paint(); }, get grow() { return this.run; },
+            set r(v) { this.size = v; this.paint(); }, get r() { return this.size; },
+            paint() {
+              const [x, y] = where(this.now), down = { left: 66, right: 1014 }[from] ?? x, across = Math.abs(down - x), all = across + 1472 - y, done = all * this.run;
+              const side = Math.min(done, across) * Math.sign(down - x);
+              dot.setAttribute("cx", x); dot.setAttribute("cy", y); dot.setAttribute("r", Math.max(this.size, 0));
+              path.setAttribute("d", `M${x} ${y}h${side}v${Math.max(done - across, 0)}`);
+            },
+          };
+          state.paint();
+          const [h2, b] = part.querySelectorAll("h2, b"), line = part.querySelector("p"), leave = at + SPAN - 0.14;
+          fit(h2, 112, 500); fit(b, 112, 420); fit(line, 50, WIDE);
+          tl.fromTo(state, { t: at }, { t: at + SPAN, duration: SPAN, ease: "none", immediateRender: false }, at);
+          tl.fromTo(group, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.1 }, at + 0.16);
+          tl.fromTo(state, { r: 0 }, { r: 15, duration: 0.35, ease: "back.out(2.4)", immediateRender: false }, at + 0.16);
+          tl.fromTo(state, { grow: 0 }, { grow: 1, duration: 0.3, ease: "power2.inOut", immediateRender: false }, at + 0.2);
+          tl.set(part, { visibility: "visible" }, at + 0.3);
+          tl.fromTo(part.querySelector(".hcs-rule"), { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, at + 0.34);
+          tl.fromTo([h2, b], { yPercent: 105 }, { yPercent: 0, duration: 0.45, ease: "expo.out", stagger: 0.06 }, at + 0.34);
+          tl.fromTo(line, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, at + 0.46);
+          tl.to([part, group], { autoAlpha: 0, duration: 0.14, ease: "none" }, leave);
+        });
+        tl.set({}, {}, END);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["haircut-sections"] = tl;
+      })();
+    </script>
+  </body>
+</html>
