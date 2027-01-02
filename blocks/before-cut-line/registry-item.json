@@ -1,0 +1,75 @@
+{
+  "name": "before-cut-line",
+  "type": "hyperframes:block",
+  "title": "剪前发型分析（简约）",
+  "description": "剪发之前先看懂这头头发：三条细线量出头型，三根发丝标出长度，线条再收到剪后的轮廓，红色就是要剪掉的部分。浅色底、一种强调色，只在结尾有一行可删的字。",
+  "tags": [
+    "发型",
+    "剪前",
+    "分析",
+    "线条",
+    "简约",
+    "3D",
+    "竖屏",
+    "理发",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 8.5,
+  "params": [
+    {
+      "key": "title",
+      "label": "结尾一行字",
+      "type": "text",
+      "default": "先看，再剪"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    },
+    {
+      "key": "ink",
+      "label": "文字颜色",
+      "type": "color",
+      "default": "#2a2420"
+    }
+  ],
+  "files": [
+    {
+      "path": "before-cut-line.html",
+      "target": "compositions/before-cut-line.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "assets/take.mp4",
+      "target": "compositions/before-cut-line/assets/take.mp4",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/before-cut-line/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

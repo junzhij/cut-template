@@ -1,0 +1,76 @@
+{
+  "name": "before-cut-aura",
+  "type": "hyperframes:block",
+  "title": "剪前发型分析（华丽）",
+  "description": "剪发之前先看懂这头头发：光环从头顶扫下来，发丝逐层发亮，光网包住整头再收到剪后的轮廓，该剪掉的头发变成玫红色细丝。全程靠图形动画讲，只在结尾有一行可删的字。",
+  "tags": [
+    "发型",
+    "剪前",
+    "分析",
+    "扫描",
+    "光效",
+    "华丽",
+    "3D",
+    "竖屏",
+    "理发",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 10,
+  "params": [
+    {
+      "key": "title",
+      "label": "结尾一行字",
+      "type": "text",
+      "default": "看清了，再动剪刀"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    },
+    {
+      "key": "ink",
+      "label": "文字颜色",
+      "type": "color",
+      "default": "#f4ead8"
+    }
+  ],
+  "files": [
+    {
+      "path": "before-cut-aura.html",
+      "target": "compositions/before-cut-aura.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "assets/take.mp4",
+      "target": "compositions/before-cut-aura/assets/take.mp4",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/before-cut-aura/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}
