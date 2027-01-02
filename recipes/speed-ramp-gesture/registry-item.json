@@ -1,0 +1,26 @@
+{
+  "name": "speed-ramp-gesture",
+  "type": "hyperframes:recipe",
+  "title": "动作变速",
+  "description": "把拨头发、转头、甩头这类一秒内的动作剪成快、慢、快：找出动作的起止，用一条公式变速，补帧，再让镜头推近和文字跟着速度走。Speed ramp on a gesture.",
+  "tags": [
+    "变速",
+    "慢动作",
+    "实拍",
+    "动作",
+    "理发",
+    "妆造",
+    "speed ramp"
+  ],
+  "needs": [
+    "一段人物动作实拍视频，最好 60 帧每秒以上"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "path": "REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ]
+}

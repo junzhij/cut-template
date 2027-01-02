@@ -1,0 +1,117 @@
+{
+  "name": "looks-lineup",
+  "type": "hyperframes:block",
+  "title": "多个造型同框",
+  "description": "三款发型一秒一款接连登场，大字名称压在人身后，最后三款并排站在一起让观众选。自带通用人物占位，换上三张去背人像就能用。",
+  "tags": [
+    "多造型",
+    "对比",
+    "发型",
+    "人物",
+    "竖屏",
+    "理发",
+    "穿搭",
+    "片尾",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 5,
+  "params": [
+    {
+      "key": "title",
+      "label": "最后的标题",
+      "type": "text",
+      "default": "你适合哪一款"
+    },
+    {
+      "key": "name1",
+      "label": "第一款名称",
+      "type": "text",
+      "default": "短寸"
+    },
+    {
+      "key": "look1",
+      "label": "第一款人物（去背图）",
+      "type": "text",
+      "default": "assets/look-1.webp"
+    },
+    {
+      "key": "name2",
+      "label": "第二款名称",
+      "type": "text",
+      "default": "碎盖"
+    },
+    {
+      "key": "look2",
+      "label": "第二款人物（去背图）",
+      "type": "text",
+      "default": "assets/look-2.webp"
+    },
+    {
+      "key": "name3",
+      "label": "第三款名称",
+      "type": "text",
+      "default": "侧背"
+    },
+    {
+      "key": "look3",
+      "label": "第三款人物（去背图）",
+      "type": "text",
+      "default": "assets/look-3.webp"
+    },
+    {
+      "key": "color1",
+      "label": "第一款底色",
+      "type": "color",
+      "default": "#d9482b"
+    },
+    {
+      "key": "color2",
+      "label": "第二款底色",
+      "type": "color",
+      "default": "#27476b"
+    },
+    {
+      "key": "color3",
+      "label": "第三款底色",
+      "type": "color",
+      "default": "#e9b23f"
+    }
+  ],
+  "files": [
+    {
+      "path": "looks-lineup.html",
+      "target": "compositions/looks-lineup.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "assets/look-1.webp",
+      "target": "compositions/looks-lineup/assets/look-1.webp",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "assets/look-2.webp",
+      "target": "compositions/looks-lineup/assets/look-2.webp",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "assets/look-3.webp",
+      "target": "compositions/looks-lineup/assets/look-3.webp",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/looks-lineup/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

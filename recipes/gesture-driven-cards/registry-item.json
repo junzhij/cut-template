@@ -1,0 +1,26 @@
+{
+  "name": "gesture-driven-cards",
+  "type": "hyperframes:recipe",
+  "title": "手势带出画面元素",
+  "description": "让卡片、文字或图标看起来是被人物的手带出来的：挑一个横扫或摊手的动作，量三个时刻的手掌位置，元素从手里出来再落位。不用抠像，也不用逐帧跟踪。Graphics driven by a hand gesture.",
+  "tags": [
+    "手势",
+    "卡片",
+    "实拍",
+    "跟踪",
+    "理发",
+    "讲解",
+    "gesture"
+  ],
+  "needs": [
+    "一段人物做手势的实拍视频，机位稳定"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "path": "REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ]
+}

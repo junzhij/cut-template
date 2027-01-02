@@ -9,8 +9,11 @@
 | [数据论证](blocks/data-argument) | 16:9，10 秒 | 大数字、柱状图、重点标注、结论 |
 | [人物定格登场](blocks/person-freeze-intro) | 9:16，2.6 秒 | 人物停在一帧，墙变品牌色，人带白边站出来报身份；自带通用人物占位 |
 | [运镜接运镜](blocks/camera-relay) | 9:16，3.2 秒 | 四段推拉镜头接成一镜到底，切点上头部对齐，造型一下换掉；自带通用人物占位 |
+| [拨头发变速](blocks/hair-sweep-ramp) | 9:16，3.3 秒 | 手碰到头发时速度慢下来，镜头推近，报出发型名，再一起弹回；自带通用人物占位 |
+| [手势带出项目卡](blocks/gesture-cards) | 9:16，4 秒 | 手划过哪里就落下一张项目卡，三张摆好后主推的一张抬起变色；自带通用人物占位 |
+| [多个造型同框](blocks/looks-lineup) | 9:16，5 秒 | 三款发型一秒一款接连登场，大字名称压在人身后，最后并排站在一起；自带通用人物占位 |
 
-「人物定格登场」和「运镜接运镜」用实拍试过，换上自己的素材就能直接用，不属于「仅供参考」。
+「人物定格登场」「运镜接运镜」「拨头发变速」都用实拍试过，「手势带出项目卡」「多个造型同框」只用占位人物试过。五个换上自己的素材就能用，不属于「仅供参考」。
 
 ### 做法
 
@@ -21,6 +24,9 @@
 | [字幕穿过人物](recipes/text-behind-person) | 人物实拍、抠像 | 大字从人物身后平移经过，中段变慢 |
 | [人物定格抠像登场](recipes/freeze-cutout-intro) | 人物实拍、抠像 | 停在最好的一帧，墙变品牌色，人物带白边站出来报身份，再接回原视频 |
 | [运镜接运镜](recipes/match-move-chain) | 人物实拍，镜头有推或拉 | 挑方向一致的切点，头部对齐，几个造型像一镜到底 |
+| [动作变速](recipes/speed-ramp-gesture) | 人物动作实拍，帧率越高越好 | 快、慢、快：慢在手碰到头发的那一刻，镜头和文字跟着速度走 |
+| [手势带出画面元素](recipes/gesture-driven-cards) | 人物手势实拍，机位稳定 | 量三个时刻的手掌位置，卡片从手里出来再落位；不用抠像和逐帧跟踪 |
+| [多个造型同框](recipes/multi-look-lineup) | 每款一张人像，去背 | 统一头的大小和高度，配底色，让不同时间拍的人像站在一起 |
 
 ### 理发工作室
 
@@ -121,7 +127,7 @@
 - 每个参数的默认值在页面里只能出现一次，Cut 的参数面板靠它找到要改的位置。
 - 横屏和竖屏做成两个模板，模板之间不互相依赖。
 
-`product-launch-hero` 的截图和 `talking-head-pack` 的人物都是为本仓库画的示例，源文件在 `scripts/art/`，用 `npm run previews -- --art` 重新生成。理发模板里的人物也是画出来的示例，不是真人，用 `npm run previews -- --salon` 重新生成；换成自己店里的照片再发布。`person-freeze-intro` 和 `camera-relay` 的通用人物也是画出来的，源文件是 `scripts/art/mannequin.html` 和 `scripts/art/takes.mjs`。
+`product-launch-hero` 的截图和 `talking-head-pack` 的人物都是为本仓库画的示例，源文件在 `scripts/art/`，用 `npm run previews -- --art` 重新生成。理发模板里的人物也是画出来的示例，不是真人，用 `npm run previews -- --salon` 重新生成；换成自己店里的照片再发布。`person-freeze-intro` 和 `camera-relay` 的通用人物也是画出来的，源文件是 `scripts/art/mannequin.html`、`scripts/art/takes.mjs`；`hair-sweep-ramp`、`gesture-cards` 和 `looks-lineup` 的分别用同一文件夹里的 `sweep.mjs`、`deal.mjs` 和 `looks.mjs`。
 
 ### 「仅供参考」标签
 

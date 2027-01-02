@@ -1,0 +1,27 @@
+{
+  "name": "multi-look-lineup",
+  "type": "hyperframes:recipe",
+  "title": "多个造型同框",
+  "description": "把几款造型的人像去背、统一头的大小和高度，一秒一款接连登场，最后并排站在一起。包括选帧、缩放、配底色和谁站中间。Line up several looks in one frame.",
+  "tags": [
+    "多造型",
+    "对比",
+    "去背",
+    "实拍",
+    "理发",
+    "穿搭",
+    "lineup"
+  ],
+  "needs": [
+    "每款造型一张人像或一段视频",
+    "能去背的工具，或现成的去背图"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "path": "REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ]
+}
