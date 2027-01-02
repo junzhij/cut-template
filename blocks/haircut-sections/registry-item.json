@@ -1,0 +1,159 @@
+{
+  "name": "haircut-sections",
+  "type": "hyperframes:block",
+  "title": "发型分区拆解",
+  "description": "一款短发在头模上拆成刘海、顶区、两侧、后脑四块，镜头绕着头走一圈，逐块标出长度和剪法，最后合回成品。头发是一根根画出来的，文字都能改。",
+  "tags": [
+    "发型",
+    "解析",
+    "分区",
+    "拆解",
+    "讲解",
+    "3D",
+    "竖屏",
+    "理发",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 11.5,
+  "params": [
+    {
+      "key": "title",
+      "label": "发型名",
+      "type": "text",
+      "default": "短碎盖"
+    },
+    {
+      "key": "intro",
+      "label": "开头说明",
+      "type": "text",
+      "default": "分四个区剪，先看清楚每一块"
+    },
+    {
+      "key": "name1",
+      "label": "刘海名称",
+      "type": "text",
+      "default": "刘海"
+    },
+    {
+      "key": "length1",
+      "label": "刘海长度",
+      "type": "text",
+      "default": "8 cm"
+    },
+    {
+      "key": "how1",
+      "label": "刘海剪法",
+      "type": "text",
+      "default": "点剪，剪出碎感"
+    },
+    {
+      "key": "name2",
+      "label": "顶区名称",
+      "type": "text",
+      "default": "顶区"
+    },
+    {
+      "key": "length2",
+      "label": "顶区长度",
+      "type": "text",
+      "default": "6 cm"
+    },
+    {
+      "key": "how2",
+      "label": "顶区剪法",
+      "type": "text",
+      "default": "滑剪去量，吹起来更蓬"
+    },
+    {
+      "key": "name3",
+      "label": "侧区名称",
+      "type": "text",
+      "default": "两侧"
+    },
+    {
+      "key": "length3",
+      "label": "侧区长度",
+      "type": "text",
+      "default": "1.2 cm"
+    },
+    {
+      "key": "how3",
+      "label": "侧区剪法",
+      "type": "text",
+      "default": "推子搭梳子，往上收干净"
+    },
+    {
+      "key": "name4",
+      "label": "后区名称",
+      "type": "text",
+      "default": "后脑"
+    },
+    {
+      "key": "length4",
+      "label": "后区长度",
+      "type": "text",
+      "default": "3 cm"
+    },
+    {
+      "key": "how4",
+      "label": "后区剪法",
+      "type": "text",
+      "default": "顺着枕骨留出弧度"
+    },
+    {
+      "key": "outro",
+      "label": "结尾说明",
+      "type": "text",
+      "default": "四块合在一起，就是这一款"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    },
+    {
+      "key": "ink",
+      "label": "文字颜色",
+      "type": "color",
+      "default": "#2a2420"
+    }
+  ],
+  "files": [
+    {
+      "path": "haircut-sections.html",
+      "target": "compositions/haircut-sections.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "assets/take.mp4",
+      "target": "compositions/haircut-sections/assets/take.mp4",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/haircut-sections/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

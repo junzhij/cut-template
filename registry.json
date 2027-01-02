@@ -39,6 +39,14 @@
       "type": "hyperframes:block"
     },
     {
+      "name": "haircut-sections",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "hair-flow",
+      "type": "hyperframes:block"
+    },
+    {
       "name": "hair-flow-lines",
       "type": "hyperframes:block"
     },
