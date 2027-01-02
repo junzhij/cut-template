@@ -1,0 +1,26 @@
+{
+  "name": "same-spot-haircut",
+  "type": "hyperframes:recipe",
+  "title": "剪前剪后同位切换",
+  "description": "顾客甩头的一瞬间从剪前变成剪后：怎么拍两段一样的动作，怎么找切点，怎么按眼睛而不是头发对齐，让脸不动、只有发型变。Match cut from before to after a haircut.",
+  "tags": [
+    "前后对比",
+    "剪前剪后",
+    "实拍",
+    "转场",
+    "理发",
+    "妆造",
+    "match cut"
+  ],
+  "needs": [
+    "同一位顾客剪前、剪后各一段视频，动作和机位接近"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "path": "REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ]
+}

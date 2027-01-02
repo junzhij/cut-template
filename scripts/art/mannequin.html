@@ -3,7 +3,7 @@
      ?layer=cutout the same figure alone on transparent ground; draw() also takes the options takes.mjs uses. A signed distance field, lit in a shader. -->
 <html><body style="margin:0;background:transparent"><canvas id="c" width="1080" height="1920" style="display:block"></canvas>
 <script id="fs" type="x-shader">#version 300 es
-precision highp float; out vec4 o; uniform float cut,Z,pose,yaw,tilt,px,fold;uniform vec2 off;uniform vec3 cloth,hairc,elbow,wrist,lock;uniform mat3 palm;uniform float lift,fringe,swing;
+precision highp float; out vec4 o; uniform float cut,Z,pose,yaw,tilt,px,fold;uniform vec2 off;uniform vec3 cloth,hairc,elbow,wrist,lock;uniform mat3 palm;uniform float lift,fringe,swing,grown,sway;
 #define HAND 1.3
 
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -22,7 +22,7 @@ float head(vec3 p){
   d=smin(d,cap(p,vec3(0,.40,.335),vec3(0,.235,.405),.024,.040),.07);
   vec3 q=vec3(abs(p.x),p.yz);
   d=-smin(-d,ell(q-vec3(.125,.375,.40),vec3(.095,.06,.06)),.10);
-  d=smin(d,ell(q-vec3(.335,.31,-.02),vec3(.035,.095,.06)),.03);
+  d=smin(d,ell(q-vec3(.335-.06*grown,.31,-.02),vec3(.035,.095,.06)),.03);
   return d;}
 float brow(vec2 p){return -.03+.40*sqrt(max(1.-p.x*p.x/.119-(p.y-.47)*(p.y-.47)/.148,.05));}
 float hair(vec3 p){
@@ -31,9 +31,11 @@ float hair(vec3 p){
   float g=sin(sweep*58.+2.5*sin(p.y*9.+p.x*4.))*.0055+sin(sweep*23.+p.z*6.)*.010;
   float d=ell(p-vec3(.0,.53,-.055),vec3(.375,.385,.415))-.012+g;
   float top=ell(p-vec3(.05,.79,.10),vec3(.30,.135,.30))+g*1.3; d=smin(d,top,.14);
+  if(grown>0.){vec3 w=vec3(p.x-grown*.03*sin(p.y*16.)-sway*max(.55-p.y,0.),p.yz);
+    d=smin(d,ell(w-vec3(0,.53-.30*grown,-.10),vec3(.395,.40+.10*grown,.36))+g*1.2,.10);}
   float line=.53+.17*p.x+.012*sin(sweep*58.)-fringe*(.06+.03*sin(sweep*19.)+.018*sin(sweep*41.+1.))*smoothstep(.34,.12,abs(p.x));
   float face=max(-(p.z-.06-.10*smoothstep(.2,.36,abs(p.x))),0.);
-  float cutf=p.z>.06? line-p.y : mix(.14,line,smoothstep(-.12,.06,p.z))-p.y;
+  float cutf=p.z>.06+grown*.10? line-p.y : mix(.14-grown*(.27+.035*sin(p.x*31.+p.z*23.)+.02*sin(p.x*67.)),line,smoothstep(-.12,.06,p.z-grown*.10))-p.y;
   cutf*=.8;float q=max(.07-abs(d-cutf),0.)/.07;d=max(d,cutf)+q*q*.07*.25;
   if(pose<-.5&&p.z>-.05){for(int i=0;i<6;i++){float k=float(i),x=-.25+.085*k,a=swing*(1.-.06*k)+.16*sin(k*2.3),L=(.19+.035*sin(k*4.1))*(1.-.5*smoothstep(.9,1.7,swing));
     vec3 A=vec3(x,.615+.10*x,0),B=A+L*.55*vec3(sin(a*.7),-cos(a*.7),0),C=A+L*vec3(sin(a),-cos(a),0);A.z=brow(A.xy)+.02;B.z=brow(B.xy)+.035+.03*abs(a);C.z=brow(C.xy)+.012+.03*abs(a);
@@ -127,6 +129,6 @@ window.draw=(o={})=>{o={Z:.66,off:[.03,-.112],pose:0,fold:1,yaw:-.22,tilt:.13,cl
     const d=unit(a.up),n=unit(sub(a.face,mul(d,dot(a.face,d)))),x=cross(d,n),w=sub(a.tip,mul(d,.47)),S=[.72,-.52,-.06],v=sub(w,S),l=Math.min(Math.hypot(...v),1.47),e=unit(v),A=.72,B=.78,h=(l*l+A*A-B*B)/(2*l),hint=[.55,-.8,.35],k=unit(sub(hint,mul(e,dot(hint,e))));
     U("wrist",...w);U("elbow",...add(add(S,mul(e,h)),mul(k,Math.sqrt(Math.max(A*A-h*h,0)))));
     g.uniformMatrix3fv(g.getUniformLocation(p,"palm"),false,[...x,...d,...n]);}
-  U("lift",o.lift||0);U("swing",o.swing||0);U("fringe",o.fringe||0);U("lock",...(o.lock||[0,.8,.2]));
+  U("lift",o.lift||0);U("swing",o.swing||0);U("fringe",o.fringe||0);U("grown",o.grown||0);U("sway",o.sway||0);U("lock",...(o.lock||[0,.8,.2]));
   for(let y=0;y<c.height;y+=80){g.scissor(0,y,c.width,80);g.drawArrays(g.TRIANGLES,0,3);g.finish();}};
 </script></body></html>

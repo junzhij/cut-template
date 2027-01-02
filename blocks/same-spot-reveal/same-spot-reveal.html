@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>same-spot-reveal</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #ssr-root {
+        --ssr-own-accent: #d9482b;
+        --ssr-accent: var(--ssr-own-accent);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+        color: #fff;
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+      }
+      #ssr-root[data-palette$="-project"] { --ssr-accent: var(--accent, var(--ssr-own-accent)); }
+      :where(#ssr-root) * { box-sizing: border-box; margin: 0; }
+      .ssr-cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+      .ssr-cam > * { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+      #ssr-shade { position: absolute; left: 0; right: 0; bottom: 0; height: 900px; background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.66)); opacity: 0; }
+      #ssr-state { position: absolute; left: 50%; top: 170px; width: 250px; height: 112px; margin-left: -125px; border-radius: 56px; overflow: hidden; background: #f6f2ea; color: #1b1a18; font-size: 60px; font-weight: 900; line-height: 112px; text-align: center; white-space: nowrap; }
+      #ssr-state p { position: absolute; inset: 0; }
+      #ssr-state p + p { background: var(--ssr-accent); color: #fff; }
+      #ssr-inset { position: absolute; left: 64px; top: 1336px; width: 300px; height: 400px; border-radius: 26px; border: 8px solid #f6f2ea; overflow: hidden; background: #f6f2ea; box-shadow: 0 22px 44px rgba(0, 0, 0, 0.4); }
+      #ssr-inset img { position: absolute; transform-origin: 0 0; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #ssr-words { position: absolute; left: 408px; right: 40px; top: 1420px; white-space: nowrap; }
+      #ssr-title { display: flex; overflow: hidden; font-size: 148px; font-weight: 900; line-height: 1.2; }
+      #ssr-title span { display: block; white-space: pre; }
+      #ssr-line { margin-top: 10px; font-size: 50px; font-weight: 500; line-height: 1.35; }
+    </style>
+  </head>
+  <body>
+    <!-- data-eyes: where the eyes are at the cut, as "middle x, middle y, distance between the two" in
+         1080 x 1920; in the last frame of the first video and in the first frame of the second -->
+    <div
+      id="ssr-root"
+      data-composition-id="same-spot-reveal"
+      data-palette="palette-own"
+      data-start="0"
+      data-duration="4"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="3.2"
+    >
+      <div class="ssr-cam" data-eyes="531,723,131"><video class="clip" src="assets/before.mp4" data-start="0" data-duration="1.5" data-track-index="0" muted playsinline></video></div>
+      <div class="ssr-cam" data-eyes="505,724,120"><video class="clip" src="assets/after.mp4" data-start="1.5" data-duration="2.5" data-track-index="0" muted playsinline></video></div>
+      <div id="ssr-shade"></div>
+      <div id="ssr-state"><p>剪前</p><p>剪后</p></div>
+      <div id="ssr-inset"><img src="assets/before.webp" alt="" data-face="531,722,130" /></div>
+      <div id="ssr-words">
+        <p id="ssr-title">短碎盖</p>
+        <p id="ssr-line">两侧推短，顶部留长</p>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const W = 1080, H = 1920, CUT = 1.5;
+        const LEAVE = 0.4, ARRIVE = 0.7; // seconds before and after the cut in which the frame moves
+        const read = (text) => { const [x, y, d] = text.split(",").map(Number); return { x, y, d }; };
+        const cams = Array.from(document.querySelectorAll(".ssr-cam"));
+        const [a, b] = cams.map((cam) => read(cam.dataset.eyes));
+        const tl = gsap.timeline({ paused: true });
+
+        // Both videos meet halfway, so that at the cut the eyes do not move and only the hair changes
+        const onto = (e, m) => ({ scale: m.d / e.d, x: m.x - (m.d / e.d) * e.x, y: m.y - (m.d / e.d) * e.y });
+        function plan(base) {
+          const rest = { scale: base, x: (W / 2) * (1 - base), y: (H / 2) * (1 - base) };
+          const seen = (e) => ({ x: e.x * base + rest.x, y: e.y * base + rest.y, d: e.d * base });
+          const p = seen(a), q = seen(b), push = 1.05;
+          const meet = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2, d: ((p.d + q.d) / 2) * push };
+          return { rest, out: onto(a, meet), in: onto(b, meet) };
+        }
+        const covers = (t) => t.x <= 0 && t.y <= 0 && t.scale * W + t.x >= W && t.scale * H + t.y >= H;
+        let base = 1.04;
+        while (base < 1.5 && !(covers(plan(base).out) && covers(plan(base).in))) base += 0.01;
+        const { rest, out, in: into } = plan(base);
+        tl.set(cams[0], rest, 0);
+        tl.fromTo(cams[0], rest, { ...out, duration: LEAVE, ease: "power2.in", immediateRender: false }, CUT - LEAVE);
+        tl.fromTo(cams[1], into, { ...rest, duration: ARRIVE, ease: "power2.out" }, CUT);
+        const near = base * 1.06;
+        tl.to(cams[1], { scale: near, x: b.x * (base - near) + rest.x, y: b.y * (base - near) + rest.y, duration: 4 - CUT - ARRIVE, ease: "none" }, CUT + ARRIVE);
+
+        // The word turns over in the same frame as the hair
+        const [before, after] = document.querySelectorAll("#ssr-state p");
+        tl.fromTo("#ssr-state", { autoAlpha: 0, y: -40 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.1);
+        tl.fromTo(before, { yPercent: 0 }, { yPercent: -100, duration: 0.2, ease: "power3.out" }, CUT - 0.03);
+        tl.fromTo(after, { yPercent: 100 }, { yPercent: 0, duration: 0.2, ease: "power3.out" }, CUT - 0.03);
+        tl.fromTo("#ssr-state", { scale: 1 }, { scale: 1.14, duration: 0.1, ease: "power2.out" }, CUT);
+        tl.to("#ssr-state", { scale: 1, duration: 0.45, ease: "back.out(2)" }, CUT + 0.1);
+
+        // The picture from before, cropped around the same eyes
+        const still = document.querySelector("#ssr-inset img");
+        const face = read(still.dataset.face), size = 62 / face.d;
+        gsap.set(still, { scale: size, x: 142 - face.x * size, y: 186 - face.y * size });
+        tl.fromTo("#ssr-shade", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 2.15);
+        tl.fromTo("#ssr-inset", { autoAlpha: 0, x: -140, rotation: -9 }, { autoAlpha: 1, x: 0, rotation: -3, duration: 0.55, ease: "back.out(1.4)" }, 2.25);
+
+        const title = document.getElementById("ssr-title");
+        const letters = Array.from(title.textContent).map((letter) => Object.assign(document.createElement("span"), { textContent: letter }));
+        title.style.fontSize = Math.min(148, 620 / Math.max(letters.length, 1)) + "px";
+        title.replaceChildren(...letters);
+        const line = document.getElementById("ssr-line");
+        line.style.fontSize = Math.min(50, 620 / Math.max(Array.from(line.textContent).length, 1)) + "px";
+        tl.fromTo(letters, { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: "expo.out", stagger: 0.06 }, 2.35);
+        tl.fromTo(line, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 2.65);
+        tl.set({}, {}, 4);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["same-spot-reveal"] = tl;
+      })();
+    </script>
+  </body>
+</html>

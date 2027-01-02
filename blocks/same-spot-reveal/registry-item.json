@@ -1,0 +1,127 @@
+{
+  "name": "same-spot-reveal",
+  "type": "hyperframes:block",
+  "title": "剪前剪后同位切换",
+  "description": "人物一转头，长发甩过去的一瞬间变成新发型，眼睛的位置不动，只有头发变了。最后带一张剪前的小图和发型名。自带通用人物占位，换上自己的两段视频就能用。",
+  "tags": [
+    "前后对比",
+    "剪前剪后",
+    "转场",
+    "发型",
+    "人物",
+    "竖屏",
+    "理发",
+    "变身",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 4,
+  "params": [
+    {
+      "key": "before",
+      "label": "剪前视频",
+      "type": "text",
+      "default": "assets/before.mp4"
+    },
+    {
+      "key": "eyes1",
+      "label": "剪前末帧眼睛位置",
+      "type": "text",
+      "default": "531,723,131"
+    },
+    {
+      "key": "after",
+      "label": "剪后视频",
+      "type": "text",
+      "default": "assets/after.mp4"
+    },
+    {
+      "key": "eyes2",
+      "label": "剪后首帧眼睛位置",
+      "type": "text",
+      "default": "505,724,120"
+    },
+    {
+      "key": "still",
+      "label": "剪前小图",
+      "type": "text",
+      "default": "assets/before.webp"
+    },
+    {
+      "key": "face",
+      "label": "小图里眼睛位置",
+      "type": "text",
+      "default": "531,722,130"
+    },
+    {
+      "key": "title",
+      "label": "发型名",
+      "type": "text",
+      "default": "短碎盖"
+    },
+    {
+      "key": "line",
+      "label": "一句说明",
+      "type": "text",
+      "default": "两侧推短，顶部留长"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    },
+    {
+      "key": "accent",
+      "label": "“剪后”标签颜色",
+      "type": "color",
+      "default": "#d9482b"
+    }
+  ],
+  "files": [
+    {
+      "path": "same-spot-reveal.html",
+      "target": "compositions/same-spot-reveal.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "assets/before.mp4",
+      "target": "compositions/same-spot-reveal/assets/before.mp4",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "assets/after.mp4",
+      "target": "compositions/same-spot-reveal/assets/after.mp4",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "assets/before.webp",
+      "target": "compositions/same-spot-reveal/assets/before.webp",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/same-spot-reveal/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}
