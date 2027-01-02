@@ -1,0 +1,110 @@
+{
+  "name": "camera-relay",
+  "type": "hyperframes:block",
+  "title": "运镜接运镜",
+  "description": "四段推拉镜头接成一镜到底：每个切点上头的位置和大小对齐，镜头不停，造型一下换掉。自带通用人物占位，换上自己的四段视频就能用。",
+  "tags": [
+    "转场",
+    "运镜",
+    "造型",
+    "多造型",
+    "卡点",
+    "竖屏",
+    "理发",
+    "穿搭",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 3.2,
+  "params": [
+    {
+      "key": "take1",
+      "label": "第一段视频",
+      "type": "text",
+      "default": "assets/take-1.mp4"
+    },
+    {
+      "key": "head1",
+      "label": "第一段头部位置（首帧/末帧）",
+      "type": "text",
+      "default": "505,482,306/526,434,344"
+    },
+    {
+      "key": "take2",
+      "label": "第二段视频",
+      "type": "text",
+      "default": "assets/take-2.mp4"
+    },
+    {
+      "key": "head2",
+      "label": "第二段头部位置（首帧/末帧）",
+      "type": "text",
+      "default": "580,466,336/577,380,404"
+    },
+    {
+      "key": "take3",
+      "label": "第三段视频",
+      "type": "text",
+      "default": "assets/take-3.mp4"
+    },
+    {
+      "key": "head3",
+      "label": "第三段头部位置（首帧/末帧）",
+      "type": "text",
+      "default": "474,350,414/483,426,350"
+    },
+    {
+      "key": "take4",
+      "label": "第四段视频",
+      "type": "text",
+      "default": "assets/take-4.mp4"
+    },
+    {
+      "key": "head4",
+      "label": "第四段头部位置（首帧/末帧）",
+      "type": "text",
+      "default": "519,392,358/520,482,308"
+    }
+  ],
+  "files": [
+    {
+      "path": "camera-relay.html",
+      "target": "compositions/camera-relay.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "assets/take-1.mp4",
+      "target": "compositions/camera-relay/assets/take-1.mp4",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "assets/take-2.mp4",
+      "target": "compositions/camera-relay/assets/take-2.mp4",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "assets/take-3.mp4",
+      "target": "compositions/camera-relay/assets/take-3.mp4",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "assets/take-4.mp4",
+      "target": "compositions/camera-relay/assets/take-4.mp4",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/camera-relay/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

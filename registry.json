@@ -19,6 +19,10 @@
       "type": "hyperframes:block"
     },
     {
+      "name": "camera-relay",
+      "type": "hyperframes:block"
+    },
+    {
       "name": "hair-flow-lines",
       "type": "hyperframes:block"
     },
@@ -237,6 +241,9 @@
     },
     {
       "name": "freeze-cutout-intro"
+    },
+    {
+      "name": "match-move-chain"
     }
   ]
 }

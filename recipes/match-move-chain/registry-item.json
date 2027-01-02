@@ -1,0 +1,26 @@
+{
+  "name": "match-move-chain",
+  "type": "hyperframes:recipe",
+  "title": "运镜接运镜",
+  "description": "把几段手持推拉的人物实拍接成一镜到底：挑运动方向一致的切点，让头的位置和大小在切点上对齐，造型一下换掉而镜头不停。用于发型、穿搭、妆造的多造型展示。Match-move cuts between handheld takes.",
+  "tags": [
+    "转场",
+    "运镜",
+    "多造型",
+    "实拍",
+    "理发",
+    "穿搭",
+    "match cut"
+  ],
+  "needs": [
+    "两段以上人物实拍视频，镜头有推或拉"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "path": "REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ]
+}

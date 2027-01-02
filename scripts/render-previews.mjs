@@ -175,19 +175,24 @@ async function renderTemplate(name) {
   const { width, height } = dimensions;
   const page = await open(`blocks/${name}/${name}.html`, width, height, 960 / Math.max(width, height));
 
-  // This browser may not decode H.264, so footage is swapped for stills taken by ffmpeg
+  // This browser may not decode H.264, so all footage is swapped for stills taken by ffmpeg
   const frames = mkdtempSync(join(tmpdir(), "cut-template-"));
-  const video = await page.evaluate(() => document.querySelector("video")?.getAttribute("src") ?? null);
-  if (video) {
-    ffmpeg("-i", join(dir, video), "-vf", `fps=${FPS}`, "-q:v", "3", join(frames, "%05d.jpg"));
-    await page.evaluate(() => {
-      const el = document.querySelector("video");
+  const videos = await page.evaluate(() =>
+    [...document.querySelectorAll("video")].map((el) => ({ src: el.getAttribute("src"), start: Number(el.dataset.start) })),
+  );
+  const footage = videos.map(({ src, start }, index) => {
+    const folder = mkdtempSync(join(frames, `${index}-`));
+    ffmpeg("-i", join(dir, src), "-vf", `fps=${FPS}`, "-q:v", "3", join(folder, "%05d.jpg"));
+    return { start, stills: readdirSync(folder).sort().map((file) => join(folder, file)) };
+  });
+  await page.evaluate(() => {
+    for (const el of document.querySelectorAll("video")) {
       const img = document.createElement("img");
       for (const { name: key, value } of [...el.attributes]) if (key !== "src") img.setAttribute(key, value);
+      img.dataset.footage = "";
       el.replaceWith(img);
-    });
-  }
-  const stills = readdirSync(frames).sort();
+    }
+  });
 
   const backdrop = BACKDROPS[name];
   if (backdrop) {
@@ -213,14 +218,17 @@ async function renderTemplate(name) {
   }
 
   const seek = async (time, frame) => {
-    const still = video ? readFileSync(join(frames, stills[Math.min(frame, stills.length - 1)]), "base64") : null;
+    const pictures = footage.map(({ start, stills }) => {
+      const index = frame - Math.round(start * FPS);
+      return index < 0 ? null : readFileSync(stills[Math.min(index, stills.length - 1)], "base64");
+    });
     await page.evaluate(
-      async ({ time, still, name, cut }) => {
+      async ({ time, pictures, name, cut }) => {
         const [, second] = document.querySelectorAll(".preview-backdrop");
         if (second) second.style.visibility = time >= cut ? "visible" : "hidden";
-        const img = still && document.querySelector("img.clip");
-        if (img) {
-          img.src = `data:image/jpeg;base64,${still}`;
+        for (const [index, img] of document.querySelectorAll("img[data-footage]").entries()) {
+          if (!pictures[index]) continue;
+          img.src = `data:image/jpeg;base64,${pictures[index]}`;
           await img.decode();
         }
         window.__timelines[name].time(time);
@@ -230,7 +238,7 @@ async function renderTemplate(name) {
           clip.style.visibility = shown ? "visible" : "hidden";
         }
       },
-      { time, still, name, cut: backdrop?.[2] ?? 0 },
+      { time, pictures, name, cut: backdrop?.[2] ?? 0 },
     );
   };
 

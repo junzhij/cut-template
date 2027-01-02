@@ -8,8 +8,19 @@
 | [口播包装](blocks/talking-head-pack) | 9:16，15 秒 | 开头问题、人名条、两个关键词，留出字幕位置 |
 | [数据论证](blocks/data-argument) | 16:9，10 秒 | 大数字、柱状图、重点标注、结论 |
 | [人物定格登场](blocks/person-freeze-intro) | 9:16，2.6 秒 | 人物停在一帧，墙变品牌色，人带白边站出来报身份；自带通用人物占位 |
+| [运镜接运镜](blocks/camera-relay) | 9:16，3.2 秒 | 四段推拉镜头接成一镜到底，切点上头部对齐，造型一下换掉；自带通用人物占位 |
 
-「人物定格登场」用实拍试过，换上自己的两张图就能直接用，不属于「仅供参考」。
+「人物定格登场」和「运镜接运镜」用实拍试过，换上自己的素材就能直接用，不属于「仅供参考」。
+
+### 做法
+
+「做法」是写给 Agent 的文字步骤，用于光靠代码说不清的效果，没有可以直接插入的画面。
+
+| 做法 | 需要 | 内容 |
+| --- | --- | --- |
+| [字幕穿过人物](recipes/text-behind-person) | 人物实拍、抠像 | 大字从人物身后平移经过，中段变慢 |
+| [人物定格抠像登场](recipes/freeze-cutout-intro) | 人物实拍、抠像 | 停在最好的一帧，墙变品牌色，人物带白边站出来报身份，再接回原视频 |
+| [运镜接运镜](recipes/match-move-chain) | 人物实拍，镜头有推或拉 | 挑方向一致的切点，头部对齐，几个造型像一镜到底 |
 
 ### 理发工作室
 
@@ -110,7 +121,7 @@
 - 每个参数的默认值在页面里只能出现一次，Cut 的参数面板靠它找到要改的位置。
 - 横屏和竖屏做成两个模板，模板之间不互相依赖。
 
-`product-launch-hero` 的截图和 `talking-head-pack` 的人物都是为本仓库画的示例，源文件在 `scripts/art/`，用 `npm run previews -- --art` 重新生成。理发模板里的人物也是画出来的示例，不是真人，用 `npm run previews -- --salon` 重新生成；换成自己店里的照片再发布。`person-freeze-intro` 的通用人物也是画出来的，源文件是 `scripts/art/mannequin.html`。
+`product-launch-hero` 的截图和 `talking-head-pack` 的人物都是为本仓库画的示例，源文件在 `scripts/art/`，用 `npm run previews -- --art` 重新生成。理发模板里的人物也是画出来的示例，不是真人，用 `npm run previews -- --salon` 重新生成；换成自己店里的照片再发布。`person-freeze-intro` 和 `camera-relay` 的通用人物也是画出来的，源文件是 `scripts/art/mannequin.html` 和 `scripts/art/takes.mjs`。
 
 ### 「仅供参考」标签
 
