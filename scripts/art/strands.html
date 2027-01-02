@@ -1,10 +1,11 @@
 <!doctype html>
-<!-- A barber's practice head with real strands of hair, for blocks/haircut-sections and blocks/hair-flow.
+<!-- A barber's practice head with real strands of hair, for blocks/haircut-sections and blocks/hair-flow;
+     with ?hair=grown the same head weeks later, before the cut, for blocks/before-cut-aura and blocks/before-cut-line.
      draw(options) draws one frame; project(point) says where a point of the head is in the frame.
      Everything is computed here: a mesh from a distance field, strands grown along a flow over the scalp. -->
 <html><body style="margin:0;background:#000"><canvas id="c" style="display:block;width:1080px"></canvas>
 <script>
-const q = new URLSearchParams(location.search), W = +(q.get("w") || 1080), H = W * 16 / 9, COUNT = +(q.get("hairs") || 46000);
+const q = new URLSearchParams(location.search), W = +(q.get("w") || 1080), H = W * 16 / 9, COUNT = +(q.get("hairs") || 46000), GROWN = q.get("hair") === "grown";
 const canvas = document.getElementById("c"); canvas.width = W; canvas.height = H;
 const g = canvas.getContext("webgl2", { antialias: true, preserveDrawingBuffer: true });
 // ---- small helpers
@@ -73,27 +74,34 @@ function zoneOf(p) {
   if (p[1] > high && Math.abs(p[0]) < .262 && p[2] > -.26) return 1;
   return Math.abs(a) < 2.12 ? (p[0] < 0 ? 2 : 3) : 4;
 }
-function cutAt(p) { // length, how thick the hair lies, how much it stands
+function shortAt(p) { // length, how thick the hair lies, how much it stands
   const over = p[1] - hairline(p), top = smooth(.56, .74, p[1]) * smooth(.31, .20, Math.abs(p[0])), fore = smooth(-.1, .25, p[2]);
   const side = mix(.020, .088, smooth(.02, .34, over));
   return { length: mix(side, mix(.19, .31, fore), top), body: mix(mix(.004, .030, smooth(0, .3, over)), mix(.070, .135, fore), top), stand: mix(.18, .8, top), top };
 }
+// The same hair grown out: over the ears and the eyes, wide at the sides
+function cutAt(p) {
+  const cut = shortAt(p); if (!GROWN) return cut;
+  const over = p[1] - hairline(p), back = smooth(0, -.25, p[2]);
+  return { length: mix(mix(.20, .27, back) + .10 * smooth(0, .3, over), .46, cut.top), body: mix(mix(.045, .085, smooth(0, .25, over)), .105, cut.top), stand: mix(.4, .5, cut.top), top: Math.max(cut.top, .55) };
+}
+const cover = GROWN ? (x, y, z) => smin(skull(x, y, z), ell(Math.abs(x) - .335, y - .315, z, .045, .11, .085), .05) : skull;
 function flowAt(p, n) { // which way the hair lies on the scalp
   const r = add(p, CROWN, -1), l = Math.hypot(...r), turn = cross(n, unit(r)), t = smooth(.50, .72, p[1]), f = smooth(-.18, .2, p[2]);
   let d = add(unit(r), turn, .9 * Math.exp(-l * 5));
   d = add(d, [0, 0, 1], 1.1 * t); d = add(d, [.95, .0, .1], t * f * 1.15); d = add(d, [0, -1, -.15], 1.5 * (1 - t));
   d = add(d, n, -dot(d, n)); return unit(d);
 }
-const STEPS = 13;
+const STEPS = GROWN ? 20 : 13;
 function strand(root, n, layer, o) {
   const lean = o.lean || [0, 0, 0];
   const cut = cutAt(root), L = cut.length * o.long, pts = [root]; let p = root, d = unit(add(add([0, 0, 0], n, cut.stand + .35 * layer), flowAt(root, n), 1 - .4 * cut.stand));
   for (let i = 1; i <= STEPS; i++) {
-    const t = i / STEPS, m = normalOf(skull, p, .01), f = flowAt(p, m), fall = .2 + .9 * smooth(.24, .36, p[2]);
-    let want = add(add(f, lean, cut.top * (.3 + t)), [0, -1, 0], fall * t * cut.top); want = add(want, m, .25 * (1 - t) * layer * cut.top);
+    const t = i / STEPS, m = normalOf(cover, p, .01), f = flowAt(p, m), fall = .2 + .9 * smooth(.24, .36, p[2]);
+    let want = add(add(f, lean, cut.top * (.3 + t)), [0, -1, 0], fall * t * cut.top); if (GROWN) want = add(want, [0, -1, 0], 1.5 * t * t); want = add(want, m, .25 * (1 - t) * layer * cut.top);
     d = unit(add(d, want, .34)); p = add(p, d, L / STEPS);
-    const floor = .006 + layer * cut.body * (Math.sin(Math.min(t * 2.1, 1.57)) * (1 - .25 * t)), under = skull(...p) - floor;
-    if (under < 0) p = add(p, normalOf(skull, p, .01), -under); else if (under > .03) p = add(p, normalOf(skull, p, .01), -under * .12);
+    const floor = .006 + layer * cut.body * (Math.sin(Math.min(t * 2.1, 1.57)) * (1 - .25 * t)), under = cover(...p) - floor;
+    if (under < 0) p = add(p, normalOf(cover, p, .01), -under); else if (under > .03 && !(GROWN && t > .5)) p = add(p, normalOf(cover, p, .01), -under * .12);
     pts.push(p);
   }
   return pts;
@@ -110,7 +118,7 @@ const clumps = []; for (let i = 0; i < roots.length; i += 30) { const p = roots[
 const cell = new Map(), key = (p) => `${Math.floor(p[0] / .07)},${Math.floor(p[1] / .07)},${Math.floor(p[2] / .07)}`;
 for (const c of clumps) { const k = key(c.p); cell.has(k) ? cell.get(k).push(c) : cell.set(k, [c]); }
 const nearClump = (p, zone) => { let best = null, far = 1; for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (let k = -1; k < 2; k++) for (const c of cell.get(key([p[0] + i * .07, p[1] + j * .07, p[2] + k * .07])) || []) { if (c.zone !== zone) continue; const e = Math.hypot(...add(p, c.p, -1)); if (e < far) { far = e; best = c; } } return best; };
-const V = 14; // position, tangent, side, along, random, zone, length, depth in the hair, -
+const V = 14; // position, tangent, side, along, random, zone, length, depth in the hair, tuft, share of it that stays
 const hairData = new Float32Array(roots.length * (STEPS + 1) * 2 * V), hairIndex = new Uint32Array(roots.length * STEPS * 6); let hv = 0, hi = 0;
 function ribbon(data, index, v, i, pts, extra) {
   const first = v / V; for (let s = 0; s < pts.length; s++) {
@@ -121,9 +129,9 @@ function ribbon(data, index, v, i, pts, extra) {
 }
 for (const p of roots) {
   const n = normalOf(skull, p), zone = zoneOf(p), layer = Math.pow(rnd(), .8), cut = cutAt(p), stray = rnd() < .05, pts = strand(p, n, layer, { long: .82 + .3 * rnd() });
-  const c = nearClump(p, zone), pull = stray ? .1 : mix(.35, .92, cut.top) * (.75 + .25 * rnd()), phase = rnd() * 6.28, amp = (stray ? .02 : .006) * cut.top;
+  const c = nearClump(p, zone), pull = stray ? .1 : mix(.35, .92, cut.top) * (.75 + .25 * rnd()), part = GROWN ? clamp(shortAt(p).length / cut.length * (.9 + .2 * rnd())) : 1, phase = rnd() * 6.28, amp = (stray ? .02 : .006) * cut.top;
   if (c) for (let s = 1; s < pts.length; s++) { const t = s / STEPS, k = pull * Math.pow(t, 1.25) * smooth(.09, .03, Math.hypot(...add(p, c.p, -1)) - .02); pts[s] = pts[s].map((v, a) => mix(v, c.pts[s][a] + (p[a] - c.p[a]) * .22, k) + amp * t * Math.sin(phase + a * 2 + t * 5)); }
-  [hv, hi] = ribbon(hairData, hairIndex, hv, hi, pts, [rnd(), zone, cut.length, layer, c ? (c.p[0] * 977 + c.p[2] * 577) % 1 : 0, 0]);
+  [hv, hi] = ribbon(hairData, hairIndex, hv, hi, pts, [rnd(), zone, cut.length, layer, c ? (c.p[0] * 977 + c.p[2] * 577) % 1 : 0, part]);
 }
 // Lines of flow on top of the hair, from the crown to the hairline; a line ends where it would crowd another
 const crowded = (p) => flows.some((f) => f.pts.some((q) => Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]) < .026));
@@ -167,7 +175,7 @@ const P = {
     vec3 R=normalize(vec3(.75,.25,-.62));c+=skin*pow(max(dot(N,R),0.),2.)*.28;float f=pow(1.-max(dot(N,E),0.),3.);c+=f*.16*(ground+.2);
     vec3 H=normalize(sun+E);c+=.14*pow(max(dot(N,H),0.),40.)*k;o=vec4(pow(c/(1.+.16*c),vec3(.4545)),1.);}`),
   hair: program(`${HV}${MOVE}uniform float thick;out vec3 w,T;out vec4 A;out vec4 B;void main(){w=place(pos,a.w);T=nor;A=a;B=b;float t=a.y;gl_Position=widen(w,nor,a.x,thick*px*(.55+.75*a.z)*mix(.62,1.,smoothstep(.02,.07,b.x))*mix(1.,.28,smoothstep(.55,1.,t)));}`,
-    `in vec3 w,T;in vec4 A,B;out vec4 o;uniform vec3 eye,root,tip,ground,tint[5];uniform float grow,show[5],mark[5],heat,dim;${SHADOW}
+    `in vec3 w,T;in vec4 A,B;out vec4 o;uniform vec3 eye,root,tip,ground,tint[5];uniform float grow,show[5],mark[5],heat,dim,scan,wake,excess,comb,run,ember,thin;uniform vec3 cool,warm,hot;${SHADOW}
     vec3 ramp(float x){return x<.5?mix(vec3(.10,.42,.62),vec3(.95,.80,.50),x*2.):mix(vec3(.95,.80,.50),vec3(.90,.26,.13),x*2.-1.);}
     void main(){int z=int(A.w+.5);if(A.y>grow||show[z]<.01)discard;if(show[z]<1.&&h(vec2(A.z*91.,floor(A.y*40.)))>show[z])discard;
     vec3 E=normalize(eye-w),t=normalize(T+ .10*(A.z-.5));float tl=dot(t,sun),te=dot(t,E),sl=sqrt(max(1.-tl*tl,0.)),se=sqrt(max(1.-te*te,0.));
@@ -179,13 +187,25 @@ const P = {
     float a1=dot(t2,normalize(sun+E)),a2=dot(t3,normalize(sun+E));
     c+=s*deep*(.11*pow(max(1.-a1*a1,0.),90.)*vec3(1.,.95,.88)+.75*base*pow(max(1.-a2*a2,0.),18.))*(.4+1.2*A.z);
     vec3 R=normalize(vec3(.75,.35,-.62));float rl=dot(t,R);c+=base*pow(max(1.-rl*rl,0.),4.)*max(dot(normalize(w-vec3(0,.45,-.03)),R),0.)*.9*deep;
-    c*=mix(1.,.16,dim);o=vec4(pow(c/(1.+.2*c),vec3(.4545)),1.);}`),
+    c*=mix(1.,.16,dim);
+    float gone=smoothstep(B.w-.03,B.w+.05,A.y),past=smoothstep(scan-.02,scan+.10,w.y)*wake,rim=pow(1.-abs(dot(E,normalize(w-vec3(0,.47,-.03)))),1.5);
+    gone=mix(gone,step(.5,gone),thin);if(gone>.5&&A.z*.97+.02>1.-thin)discard;float way=A.y+.35*(A.z-.5);vec3 thread=mix(mix(cool,vec3(.62,.66,.80),smoothstep(.15,.55,way)),warm,smoothstep(.5,.95,way));float fine=pow(A.z,3.);
+    c=mix(c,c*.55+thread*(.10+.55*fine+.28*rim)*(.3+.7*deep),past);
+    c+=warm*2.2*exp(-pow((w.y-scan)*60.,2.))*step(.001,wake)*(.15+A.z);
+    c+=thread*.9*exp(-pow((fract(w.y*9.+.12*A.z)-.5)*9.,2.))*comb*(.3+.7*A.z);
+    c+=mix(warm,vec3(1),.4)*2.*exp(-pow((A.y-run)*9.,2.))*step(.0,run)*step(run,1.2)*fine;
+    c=mix(c,mix(hot*(.30+.55*A.z)*(.5+.5*s),hot*(.25+1.6*fine+.6*rim),ember),gone*excess);
+    o=vec4(pow(c/(1.+.2*c),vec3(.4545)),1.);}`),
+  mark: program(`${HV}${MOVE}uniform float thick,lift;out vec4 A;void main(){A=a;gl_Position=widen(pos,nor,a.x,thick*px);gl_Position.z-=lift*gl_Position.w;}`,
+    `in vec4 A;out vec4 o;uniform vec3 ink;uniform float from,to,alpha,soft,paint,spark;void main(){if(A.y<from||A.y>to)discard;float e=1.-abs(A.x),core=mix(smoothstep(0.,.35,e),smoothstep(.62,.9,e)+e*e*.25,soft);
+    float k=core*alpha*(1.+spark*3.*exp(-max(to-A.y,0.)*22.));o=vec4(ink*k,min(k,1.)*paint);}`),
+  dust: program(`layout(location=0)in vec4 pos;uniform mat4 view;uniform float px;out float k;void main(){gl_Position=view*vec4(pos.xyz,1.);k=fract(pos.w);gl_PointSize=max(floor(pos.w)*px*.1,1.5);}`,`in float k;out vec4 o;uniform vec3 ink;uniform float paint;void main(){vec2 d=gl_PointCoord*2.-1.;float r=1.-dot(d,d);if(r<0.)discard;if(paint>0.){float e=smoothstep(0.,.18,r);o=vec4(ink*e,e)*paint;return;}o=vec4(ink*k*r*r*2.,0);}`),
   line: program(`${HV}${MOVE}uniform float thick;out vec4 A,B;out vec3 w;void main(){w=pos;A=a;B=b;gl_Position=widen(pos,nor,a.x,thick*px);gl_Position.z-=step(6.,thick)*.013*gl_Position.w;}`,
     `in vec4 A,B;in vec3 w;out vec4 o;uniform vec3 colour,colour2;uniform float from,to,alpha,pulse;
     void main(){float lag=A.z*.35,head=to*1.4-lag;if(A.y>head||A.y<from)discard;float e=1.-abs(A.x);float core=smoothstep(.55,.9,e),glow=e*e*.16;
     float end=exp(-max(head-A.y,0.)*9.)*step(head,1.1);float run=exp(-pow(fract(A.y*.9-pulse-A.z)*6.-3.,2.)*2.2);
     vec3 c=mix(colour,colour2,clamp(end+run*.6,0.,1.));float k=(core*(.62+.38*run+end)+glow*(1.+2.*end+run))*alpha*smoothstep(0.,.05,A.y)*mix(1.,smoothstep(1.,.86,A.y),1.);o=vec4(c*k,core*alpha*.35);}`),
-  deep: program(`${HV}${MOVE}uniform float thick;out vec4 A;void main(){A=a;gl_Position=widen(place(pos,a.w),nor,a.x,thick);}`, `in vec4 A;uniform float grow,show[5];out vec4 o;void main(){if(A.w<8.&&(A.y>grow||show[int(A.w+.5)]<.5))discard;o=vec4(1);}`),
+  deep: program(`${HV}${MOVE}uniform float thick;out vec4 A;out float keep;void main(){A=a;keep=b.w;gl_Position=widen(place(pos,a.w),nor,a.x,thick);}`, `in vec4 A;in float keep;uniform float grow,show[5],thin;out vec4 o;void main(){if(A.y>keep+.01&&A.z*.97+.02>1.-thin)discard;if(A.w<8.&&(A.y>grow||show[int(A.w+.5)]<.5))discard;o=vec4(1);}`),
   deepBody: program(`layout(location=0)in vec3 pos;uniform mat4 view;void main(){gl_Position=view*vec4(pos,1.);}`, `out vec4 o;void main(){o=vec4(1);}`),
   ground: program(`out vec2 u;void main(){vec2 v=vec2((gl_VertexID<<1)&2,gl_VertexID&2);u=v;gl_Position=vec4(v*2.-1.,.9999,1);}`, `in vec2 u;out vec4 o;uniform vec3 inner,outer;uniform vec2 at;float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}void main(){float d=length((u-at)*vec2(1.,1.5));o=vec4(mix(inner,outer,smoothstep(.05,.95,d))+(h(gl_FragCoord.xy)-.5)*.012,1);}`),
 };
@@ -194,13 +214,65 @@ const M = { body: model([[body.pos, [3], 3], [body.nor, [3], 3], [body.scalp, [1
 const SIZE = 2048, depth = g.createTexture(); g.bindTexture(g.TEXTURE_2D, depth); g.texStorage2D(g.TEXTURE_2D, 1, g.DEPTH_COMPONENT32F, SIZE, SIZE); for (const [k, v] of [[g.TEXTURE_MIN_FILTER, g.NEAREST], [g.TEXTURE_MAG_FILTER, g.NEAREST], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D, k, v);
 const target = g.createFramebuffer(); g.bindFramebuffer(g.FRAMEBUFFER, target); g.framebufferTexture2D(g.FRAMEBUFFER, g.DEPTH_ATTACHMENT, g.TEXTURE_2D, depth, 0); g.drawBuffers([g.NONE]);
 const times = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k]; return o; };
+// ---- the elements drawn around the hair
+// How far out the hair reaches in every direction, as it is now [0] and as it will be cut [1]
+const MID = [0, .47, -.03], AZ = 72, EL = 48, forms = [1, 2].map((kind) => {
+  const far = new Float32Array(AZ * EL);
+  for (let i = 0; i < hairData.length; i += V * 2) {
+    if (kind === 2 && hairData[i + 7] > hairData[i + 13]) continue;
+    const x = hairData[i] - MID[0], y = hairData[i + 1] - MID[1], z = hairData[i + 2] - MID[2], l = Math.hypot(x, y, z), a = Math.floor((Math.atan2(x, z) / 6.28319 + 1) * AZ) % AZ, e = Math.min(Math.floor(Math.acos(y / l) / 3.14159 * EL), EL - 1);
+    far[a + e * AZ] = Math.max(far[a + e * AZ], l);
+  }
+  // Down to where there still is hair
+  let low = Array.from({ length: AZ }, (_, a) => { let e = EL - 1; while (e && !far[a + e * AZ]) e--; return (e + .5) / EL; });
+  for (let n = 0; n < 4; n++) low = low.map((v, a) => (v * 2 + low[(a + 1) % AZ] + low[(a + AZ - 1) % AZ]) / 4);
+  for (let a = 0; a < AZ; a++) for (let e = 1; e < EL; e++) far[a + e * AZ] ||= far[a + (e - 1) * AZ];
+  let f = far; for (let n = 0; n < 5; n++) f = f.map((v, i) => { const a = i % AZ, e = (i / AZ) | 0, get = (da, de) => f[(a + da + AZ) % AZ + clamp(e + de, 0, EL - 1) * AZ]; return (v * 2 + get(1, 0) + get(-1, 0) + get(0, 1) + get(0, -1)) / 6; });
+  let cap = 0; for (let a = 0; a < AZ; a++) cap += f[a] / AZ; for (let a = 0; a < AZ; a++) f[a] = cap;
+  return { f, low };
+});
+// around 0..1 from the face, down 0 at the top of the head to 1 at the ends of the hair, cut 0 now to 1 after
+function formAt(around, down, cut, gap = .012, level = 0) {
+  const [p, q] = forms.map(({ f, low }) => {
+    const a = ((around % 1) + 1) % 1 * AZ - .5, i = Math.floor(a), t = a - i, L = (k) => low[(k + AZ) % AZ], edge = mix(L(i), L(i + 1), t) * .94, e = (level ? Math.min(level, edge) : edge * down) * EL - .5, j = Math.floor(e), v = e - j, R = (k, m) => f[(k + AZ) % AZ + clamp(m, 0, EL - 1) * AZ];
+    return [(e + .5) / EL * 3.14159, mix(mix(R(i, j), R(i + 1, j), t), mix(R(i, j + 1), R(i + 1, j + 1), t), v)];
+  });
+  const e = mix(p[0], q[0], cut), l = mix(p[1], q[1], cut) + gap, a = around * 6.28319;
+  return [MID[0] + Math.sin(e) * Math.sin(a) * l, MID[1] + Math.cos(e) * l, MID[2] + Math.sin(e) * Math.cos(a) * l];
+}
+const many = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
+const shapes = {
+  down: (m) => many(48, (t) => formAt(m.at, Math.max(t, .01), m.cut || 0, m.gap)), // from the top of the head to the ends
+  round: (m) => many(120, (t) => formAt(m.at + t, 1, m.cut || 0, m.gap, m.level)), // once around the head
+  over: (m) => many(96, (t) => t < .5 ? formAt(m.at, 1 - t * 2, m.cut || 0, m.gap) : formAt(m.at + .5, t * 2 - 1, m.cut || 0, m.gap)), // from one side to the other
+  ring: (m) => many(160, (t) => { const a = (t + (m.spin || 0)) * 6.28319, x = Math.sin(a) * m.size, z = Math.cos(a) * m.size, c = Math.cos(m.tilt || 0), s = Math.sin(m.tilt || 0), y = z * s, zz = z * c, b = m.roll || 0; return [x * Math.cos(b) - y * Math.sin(b), m.y + x * Math.sin(b) + y * Math.cos(b), zz - .03]; }),
+  hair: (m) => { const i = longest(m.from3) * (STEPS + 1) * 2 * V; return many(STEPS, (t) => { const k = i + Math.round(t * STEPS) * 2 * V; return [hairData[k], hairData[k + 1], hairData[k + 2]]; }); }, // one real strand
+};
+// The longest outer strand that grows near a point
+const found = {}, longest = (p) => found[p] ??= roots.reduce((best, r, i) => { const d = Math.hypot(...add(r, p, -1)); if (d > .06) return best; const k = i * (STEPS + 1) * 2 * V, v = hairData[k + 11] - d * 3; return v > best[1] ? [i, v] : best; }, [0, -9])[0];
+// Sparks: a swarm that turns around the head, gathered (1) or scattered (0), and crumbs that leave the cut ends
+function dust({ time, gather = 1, alpha = 1, fall = 0, count = 1500 }) {
+  const out = []; let k = 11; const rand = () => { k = (k * 1664525 + 1013904223) >>> 0; return k / 4294967296; };
+  const put = (p, size, light) => out.push(...p, Math.round(size) + clamp(light, 0, .98));
+  for (let i = 0; i < count; i++) {
+    const a = rand(), b = rand(), c = rand(), d = rand(), lane = i % 3, turn = a * 6.28319 + time * (.5 + .5 * b) * (lane === 1 ? -1 : 1), wide = mix(.9 + 1.3 * c, .62 + .05 * lane + .05 * (c - .5) * (c - .5) * 4, gather), y = mix((d - .5) * 2.2, .47 + (lane - 1) * .17 + .03 * (d - .5) + .10 * Math.sin(turn * 2 + lane * 2), gather);
+    put([Math.sin(turn) * wide, y, Math.cos(turn) * wide], 22 + 60 * b * b * b, alpha * (.25 + .7 * Math.sin(time * 3 + a * 40) ** 2));
+  }
+  if (fall > 0) for (let i = 0; i < 1400; i++) {
+    const h = Math.floor(rand() * roots.length), at = (h * (STEPS + 1) + Math.floor(mix(hairData[h * (STEPS + 1) * 2 * V + 13], 1, rand()) * STEPS)) * 2 * V, wait = rand() * .5, t = clamp((fall - wait) / .5), a = rand() * 6.28;
+    if (!t || hairData[h * (STEPS + 1) * 2 * V + 12] < .6) continue; const p = [hairData[at], hairData[at + 1], hairData[at + 2]], n = unit(add(p, MID, -1));
+    put(add(add(p, n, .03 + .26 * t), [Math.sin(a + t * 3) * .05 * t, .10 * t, Math.cos(a + t * 3) * .05 * t]), 24 + 40 * rand(), alpha * (1 - t) * 1.2);
+  }
+  return new Float32Array(out);
+}
+const top2d = document.body.appendChild(Object.assign(document.createElement("canvas"), { width: W, height: H, hidden: true })); top2d.style.cssText = `position:absolute;left:0;top:0;width:${W}px`;
 const look = (e, c) => { const z = unit(add(e, c, -1)), x = unit(cross([0, 1, 0], z)), y = cross(z, x); return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]; };
 const colour = (s) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16) / 255), linear = (s) => colour(s).map((v) => v ** 2.2);
 let last;
 window.project = (p) => { const v = last, r = [0, 1, 3].map((i) => v[i] * p[0] + v[4 + i] * p[1] + v[8 + i] * p[2] + v[12 + i]); return [(r[0] / r[2] * .5 + .5) * 1080, (.5 - r[1] / r[2] * .5) * 1920]; };
 window.draw = (o = {}) => {
   o = { turn: .5, rise: .12, dist: 6.2, aim: [0, .3, 0], zoom: 1, away: [], show: [1, 1, 1, 1, 1], mark: [0, 0, 0, 0, 0], tint: Array(5).fill("#ffffff"), grow: 1, heat: 0, dim: 0, stubble: .85, seam: 0, flow: 0, flowFrom: -1, flowAlpha: 1, pulse: 0,
-    root: "#1d1512", tip: "#5b4232", skin: "#d9d2c8", inner: "#efe9df", outer: "#cfc6b8", line: "#ffffff", line2: "#ffffff", sun: [-.52, .52, .85], shade: 1, ...o };
+    root: "#1d1512", tip: "#5b4232", skin: "#d9d2c8", inner: "#efe9df", outer: "#cfc6b8", line: "#ffffff", line2: "#ffffff", sun: [-.52, .52, .85], shade: 1, scan: 9, wake: 0, excess: 0, comb: 0, run: -1, ember: 0, thin: 0, dots: [], cool: "#2b6f8f", warm: "#ffc878", hot: "#ff5a4a", drawn: [], dust: null, bloom: 0, ...o };
   // The light stays with the camera, so the head turns in the light
   const c = Math.cos(o.turn), s = Math.sin(o.turn), eye = add(o.aim, [s * Math.cos(o.rise) * o.dist, Math.sin(o.rise) * o.dist, c * Math.cos(o.rise) * o.dist]);
   const sun = unit([o.sun[0] * c + o.sun[2] * s, o.sun[1], -o.sun[0] * s + o.sun[2] * c]);
@@ -212,16 +284,29 @@ window.draw = (o = {}) => {
   const go = (m) => { g.bindVertexArray(m.a); g.drawElements(g.TRIANGLES, m.n, g.UNSIGNED_INT, 0); };
   g.enable(g.DEPTH_TEST); g.disable(g.BLEND); g.depthMask(true);
   g.bindFramebuffer(g.FRAMEBUFFER, target); g.viewport(0, 0, SIZE, SIZE); g.clear(g.DEPTH_BUFFER_BIT); g.bindTexture(g.TEXTURE_2D, null);
-  let u = use(P.deepBody, light); go(M.body); u = use(P.deep, light); g.uniform2f(u("size"), SIZE / 2, SIZE / 2); g.uniform1f(u("thick"), .8); go(M.hair);
+  let u = use(P.deepBody, light); go(M.body); u = use(P.deep, light); g.uniform2f(u("size"), SIZE / 2, SIZE / 2); g.uniform1f(u("thick"), .8); g.uniform1f(u("thin"), o.thin); go(M.hair);
   g.bindFramebuffer(g.FRAMEBUFFER, null); g.viewport(0, 0, W, H); g.clear(g.DEPTH_BUFFER_BIT | g.COLOR_BUFFER_BIT); g.bindTexture(g.TEXTURE_2D, depth);
   u = use(P.ground, view); g.uniform3fv(u("inner"), colour(o.inner)); g.uniform3fv(u("outer"), colour(o.outer)); g.uniform2f(u("at"), .5, .56); g.bindVertexArray(M.none.a); g.drawArrays(g.TRIANGLES, 0, 3);
   u = use(P.body, view); g.uniform3fv(u("skin"), linear(o.skin).map((v) => v * (1 - .84 * o.dim))); g.uniform3fv(u("root"), linear(o.root)); g.uniform1f(u("stubble"), o.stubble); g.uniform1f(u("fall"), o.shade); go(M.body);
-  u = use(P.hair, view); g.uniform3fv(u("root"), linear(o.root)); g.uniform3fv(u("tip"), linear(o.tip)); g.uniform3fv(u("tint"), o.tint.flatMap(linear)); g.uniform1fv(u("mark"), o.mark); g.uniform1f(u("heat"), o.heat); g.uniform1f(u("dim"), o.dim); g.uniform1f(u("thick"), .95 * o.zoom); go(M.hair);
+  u = use(P.hair, view); g.uniform3fv(u("root"), linear(o.root)); g.uniform3fv(u("tip"), linear(o.tip)); g.uniform3fv(u("tint"), o.tint.flatMap(linear)); g.uniform1fv(u("mark"), o.mark); g.uniform1f(u("heat"), o.heat); g.uniform1f(u("dim"), o.dim); g.uniform1f(u("thick"), .95 * o.zoom); for (const k of ["scan", "wake", "excess", "comb", "run", "ember", "thin"]) g.uniform1f(u(k), o[k]); for (const k of ["cool", "warm", "hot"]) g.uniform3fv(u(k), linear(o[k])); go(M.hair);
   g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); g.depthMask(false);
   const lines = (m, v) => { u = use(P.line, view); g.uniform3fv(u("colour"), colour(o.line)); g.uniform3fv(u("colour2"), colour(o.line2)); for (const k in v) g.uniform1f(u(k), v[k]); go(m); };
   if (o.seam) lines(M.seam, { from: -1, to: 2, alpha: o.seam, pulse: 0, thick: 5 });
   if (o.flow) lines(M.flow, { from: o.flowFrom, to: o.flow, alpha: o.flowAlpha, pulse: o.pulse, thick: 7 });
+  const part = (m) => hairData[longest(m.from3) * (STEPS + 1) * 2 * V + 13]; // how much of a strand stays
+  for (const m of o.drawn.map((m) => m.keep ? { ...m, to: mix(m.to, Math.min(m.to, part(m)), m.keep) } : m.lose ? { ...m, from: mix(m.from, Math.max(m.from, part(m)), m.lose) } : m)) {
+    const pts = shapes[m.shape](m), data = new Float32Array(pts.length * 2 * V), index = new Uint32Array((pts.length - 1) * 6); ribbon(data, index, 0, 0, pts, [0, 9, 0, 0, 0, 0]);
+    u = use(P.mark, view); g.uniform3fv(u("ink"), colour(m.ink || o.line)); for (const [k, v] of Object.entries({ from: -1, to: 2, alpha: 1, soft: 1, paint: 0, spark: 0, thick: 5, lift: 0, ...m })) if (typeof v === "number") g.uniform1f(u(k), v);
+    if (m.over) g.disable(g.DEPTH_TEST); const a = model([[data, [3, 3, 4, 4], V]], index); go(a); g.deleteVertexArray(a.a); g.enable(g.DEPTH_TEST);
+  }
+  const points = (pts, ink, paint) => { u = use(P.dust, view); g.uniform3fv(u("ink"), colour(ink)); g.uniform1f(u("paint"), paint); const a = g.createVertexArray(), b = g.createBuffer(); g.bindVertexArray(a); g.bindBuffer(g.ARRAY_BUFFER, b); g.bufferData(g.ARRAY_BUFFER, pts, g.STREAM_DRAW); g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 4, g.FLOAT, false, 0, 0); g.drawArrays(g.POINTS, 0, pts.length / 4); g.deleteBuffer(b); g.deleteVertexArray(a); };
+  if (o.dust) points(dust(o.dust), o.dust.ink, 0);
+  for (const m of o.dots) { if (m.over) g.disable(g.DEPTH_TEST); else g.enable(g.DEPTH_TEST); const pts = shapes[m.shape](m), k = clamp(m.t ?? part(m)) * (pts.length - 1), i = Math.min(Math.floor(k), pts.length - 2); points(new Float32Array([...pts[i].map((v, a) => mix(v, pts[i + 1][a], k - i)), Math.round(m.size * 10)]), m.ink, m.alpha ?? 1); } g.enable(g.DEPTH_TEST);
   g.depthMask(true); g.finish();
+  if (o.bloom) { // what is bright spills over its surroundings
+    const t = top2d.getContext("2d"); top2d.hidden = false; t.globalCompositeOperation = "source-over"; t.globalAlpha = 1; t.filter = "none"; t.drawImage(canvas, 0, 0); t.globalCompositeOperation = "lighter";
+    for (const [r, k] of [[6, .5], [22, .45], [60, .35]]) { t.globalAlpha = o.bloom * k; t.filter = `brightness(.8) contrast(2.6) blur(${r * W / 1080}px)`; t.drawImage(canvas, 0, 0); }
+  }
   return marks;
 };
 </script></body></html>

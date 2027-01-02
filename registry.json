@@ -47,6 +47,14 @@
       "type": "hyperframes:block"
     },
     {
+      "name": "before-cut-aura",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "before-cut-line",
+      "type": "hyperframes:block"
+    },
+    {
       "name": "hair-flow-lines",
       "type": "hyperframes:block"
     },

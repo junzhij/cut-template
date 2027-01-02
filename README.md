@@ -15,8 +15,10 @@
 | [剪前剪后同位切换](blocks/same-spot-reveal) | 9:16，4 秒 | 人物一甩头，长发变成新发型，眼睛的位置不动；自带通用人物占位 |
 | [发型分区拆解](blocks/haircut-sections) | 9:16，11.5 秒 | 短碎盖在头模上拆成四块，绕头一圈逐块讲长度和剪法，再合回去 |
 | [发流走向解析](blocks/hair-flow) | 9:16，9.5 秒 | 从发旋画出发流线，再用颜色显示长短分布，最后回到成品 |
+| [剪前发型分析（华丽）](blocks/before-cut-aura) | 9:16，10 秒 | 光环扫过、发丝发亮，光网收到剪后的轮廓，该剪掉的变成玫红细丝；几乎不用文字 |
+| [剪前发型分析（简约）](blocks/before-cut-line) | 9:16，8.5 秒 | 三条细线量头型，三根发丝标长度，红色是要剪掉的部分；几乎不用文字 |
 
-「人物定格登场」「运镜接运镜」「拨头发变速」都用实拍试过，「手势带出项目卡」「多个造型同框」「剪前剪后同位切换」只用占位人物试过。六个换上自己的素材就能用，不属于「仅供参考」。「发型分区拆解」「发流走向解析」改文字就能用；画面里的发型固定是短碎盖，换发型要重画，办法写在各自的说明里。
+「人物定格登场」「运镜接运镜」「拨头发变速」都用实拍试过，「手势带出项目卡」「多个造型同框」「剪前剪后同位切换」只用占位人物试过。六个换上自己的素材就能用，不属于「仅供参考」。「发型分区拆解」「发流走向解析」和两个「剪前发型分析」改文字就能用；画面里的发型是固定的，换发型要重画，办法写在各自的说明里。
 
 ### 做法
 
@@ -131,7 +133,7 @@
 - 每个参数的默认值在页面里只能出现一次，Cut 的参数面板靠它找到要改的位置。
 - 横屏和竖屏做成两个模板，模板之间不互相依赖。
 
-`product-launch-hero` 的截图和 `talking-head-pack` 的人物都是为本仓库画的示例，源文件在 `scripts/art/`，用 `npm run previews -- --art` 重新生成。理发模板里的人物也是画出来的示例，不是真人，用 `npm run previews -- --salon` 重新生成；换成自己店里的照片再发布。`person-freeze-intro` 和 `camera-relay` 的通用人物也是画出来的，源文件是 `scripts/art/mannequin.html`、`scripts/art/takes.mjs`；`hair-sweep-ramp`、`gesture-cards`、`looks-lineup` 和 `same-spot-reveal` 的分别用同一文件夹里的 `sweep.mjs`、`deal.mjs`、`looks.mjs` 和 `reveal.mjs`。`haircut-sections` 和 `hair-flow` 的头模和头发由 `strands.html` 画出，镜头在 `sections.mjs` 和 `flow.mjs`。
+`product-launch-hero` 的截图和 `talking-head-pack` 的人物都是为本仓库画的示例，源文件在 `scripts/art/`，用 `npm run previews -- --art` 重新生成。理发模板里的人物也是画出来的示例，不是真人，用 `npm run previews -- --salon` 重新生成；换成自己店里的照片再发布。`person-freeze-intro` 和 `camera-relay` 的通用人物也是画出来的，源文件是 `scripts/art/mannequin.html`、`scripts/art/takes.mjs`；`hair-sweep-ramp`、`gesture-cards`、`looks-lineup` 和 `same-spot-reveal` 的分别用同一文件夹里的 `sweep.mjs`、`deal.mjs`、`looks.mjs` 和 `reveal.mjs`。`haircut-sections`、`hair-flow`、`before-cut-aura` 和 `before-cut-line` 的头模和头发由 `strands.html` 画出，镜头在 `sections.mjs`、`flow.mjs`、`aura.mjs` 和 `outline.mjs`。
 
 ### 「仅供参考」标签
 

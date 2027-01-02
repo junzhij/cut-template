@@ -30,8 +30,9 @@ export async function film({ out, width, step = 1, frames, optionsAt, cutout = f
     args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
   });
   const page = await browser.newPage({ viewport: { width, height: (width * 16) / 9 } });
+  page.on("pageerror", (error) => console.error(error));
   page.setDefaultTimeout(0);
-  await page.goto(`${new URL(scene, import.meta.url)}?w=${width}${cutout ? "&layer=cutout" : ""}`);
+  await page.goto(`${new URL(scene, import.meta.url)}${scene.includes("?") ? "&" : "?"}w=${width}${cutout ? "&layer=cutout" : ""}`);
   await page.addStyleTag({ content: `#c{width:${width}px!important}` });
   for (let frame = 0; frame < frames; frame += step) {
     const path = `${out}/${String(frame).padStart(3, "0")}.png`;
