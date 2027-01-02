@@ -1,0 +1,159 @@
+{
+  "name": "gesture-cards",
+  "type": "hyperframes:block",
+  "title": "手势带出项目卡",
+  "description": "手从左划到右，划过哪里就落下一张项目卡，三张摆好后主推的一张抬起变色。自带通用人物占位，换上自己的视频和价格就能用。",
+  "tags": [
+    "手势",
+    "卡片",
+    "价格",
+    "服务项目",
+    "人物",
+    "竖屏",
+    "理发",
+    "门店",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 4,
+  "params": [
+    {
+      "key": "take",
+      "label": "人物视频",
+      "type": "text",
+      "default": "assets/take.mp4"
+    },
+    {
+      "key": "hand",
+      "label": "出卡时刻和手的位置",
+      "type": "text",
+      "default": "0.55,400,1107/0.8,604,1124/1.05,776,1118"
+    },
+    {
+      "key": "pick",
+      "label": "主推哪一张",
+      "type": "select",
+      "default": "pick-2",
+      "options": [
+        {
+          "label": "不主推",
+          "value": "pick-0"
+        },
+        {
+          "label": "第一张",
+          "value": "pick-1"
+        },
+        {
+          "label": "第二张",
+          "value": "pick-2"
+        },
+        {
+          "label": "第三张",
+          "value": "pick-3"
+        }
+      ]
+    },
+    {
+      "key": "name1",
+      "label": "第一张名称",
+      "type": "text",
+      "default": "剪发"
+    },
+    {
+      "key": "note1",
+      "label": "第一张说明",
+      "type": "text",
+      "default": "含洗吹造型"
+    },
+    {
+      "key": "price1",
+      "label": "第一张价格",
+      "type": "text",
+      "default": "¥88"
+    },
+    {
+      "key": "name2",
+      "label": "第二张名称",
+      "type": "text",
+      "default": "烫发"
+    },
+    {
+      "key": "note2",
+      "label": "第二张说明",
+      "type": "text",
+      "default": "先看发质再定"
+    },
+    {
+      "key": "price2",
+      "label": "第二张价格",
+      "type": "text",
+      "default": "¥388"
+    },
+    {
+      "key": "name3",
+      "label": "第三张名称",
+      "type": "text",
+      "default": "染发"
+    },
+    {
+      "key": "note3",
+      "label": "第三张说明",
+      "type": "text",
+      "default": "不漂也显色"
+    },
+    {
+      "key": "price3",
+      "label": "第三张价格",
+      "type": "text",
+      "default": "¥298"
+    },
+    {
+      "key": "palette",
+      "label": "配色",
+      "type": "select",
+      "default": "palette-own",
+      "options": [
+        {
+          "label": "使用下面的颜色",
+          "value": "palette-own"
+        },
+        {
+          "label": "跟随项目配色",
+          "value": "palette-project"
+        }
+      ]
+    },
+    {
+      "key": "accent",
+      "label": "主推卡片的颜色",
+      "type": "color",
+      "default": "#d9482b"
+    }
+  ],
+  "files": [
+    {
+      "path": "gesture-cards.html",
+      "target": "compositions/gesture-cards.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "assets/take.mp4",
+      "target": "compositions/gesture-cards/assets/take.mp4",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/gesture-cards/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

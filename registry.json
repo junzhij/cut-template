@@ -23,6 +23,18 @@
       "type": "hyperframes:block"
     },
     {
+      "name": "hair-sweep-ramp",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "gesture-cards",
+      "type": "hyperframes:block"
+    },
+    {
+      "name": "looks-lineup",
+      "type": "hyperframes:block"
+    },
+    {
       "name": "hair-flow-lines",
       "type": "hyperframes:block"
     },
@@ -244,6 +256,15 @@
     },
     {
       "name": "match-move-chain"
+    },
+    {
+      "name": "speed-ramp-gesture"
+    },
+    {
+      "name": "gesture-driven-cards"
+    },
+    {
+      "name": "multi-look-lineup"
     }
   ]
 }

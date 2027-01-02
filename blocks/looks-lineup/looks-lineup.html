@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>looks-lineup</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #lkl-root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+        font-weight: 900;
+      }
+      :where(#lkl-root) * { box-sizing: border-box; margin: 0; }
+      .lkl-all { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .lkl-look { overflow: hidden; }
+      .lkl-look img, .lkl-group img { position: absolute; left: 0; bottom: 0; width: 1080px; height: 1920px; object-fit: cover; object-position: 50% 100%; transform-origin: 50% 100%; }
+      .lkl-name { position: absolute; left: 0; right: 0; top: 96px; text-align: center; font-size: 470px; line-height: 1.1; letter-spacing: -0.02em; white-space: nowrap; }
+      .lkl-group { background: #f1ece2; color: #1b1a18; overflow: hidden; }
+      .lkl-group img { filter: drop-shadow(0 10px 34px rgba(0, 0, 0, 0.28)); }
+      #lkl-title { position: absolute; left: 0; right: 0; top: 150px; display: flex; justify-content: center; overflow: hidden; font-size: 150px; line-height: 1.2; white-space: nowrap; }
+      #lkl-title span { display: block; white-space: pre; }
+      .lkl-tag { position: absolute; top: 1610px; width: 320px; padding: 18px 0 22px; text-align: center; font-size: 76px; line-height: 1.15; border-radius: 18px; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <!-- One picture per look: the person cut out on transparent ground, 1080 x 1920, standing on the lower edge -->
+    <div
+      id="lkl-root"
+      data-composition-id="looks-lineup"
+      data-start="0"
+      data-duration="5"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="4.2"
+    >
+      <section id="lkl-scene" class="clip lkl-all" data-start="0" data-duration="5" data-track-index="0">
+        <div class="lkl-look lkl-all" style="background: #d9482b; color: #fff4e6"><p class="lkl-name">短寸</p><img src="assets/look-1.webp" alt="" /></div>
+        <div class="lkl-look lkl-all" style="background: #27476b; color: #f3ead9"><p class="lkl-name">碎盖</p><img src="assets/look-2.webp" alt="" /></div>
+        <div class="lkl-look lkl-all" style="background: #e9b23f; color: #1f1a14"><p class="lkl-name">侧背</p><img src="assets/look-3.webp" alt="" /></div>
+        <div class="lkl-group lkl-all"><p id="lkl-title">你适合哪一款</p></div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const looks = Array.from(document.querySelectorAll(".lkl-look"));
+        const group = document.querySelector(".lkl-group");
+        const BEAT = 1; // seconds each look has the frame to itself
+        const tl = gsap.timeline({ paused: true });
+        const fit = (el, size, room) => { el.style.fontSize = Math.min(size, room / Math.max(Array.from(el.textContent).length, 1)) + "px"; };
+
+        // Each look pushes the one before out of the frame; the edge leans the way it moves
+        looks.forEach((look, i) => {
+          const at = i * BEAT, name = look.querySelector(".lkl-name"), person = look.querySelector("img");
+          fit(name, 470, 980);
+          if (i > 0) {
+            tl.fromTo(look, { clipPath: "polygon(122% 0%, 130% 0%, 130% 100%, 100% 100%)" }, { clipPath: "polygon(0% 0%, 130% 0%, 130% 100%, -22% 100%)", duration: 0.42, ease: "power3.inOut" }, at - 0.2);
+            const before = looks[i - 1];
+            tl.to(before.querySelector("img"), { x: -420, duration: 0.42, ease: "power3.inOut" }, at - 0.2);
+            tl.to(before.querySelector(".lkl-name"), { x: -180, duration: 0.42, ease: "power3.inOut" }, at - 0.2);
+          }
+          // The name is there first, the person covers part of it
+          tl.fromTo(name, { x: 240 }, { x: 0, duration: 0.55, ease: "expo.out" }, Math.max(at - 0.02, 0));
+          tl.fromTo(person, { x: 620, y: 60, rotation: 4 }, { x: 0, y: 0, rotation: 0, duration: 0.6, ease: "expo.out" }, Math.max(at + 0.02, 0));
+          tl.fromTo(person, { scale: 1.1 }, { scale: 1.17, duration: BEAT + 0.3, ease: "none" }, at);
+        });
+
+        // All of them together: the two outer ones stand behind the last one
+        const at = looks.length * BEAT;
+        const places = [{ x: -318, scale: 0.8 }, { x: 318, scale: 0.8 }, { x: 0, scale: 0.9 }];
+        tl.fromTo(group, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.42, ease: "power3.inOut" }, at - 0.2);
+        looks.forEach((look, i) => {
+          const person = look.querySelector("img").cloneNode();
+          person.removeAttribute("style");
+          group.append(person);
+          tl.fromTo(person, { ...places[i], y: 1500 }, { y: 0, duration: 0.7, ease: "expo.out" }, at + [0.12, 0.2, 0][i]);
+        });
+        looks.forEach((look, i) => {
+          const tag = document.createElement("p");
+          tag.className = "lkl-tag";
+          tag.textContent = look.querySelector(".lkl-name").textContent;
+          tag.style.cssText = `background:${look.style.background};color:${look.style.color};left:${[36, 724, 380][i]}px`;
+          group.append(tag);
+          fit(tag, 76, 290);
+          tl.fromTo(tag, { scale: 0, rotation: -8 }, { scale: 1, rotation: 0, duration: 0.42, ease: "back.out(1.8)" }, at + 0.55 + [0, 0.24, 0.12][i]);
+        });
+
+        const title = document.getElementById("lkl-title");
+        fit(title, 150, 980);
+        const letters = Array.from(title.textContent).map((letter) => Object.assign(document.createElement("span"), { textContent: letter }));
+        title.replaceChildren(...letters);
+        tl.fromTo(letters, { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: "expo.out", stagger: 0.04 }, at + 0.3);
+        tl.set({}, {}, 5);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["looks-lineup"] = tl;
+      })();
+    </script>
+  </body>
+</html>

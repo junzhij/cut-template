@@ -3,7 +3,9 @@
      ?layer=cutout the same figure alone on transparent ground; draw() also takes the options takes.mjs uses. A signed distance field, lit in a shader. -->
 <html><body style="margin:0;background:transparent"><canvas id="c" width="1080" height="1920" style="display:block"></canvas>
 <script id="fs" type="x-shader">#version 300 es
-precision highp float; out vec4 o; uniform float cut,Z,pose,yaw,tilt,px,fold;uniform vec2 off;uniform vec3 cloth,hairc;
+precision highp float; out vec4 o; uniform float cut,Z,pose,yaw,tilt,px,fold;uniform vec2 off;uniform vec3 cloth,hairc,elbow,wrist,lock;uniform mat3 palm;uniform float lift,fringe,swing;
+#define HAND 1.3
+
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
 mat2 R=mat2(.8,.6,-.6,.8);
@@ -22,16 +24,21 @@ float head(vec3 p){
   d=-smin(-d,ell(q-vec3(.125,.375,.40),vec3(.095,.06,.06)),.10);
   d=smin(d,ell(q-vec3(.335,.31,-.02),vec3(.035,.095,.06)),.03);
   return d;}
+float brow(vec2 p){return -.03+.40*sqrt(max(1.-p.x*p.x/.119-(p.y-.47)*(p.y-.47)/.148,.05));}
 float hair(vec3 p){
-  float ang=atan(p.x-.10,p.z+.05);
+  p.y-=lift*(.05+.10*exp(-dot(p-lock,p-lock)*14.))*smoothstep(.45,.75,p.y);
   float sweep=p.x*1.1+p.y*.5-p.z*.35;
   float g=sin(sweep*58.+2.5*sin(p.y*9.+p.x*4.))*.0055+sin(sweep*23.+p.z*6.)*.010;
   float d=ell(p-vec3(.0,.53,-.055),vec3(.375,.385,.415))-.012+g;
   float top=ell(p-vec3(.05,.79,.10),vec3(.30,.135,.30))+g*1.3; d=smin(d,top,.14);
-  float line=.53+.17*p.x+.012*sin(sweep*58.);
+  float line=.53+.17*p.x+.012*sin(sweep*58.)-fringe*(.06+.03*sin(sweep*19.)+.018*sin(sweep*41.+1.))*smoothstep(.34,.12,abs(p.x));
   float face=max(-(p.z-.06-.10*smoothstep(.2,.36,abs(p.x))),0.);
   float cutf=p.z>.06? line-p.y : mix(.14,line,smoothstep(-.12,.06,p.z))-p.y;
-  cutf*=.8;float q=max(.07-abs(d-cutf),0.)/.07;return max(d,cutf)+q*q*.07*.25;}
+  cutf*=.8;float q=max(.07-abs(d-cutf),0.)/.07;d=max(d,cutf)+q*q*.07*.25;
+  if(pose<-.5&&p.z>-.05){for(int i=0;i<6;i++){float k=float(i),x=-.25+.085*k,a=swing*(1.-.06*k)+.16*sin(k*2.3),L=(.19+.035*sin(k*4.1))*(1.-.5*smoothstep(.9,1.7,swing));
+    vec3 A=vec3(x,.615+.10*x,0),B=A+L*.55*vec3(sin(a*.7),-cos(a*.7),0),C=A+L*vec3(sin(a),-cos(a),0);A.z=brow(A.xy)+.02;B.z=brow(B.xy)+.035+.03*abs(a);C.z=brow(C.xy)+.012+.03*abs(a);
+    d=smin(d,min(cap(p,A,B,.040,.027),cap(p,B,C,.027,.004)),.035);}}
+  return d;}
 float body(vec3 p){
   float d=cap(p,vec3(-.05,.20,-.02),vec3(0,-.25,-.06),.175,.19);
   float t=cap(vec3(abs(p.x),p.yz),vec3(.0,-.30,-.06),vec3(.50,-.50,-.10),.14,.10);
@@ -49,6 +56,8 @@ float shirt(vec3 p){
   aL=smin(aL,cap(p,vec3(-.80,-1.16,.10),vec3(.26,-1.03,.46),.165,.115),.05);
   aR=cap(p,vec3(.72,-.52,-.06),vec3(.82,-1.20,.10),.205,.170);
   aR=smin(aR,cap(p,vec3(.82,-1.20,.10),vec3(-.52,-1.13,.20),.170,.120),.05);
+  if(pose<-1.5){aL=cap(p,vec3(-.72,-.52,-.06),vec3(-.86,-1.22,-.06),.205,.165);aL=smin(aL,cap(p,vec3(-.86,-1.22,-.06),vec3(-.74,-1.95,.16),.160,.120),.05);}
+  if(pose<-.5){aR=cap(p,vec3(.72,-.52,-.06),elbow,.205,.165);aR=smin(aR,cap(p,elbow,mix(elbow,wrist,.90),.160,.112),.05);}
   }else{
   aL=cap(p,vec3(-.72,-.52,-.06),vec3(-.86,-1.22,-.06),.205,.165);
   aL=smin(aL,cap(p,vec3(-.86,-1.22,-.06),vec3(-.74,-1.95,.16),.160,.120),.05);
@@ -58,8 +67,14 @@ float shirt(vec3 p){
   float neck=length((p-vec3(-.01,-.06,.04))*vec3(1.,.95,.85))-.262;
   return max(d,-neck);}
 float hand(vec3 p){if(pose>.5){vec3 q=vec3(abs(p.x),p.yz);return smin(ell(q-vec3(.72,-2.10,.20),vec3(.085,.17,.10)),ell(q-vec3(.66,-2.06,.27),vec3(.03,.11,.035)),.05);}
-  float d=ell(p-vec3(.40,-1.005,.50),vec3(.135,.095,.06));
-  for(int i=0;i<4;i++){float k=float(i);d=smin(d,cap(p,vec3(.45,-.945-k*.042,.52),vec3(.63-.012*abs(k-1.),-.965-k*.046,.47),.024,.019),.018);}
+  float d=pose<-1.5?ell(p-vec3(-.72,-2.10,.20),vec3(.085,.17,.10)):ell(p-vec3(.40,-1.005,.50),vec3(.135,.095,.06));
+  if(pose>-1.5)for(int i=0;i<4;i++){float k=float(i);d=smin(d,cap(p,vec3(.45,-.945-k*.042,.52),vec3(.63-.012*abs(k-1.),-.965-k*.046,.47),.024,.019),.018);}
+  if(pose<-.5){vec3 q=(p-wrist)*palm/HAND;
+    float e=smin(cap(q,(elbow-wrist)*palm*.16,vec3(0,.02,0),.062,.058),ell(q-vec3(0,.12,0),vec3(.088,.125,.042)),.06);
+    for(int i=0;i<4;i++){float k=float(i)-1.5,len=.165-.016*abs(k-.3);vec3 a=vec3(k*.043,.205-.010*k*k,.0),b=vec3(k*.060,.205+len*.55,.018),c=vec3(k*.068,.205+len,.058);
+      e=smin(e,min(cap(q,a,b,.0235,.021),cap(q,b,c,.021,.017)),.016);}
+    e=smin(e,cap(q,vec3(-.060,.06,.01),vec3(-.125,.18,.05),.030,.020),.04);
+    d=min(d,e*HAND);}
   return d;}
 vec2 map(vec3 p){
   vec3 h=headSpace(p);
@@ -107,5 +122,11 @@ g.enable(g.SCISSOR_TEST);
 // With no options this is the picture of person-freeze-intro; zoom-relay moves the camera and changes the look
 window.draw=(o={})=>{o={Z:.66,off:[.03,-.112],pose:0,fold:1,yaw:-.22,tilt:.13,cloth:[.040,.046,.060],hair:[.045,.040,.040],...o};
   U("cut",q.get("layer")==="cutout"?1:0);U("px",1080/c.width);U("Z",o.Z);U("off",...o.off);U("pose",o.pose);U("fold",o.fold);U("yaw",o.yaw);U("tilt",o.tilt);U("cloth",...o.cloth);U("hairc",...o.hair);
+  const a=o.arm;if(a){const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),mul=(a,k)=>a.map(v=>v*k),add=(a,b)=>a.map((v,i)=>v+b[i]),unit=a=>mul(a,1/Math.hypot(...a)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+    // tip: where the fingertips are, up: where they point, face: where the palm looks; the elbow follows from the arm's length
+    const d=unit(a.up),n=unit(sub(a.face,mul(d,dot(a.face,d)))),x=cross(d,n),w=sub(a.tip,mul(d,.47)),S=[.72,-.52,-.06],v=sub(w,S),l=Math.min(Math.hypot(...v),1.47),e=unit(v),A=.72,B=.78,h=(l*l+A*A-B*B)/(2*l),hint=[.55,-.8,.35],k=unit(sub(hint,mul(e,dot(hint,e))));
+    U("wrist",...w);U("elbow",...add(add(S,mul(e,h)),mul(k,Math.sqrt(Math.max(A*A-h*h,0)))));
+    g.uniformMatrix3fv(g.getUniformLocation(p,"palm"),false,[...x,...d,...n]);}
+  U("lift",o.lift||0);U("swing",o.swing||0);U("fringe",o.fringe||0);U("lock",...(o.lock||[0,.8,.2]));
   for(let y=0;y<c.height;y+=80){g.scissor(0,y,c.width,80);g.drawArrays(g.TRIANGLES,0,3);g.finish();}};
 </script></body></html>

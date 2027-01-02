@@ -1,0 +1,76 @@
+{
+  "name": "hair-sweep-ramp",
+  "type": "hyperframes:block",
+  "title": "拨头发变速",
+  "description": "手伸进头发的一刻速度慢下来，镜头推近，报出发型名；手离开后速度和镜头一起弹回。自带通用人物占位，换上自己变过速的视频就能用。",
+  "tags": [
+    "变速",
+    "慢动作",
+    "发型",
+    "人物",
+    "竖屏",
+    "理发",
+    "妆造",
+    "composite"
+  ],
+  "author": "junzhij",
+  "license": "Apache-2.0",
+  "dimensions": {
+    "width": 1080,
+    "height": 1920
+  },
+  "duration": 3.3,
+  "params": [
+    {
+      "key": "title",
+      "label": "发型名",
+      "type": "text",
+      "default": "自然碎盖"
+    },
+    {
+      "key": "line",
+      "label": "一句说明",
+      "type": "text",
+      "default": "随手一拨就有型"
+    },
+    {
+      "key": "take",
+      "label": "变过速的视频",
+      "type": "text",
+      "default": "assets/take.mp4"
+    },
+    {
+      "key": "slow",
+      "label": "慢动作起止（秒）",
+      "type": "text",
+      "default": "0.6,2.74"
+    },
+    {
+      "key": "hair",
+      "label": "头发中心位置",
+      "type": "text",
+      "default": "540,560"
+    }
+  ],
+  "files": [
+    {
+      "path": "hair-sweep-ramp.html",
+      "target": "compositions/hair-sweep-ramp.html",
+      "type": "hyperframes:composition"
+    },
+    {
+      "path": "assets/take.mp4",
+      "target": "compositions/hair-sweep-ramp/assets/take.mp4",
+      "type": "hyperframes:asset"
+    },
+    {
+      "path": "REFERENCE.md",
+      "target": "compositions/hair-sweep-ramp/REFERENCE.md",
+      "type": "hyperframes:asset"
+    }
+  ],
+  "preview": {
+    "poster": "preview/poster.webp",
+    "video": "preview/preview.mp4"
+  }
+}

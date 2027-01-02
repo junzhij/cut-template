@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>gesture-cards</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #gsc-root {
+        --gsc-own-accent: #d9482b;
+        --gsc-accent: var(--gsc-own-accent);
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+      }
+      #gsc-root[data-palette$="-project"] { --gsc-accent: var(--accent, var(--gsc-own-accent)); }
+      :where(#gsc-root) * { box-sizing: border-box; margin: 0; }
+      #gsc-take { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .gsc-card { position: absolute; top: 1262px; width: 316px; height: 424px; border-radius: 28px; background: #f6f2ea; color: #1b1a18; box-shadow: 0 26px 50px rgba(0, 0, 0, 0.36); overflow: hidden; }
+      .gsc-card:nth-of-type(1) { left: 42px; }
+      .gsc-card:nth-of-type(2) { left: 382px; }
+      .gsc-card:nth-of-type(3) { left: 722px; }
+      .gsc-fill { position: absolute; inset: 0; background: var(--gsc-accent); color: #fff; clip-path: circle(0% at 50% 0%); }
+      .gsc-face { position: absolute; inset: 0; padding: 40px 32px 34px; display: flex; flex-direction: column; white-space: nowrap; }
+      .gsc-name { font-size: 76px; font-weight: 900; line-height: 1.15; }
+      .gsc-note { margin-top: 14px; font-size: 34px; font-weight: 500; line-height: 1.35; opacity: 0.72; }
+      .gsc-price { margin-top: auto; font-size: 100px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    </style>
+  </head>
+  <body>
+    <!-- data-hand: the moment the hand lets each card go and where the palm is then, as
+         "second,x,y" for the three cards in 1080 x 1920
+         data-pick: which card is recommended, counted from the left; 0 at the end for none -->
+    <div
+      id="gsc-root"
+      data-composition-id="gesture-cards"
+      data-palette="palette-own"
+      data-start="0"
+      data-duration="4"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="2.6"
+      data-hand="0.55,400,1107/0.8,604,1124/1.05,776,1118"
+      data-pick="pick-2"
+    >
+      <video id="gsc-take" class="clip" src="assets/take.mp4" data-start="0" data-duration="4" data-track-index="0" muted playsinline></video>
+      <div class="gsc-card"><div class="gsc-face"><p class="gsc-name">剪发</p><p class="gsc-note">含洗吹造型</p><p class="gsc-price">¥88</p></div><div class="gsc-fill"></div></div>
+      <div class="gsc-card"><div class="gsc-face"><p class="gsc-name">烫发</p><p class="gsc-note">先看发质再定</p><p class="gsc-price">¥388</p></div><div class="gsc-fill"></div></div>
+      <div class="gsc-card"><div class="gsc-face"><p class="gsc-name">染发</p><p class="gsc-note">不漂也显色</p><p class="gsc-price">¥298</p></div><div class="gsc-fill"></div></div>
+    </div>
+
+    <script>
+      (function () {
+        const root = document.getElementById("gsc-root");
+        const hand = root.dataset.hand.split("/").map((part) => part.split(",").map(Number));
+        const pick = Number(root.dataset.pick.slice(-1)) - 1;
+        const cards = Array.from(document.querySelectorAll(".gsc-card"));
+        const tl = gsap.timeline({ paused: true });
+
+        // Text that is too long for its card shrinks
+        for (const line of root.querySelectorAll(".gsc-face p")) {
+          const room = 252, width = Array.from(line.textContent).reduce((sum, c) => sum + (c.charCodeAt(0) > 255 ? 1 : 0.6), 0);
+          const size = parseFloat(getComputedStyle(line).fontSize);
+          line.style.fontSize = Math.min(size, room / Math.max(width, 1)) + "px";
+        }
+
+        cards.forEach((card, i) => {
+          const [at, x, y] = hand[i];
+          const middle = 200 + i * 340, home = 1474;
+          // Out of the palm, tilted the way the hand travels, then down into its place
+          tl.fromTo(card, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.07, ease: "none" }, at);
+          tl.fromTo(card, { x: x - middle }, { x: 0, duration: 0.5, ease: "power3.out" }, at);
+          tl.fromTo(card, { y: y - home }, { y: 0, duration: 0.62, ease: "back.out(1.5)" }, at);
+          tl.fromTo(card, { scale: 0.16 }, { scale: 1, duration: 0.5, ease: "back.out(1.25)" }, at);
+          tl.fromTo(card, { rotation: -26 }, { rotation: 0, duration: 0.85, ease: "back.out(2.4)" }, at);
+        });
+
+        const settled = hand[cards.length - 1][0] + 0.85;
+        if (cards[pick]) {
+          const card = cards[pick], rest = cards.filter((other) => other !== card);
+          // The same words in white, uncovered together with the colour
+          card.querySelector(".gsc-fill").append(card.querySelector(".gsc-face").cloneNode(true));
+          tl.to(card, { y: -46, scale: 1.07, duration: 0.5, ease: "back.out(1.8)" }, settled);
+          tl.fromTo(card.querySelector(".gsc-fill"), { clipPath: "circle(0% at 50% 0%)" }, { clipPath: "circle(150% at 50% 0%)", duration: 0.5, ease: "power2.out" }, settled);
+          tl.to(rest, { scale: 0.95, duration: 0.5, ease: "power2.out" }, settled);
+        }
+
+        // They leave in the order they came
+        tl.to(cards, { y: 760, rotation: 7, duration: 0.34, ease: "power2.in", stagger: 0.06 }, 3.54);
+        tl.set({}, {}, 4);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["gesture-cards"] = tl;
+      })();
+    </script>
+  </body>
+</html>

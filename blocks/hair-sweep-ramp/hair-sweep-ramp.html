@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>hair-sweep-ramp</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      #hsr-root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+        color: #fff;
+        font-family: var(--font-display, Inter, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+      }
+      :where(#hsr-root) * { box-sizing: border-box; margin: 0; }
+      .hsr-all { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #hsr-dark { opacity: 0; }
+      #hsr-words { position: absolute; left: 0; right: 0; top: 1190px; text-align: center; white-space: nowrap; }
+      #hsr-title { display: flex; justify-content: center; font-size: 176px; font-weight: 900; line-height: 1.2; overflow: hidden; }
+      #hsr-title span { display: block; white-space: pre; }
+      #hsr-line { margin-top: 14px; font-size: 56px; font-weight: 500; line-height: 1.3; letter-spacing: 0.12em; text-indent: 0.12em; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55); }
+    </style>
+  </head>
+  <body>
+    <!-- data-slow: when the slow part of the video starts and ends, in seconds of this video
+         data-hair: the middle of the hair during the slow part, x and y in 1080 x 1920 -->
+    <div
+      id="hsr-root"
+      data-composition-id="hair-sweep-ramp"
+      data-start="0"
+      data-duration="3.3"
+      data-width="1080"
+      data-height="1920"
+      data-poster-time="1.9"
+      data-slow="0.6,2.74"
+      data-hair="540,560"
+    >
+      <div id="hsr-cam" class="hsr-all"><video class="clip hsr-all" src="assets/take.mp4" data-start="0" data-duration="3.3" data-track-index="0" muted playsinline></video></div>
+      <div id="hsr-dark" class="hsr-all"></div>
+      <div id="hsr-words">
+        <p id="hsr-title">自然碎盖</p>
+        <p id="hsr-line">随手一拨就有型</p>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const root = document.getElementById("hsr-root");
+        const [from, to] = root.dataset.slow.split(",").map(Number);
+        const [x, y] = root.dataset.hair.split(",").map(Number);
+        const title = document.getElementById("hsr-title");
+        const letters = Array.from(title.textContent).map((letter) => {
+          const span = document.createElement("span");
+          span.textContent = letter;
+          return span;
+        });
+        title.replaceChildren(...letters);
+        // A longer name shrinks to stay inside the frame
+        title.style.fontSize = Math.min(176, 920 / Math.max(letters.length, 1)) + "px";
+
+        const dark = document.getElementById("hsr-dark");
+        dark.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(0,0,0,0) 300px, rgba(0,0,0,.62) 1150px)`;
+
+        const tl = gsap.timeline({ paused: true });
+        gsap.set("#hsr-cam", { transformOrigin: `${x}px ${y}px` });
+        // The camera does what the speed does: rushes in, creeps, rushes out
+        tl.fromTo("#hsr-cam", { scale: 1 }, { scale: 1.3, duration: 0.5, ease: "power3.inOut" }, from - 0.28);
+        tl.to("#hsr-cam", { scale: 1.42, duration: to - from - 0.3, ease: "none" }, from + 0.22);
+        tl.to("#hsr-cam", { scale: 1, duration: 0.42, ease: "power3.inOut" }, to - 0.08);
+
+        tl.fromTo(dark, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, from - 0.05);
+        tl.to(dark, { opacity: 0, duration: 0.25, ease: "power2.in" }, to - 0.08);
+
+        tl.fromTo(letters, { yPercent: 105 }, { yPercent: 0, duration: 0.6, ease: "expo.out", stagger: 0.07 }, from + 0.2);
+        tl.fromTo("#hsr-line", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, from + 0.62);
+        tl.fromTo("#hsr-words", { scale: 1 }, { scale: 1.05, duration: to - from - 0.3, ease: "none" }, from + 0.2);
+        tl.to("#hsr-words", { scale: 0.92, opacity: 0, duration: 0.16, ease: "power2.in" }, to - 0.1);
+        tl.set({}, {}, 3.3);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["hair-sweep-ramp"] = tl;
+      })();
+    </script>
+  </body>
+</html>
